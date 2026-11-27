@@ -1,0 +1,11 @@
+{
+  "name": "MOEDSH Announcement Center",
+  "short_name": "MOEDSH News",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4f7fb",
+  "theme_color": "#101827",
+  "icons": []
+}
