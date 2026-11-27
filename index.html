@@ -34,7 +34,9 @@ const client=ready?supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY)
 let posts=[],category="همه",session=null;
 const cats=["همه","عمومی","اخبار درسی","امتحانات","پروژه‌ها","برنامه‌ها"];
 const fa=n=>String(n).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
-const date=d=>new Intl.DateTimeFormat("fa-AF",{year:"numeric",month:"long",day:"numeric"}).format(new Date(d));
+const afghanMonths=["حمل","ثور","جوزا","سرطان","اسد","سنبله","میزان","عقرب","قوس","جدی","دلو","حوت"];
+const afghanDateParts=d=>{const p=new Intl.DateTimeFormat("en-US-u-ca-persian-nu-latn",{year:"numeric",month:"numeric",day:"numeric"}).formatToParts(new Date(d));const v={};p.forEach(x=>{if(x.type!=="literal")v[x.type]=x.value});return v;};
+const date=d=>{const p=afghanDateParts(d);return `${p.day} ${afghanMonths[Number(p.month)-1]} ${p.year}`;};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function msg(t){document.getElementById("loginMsg").textContent=t}
 async function loadPosts(){
@@ -67,7 +69,7 @@ document.getElementById("loginBtn").onclick=async()=>{if(!client){msg("ابتد�
 document.getElementById("logoutBtn").onclick=async()=>{await client.auth.signOut();session=null;await refreshSession();msg("از حساب خارج شدید.")};
 document.getElementById("form").onsubmit=async e=>{e.preventDefault();if(!client||!session)return;const payload={title:document.getElementById("title").value.trim(),category:document.getElementById("category").value,importance:document.getElementById("importance").value,body:document.getElementById("body").value.trim(),author_name:session.user.email};const {error}=await client.from("announcements").insert(payload);if(error){alert("انتشار ناموفق: "+error.message);return}e.target.reset();await loadPosts();alert("اطلاعیه برای همه بازدیدکنندگان منتشر شد.")};
 window.deletePost=async id=>{if(!confirm("این اطلاعیه حذف شود؟"))return;const {error}=await client.from("announcements").delete().eq("id",id);if(error){alert("حذف ناموفق: "+error.message);return}await loadPosts()};
-document.getElementById("todayLabel").textContent=new Intl.DateTimeFormat("fa-AF",{weekday:"long",year:"numeric",month:"long",day:"numeric"}).format(new Date());document.getElementById("year").textContent=new Date().getFullYear();
+document.getElementById("todayLabel").textContent=`${new Intl.DateTimeFormat("fa-AF",{weekday:"long"}).format(new Date())}، ${date(new Date())}`;document.getElementById("year").textContent=new Date().getFullYear();
 if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 (async()=>{if(client){await refreshSession();await loadPosts()}else{document.getElementById("connection").textContent="پایگاه داده تنظیم نشده است؛ راهنمای نصب را ببینید.";render()}})();
 </script>
