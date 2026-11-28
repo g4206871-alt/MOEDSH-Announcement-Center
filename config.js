@@ -1,6 +1,6 @@
-// تنظیمات اتصال عمومی Supabase برای سایت MOEDSH
-// فقط کلید Publishable/anon در مرورگر استفاده شود؛ هرگز service_role یا secret را قرار ندهید.
+// فقط این دو مقدار را از Supabase > Project Settings > API بردارید.
+// کلید anon/publishable برای مرورگر است؛ هرگز service_role یا secret key را اینجا نگذارید.
 window.MOEDSH_CONFIG = {
-  SUPABASE_URL: "https://mjpypufpamlsvlaciexf.supabase.co",
-  SUPABASE_ANON_KEY: "sb_publishable_NsficW8gfMN6L70aoLhpBQ_lZ9q7dnw"
+  SUPABASE_URL: "https://YOUR_PROJECT.supabase.co",
+  SUPABASE_ANON_KEY: "YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY"
 };
