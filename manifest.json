@@ -1,11 +1,32 @@
 {
-  "name": "MOEDSH Announcement Center",
-  "short_name": "MOEDSH News",
-  "lang": "fa",
+  "name": "MOEDSH News & Education",
+  "short_name": "MOEDSH",
+  "lang": "fa-AF",
   "dir": "rtl",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#f4f7fb",
-  "theme_color": "#101827",
-  "icons": []
+  "background_color": "#f5f8fe",
+  "theme_color": "#ffffff",
+  "id": "./",
+  "scope": "./",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
 }
