@@ -112,66 +112,6 @@ header{transition:box-shadow .25s}header.scrolled{box-shadow:0 8px 24px rgba(10,
 #accountBtn{max-width:190px}
 @media(max-width:650px){.campus-hero{min-height:390px;margin-top:14px;padding:24px 19px;background-position:54% center}.campus-hero:before{background:linear-gradient(0deg,rgba(5,13,26,.88),rgba(5,13,26,.55) 70%,rgba(5,13,26,.28))}.campus-copy{align-self:flex-end}.campus-hero h1{font-size:32px}.campus-hero .actions{gap:7px;flex-wrap:wrap}.campus-hero .btn{font-size:12px;padding:9px 11px}.campus-credit{left:12px;bottom:8px}}
 
-/* ===== v7: پس‌زمینه دانشگاه هرات، انیمیشن‌ها و ظاهر زیباتر ===== */
-:root{--campus:url('https://hu.edu.af/sites/default/files/2024-12/photo_2024-12-17_16-06-03_1.jpg');--glass:color-mix(in srgb,var(--card) 82%,transparent);--glow:color-mix(in srgb,var(--blue) 32%,transparent)}
-::selection{background:color-mix(in srgb,var(--blue) 30%,transparent)}
-html{scrollbar-width:thin;scrollbar-color:var(--blue) transparent}
-/* پس‌زمینهٔ تمام‌صفحه با تصویر دانشگاه هرات */
-body::before{content:"";position:fixed;inset:-30px;z-index:-1;background:var(--campus) center 40%/cover no-repeat;transform:translate3d(0,calc(var(--sy,0)*-1px),0) scale(1.04);pointer-events:none}
-body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 70%,transparent),color-mix(in srgb,var(--bg) 88%,transparent) 55%,color-mix(in srgb,var(--bg) 95%,transparent))}
-:root[data-theme="dark"] body::after{background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 80%,transparent),color-mix(in srgb,var(--bg) 92%,transparent) 55%,color-mix(in srgb,var(--bg) 97%,transparent))}
-/* نوار پیشرفت اسکرول */
-#scrollbar{position:fixed;top:0;right:0;left:0;height:3px;z-index:12;transform-origin:right center;transform:scaleX(var(--p,0));background:linear-gradient(90deg,#8bb9ff,var(--blue2),var(--blue));pointer-events:none}
-/* هدر شیشه‌ای */
-header{background:color-mix(in srgb,var(--card) 76%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4)}
-.brand img{transition:transform .5s cubic-bezier(.2,.8,.2,1)}.brand:hover img{transform:rotate(-10deg) scale(1.12)}
-/* بخش اصلی (هیرو) */
-.campus-hero{background:linear-gradient(135deg,#0b1f3d,#1765e9 150%);isolation:isolate;border:1px solid rgba(255,255,255,.16);animation:heroIn .9s cubic-bezier(.2,.8,.2,1) both}
-.campus-hero:after{content:"";position:absolute;inset:0;z-index:-1;background:var(--campus) center 44%/cover no-repeat;animation:kenburns 24s ease-in-out infinite alternate;pointer-events:none}
-.campus-hero h1{text-shadow:0 3px 22px rgba(0,0,0,.35)}
-.campus-hero .eyebrow{-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-.campus-hero .btn{padding:12px 22px;border-radius:14px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-.campus-hero .btn:not(.primary):hover{background:rgba(255,255,255,.26)}
-.orb{position:absolute;border-radius:50%;filter:blur(40px);pointer-events:none;z-index:0}
-.orb.o1{width:260px;height:260px;right:-60px;top:-80px;background:radial-gradient(circle,rgba(67,140,255,.55),transparent 70%);animation:drift 9s ease-in-out infinite alternate}
-.orb.o2{width:220px;height:220px;left:8%;bottom:-90px;background:radial-gradient(circle,rgba(255,255,255,.28),transparent 70%);animation:drift 11s ease-in-out -4s infinite alternate-reverse}
-/* دکمه‌ها */
-.btn.primary::before{content:"";position:absolute;top:0;bottom:0;left:-80%;width:55%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);transition:left .7s;pointer-events:none}
-.btn.primary:hover::before{left:135%}
-.btn.primary:hover{transform:translateY(-3px) scale(1.03)}
-.campus-hero .btn.primary::before{animation:sweep 5s ease-in-out 2s infinite}
-.filter.active{background:linear-gradient(135deg,#145de0,#438cff);color:#fff;border-color:transparent;box-shadow:0 6px 16px var(--glow)}
-.filter.active:hover{color:#fff}
-/* آمار، جستجو، کارت‌ها */
-.stat{background:var(--glass);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
-.js .stat.reveal{transition:opacity .6s,transform .25s,box-shadow .25s,border-color .25s}
-.stat:hover,.js .stat.reveal.in:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:color-mix(in srgb,var(--blue) 30%,var(--line))}
-.stat i{transition:transform .3s,background .3s,color .3s}.stat:hover i{transform:rotate(-8deg) scale(1.12);background:var(--blue);color:#fff}
-.section-head h2{position:relative;padding-inline-start:16px}
-.section-head h2::before{content:"";position:absolute;inset-inline-start:0;top:.28em;bottom:.28em;width:5px;border-radius:5px;background:linear-gradient(var(--blue2),var(--blue));transform-origin:top}
-.reveal.in h2::before{animation:grow .7s .15s cubic-bezier(.2,.8,.2,1) both}
-.search{background:var(--glass);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}.search:focus{transform:translateY(-1px)}
-.card{position:relative;overflow:hidden;background:color-mix(in srgb,var(--card) 94%,transparent)}
-.card::before{content:"";position:absolute;top:0;right:0;left:0;height:3px;background:linear-gradient(90deg,var(--blue),var(--blue2));transform:scaleX(0);transform-origin:right center;transition:transform .35s;pointer-events:none}
-.card:hover::before{transform:scaleX(1)}
-.card::after{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),color-mix(in srgb,var(--blue) 13%,transparent),transparent 62%);opacity:0;transition:opacity .3s;pointer-events:none}
-.card:hover::after{opacity:1}
-.news img{transition:filter .4s}.news:hover img{filter:saturate(1.15) brightness(1.04)}
-.tag.urgent{animation:urgent 2.2s infinite}
-.bookcover{transition:transform .3s}.bookrow:hover .bookcover{transform:rotate(-6deg) scale(1.08)}
-.about{background:var(--glass);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-inline-start:4px solid var(--blue)}
-footer{background:var(--glass);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
-/* دکمهٔ بازگشت به بالا */
-#toTop{position:fixed;left:18px;bottom:max(18px,env(safe-area-inset-bottom));z-index:9;width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#145de0,#438cff);color:#fff;font-size:20px;box-shadow:0 10px 24px rgba(23,101,233,.35);opacity:0;transform:translateY(20px) scale(.8);pointer-events:none;transition:opacity .3s,transform .3s}
-#toTop.show{opacity:1;transform:none;pointer-events:auto}#toTop.show:hover{transform:translateY(-4px)}#toTop.show:active{transform:scale(.92)}
-@keyframes heroIn{from{opacity:0;transform:translateY(24px) scale(.98)}}
-@keyframes kenburns{from{transform:scale(1.02)}to{transform:scale(1.12) translate(-1.5%,1%)}}
-@keyframes drift{to{transform:translate(30px,20px) scale(1.15)}}
-@keyframes sweep{0%,55%{left:-80%}100%{left:135%}}
-@keyframes grow{from{transform:scaleY(0)}}
-@keyframes urgent{0%,100%{box-shadow:0 0 0 0 rgba(217,74,74,.4)}50%{box-shadow:0 0 0 6px rgba(217,74,74,0)}}
-@media(max-width:650px){.campus-hero:after{background-position:54% center}.orb.o1{width:180px;height:180px}#toTop{left:12px;width:42px;height:42px}}
-
 </style>
 </head>
 <body>
@@ -183,8 +123,6 @@ footer{background:var(--glass);-webkit-backdrop-filter:blur(12px);backdrop-filte
   <button id="moedshIntroSkip" type="button">رد کردن</button>
 </div>
 
-<div id="scrollbar" aria-hidden="true"></div>
-
 <header><div class="wrap nav">
 <a class="brand" href="#"><img src="./icon.svg" alt=""><span><b>دیدبان</b><small>مرکز خبر و آگاهی</small></span></a>
 
@@ -195,14 +133,14 @@ footer{background:var(--glass);-webkit-backdrop-filter:blur(12px);backdrop-filte
 <button class="btn" id="accountBtn">ورود / ثبت‌نام</button>
 </div></div></header>
 <main class="wrap">
-<section class="hero campus-hero"><div class="campus-copy"><span class="eyebrow">دانشگاه هرات · مرکز خبر و آگاهی</span><h1>دیدبان؛<br><em>آگاهی، اعتماد، آینده</em></h1><p>خبرها، اطلاعیه‌ها و منابع آموزشی را از یک مرجع دنبال کنید.</p><div class="actions"><button class="btn primary" onclick="document.getElementById('news').scrollIntoView({behavior:'smooth'})">مشاهده تازه‌ترین خبرها</button><button class="btn campus-signup" id="heroAccount">ایجاد حساب کاربری</button></div></div><small class="campus-credit">تصویر: وب‌سایت رسمی دانشگاه هرات</small><span class="orb o1" aria-hidden="true"></span><span class="orb o2" aria-hidden="true"></span></section>
+<section class="hero campus-hero"><div class="campus-copy"><span class="eyebrow">دانشگاه هرات · مرکز خبر و آگاهی</span><h1>دیدبان؛<br><em>آگاهی، اعتماد، آینده</em></h1><p>خبرها، اطلاعیه‌ها و منابع آموزشی را از یک مرجع دنبال کنید.</p><div class="actions"><button class="btn primary" onclick="document.getElementById('news').scrollIntoView({behavior:'smooth'})">مشاهده تازه‌ترین خبرها</button><button class="btn campus-signup" id="heroAccount">ایجاد حساب کاربری</button></div></div><small class="campus-credit">تصویر: وب‌سایت رسمی دانشگاه هرات</small></section>
 <section class="stats"><div class="stat"><i>▤</i><div><strong id="totalNews">۰</strong><small>مجموع خبرها</small></div></div><div class="stat"><i>◷</i><div><strong id="todayNews">۰</strong><small>انتشار امروز</small></div></div><div class="stat"><i>⚑</i><div><strong id="urgentNews">۰</strong><small>خبرهای فوری</small></div></div></section>
 <section class="section" id="news"><div class="section-head"><div><h2>آخرین خبرها</h2><small class="muted">تمام خبرهای منتشرشده در این بخش قابل پیگیری است.</small></div><small class="muted" id="todayLabel"></small></div><div class="toolbar"><input class="search" id="search" placeholder="جستجو در خبرها..."><div class="filters" id="filters"></div></div><div class="grid" id="newsGrid"><div class="empty">برای نمایش خبرها، اتصال پایگاه داده را تنظیم کنید.</div></div></section>
 <section class="section" id="library"><div class="section-head"><div><h2>کتابخانه دیجیتال</h2><small class="muted">کتاب‌ها، جزوه‌ها و فایل‌های PDF</small></div></div><div class="grid" id="booksGrid"><div class="empty">کتابی ثبت نشده است.</div></div></section>
 <section class="section about" id="about"><b>درباره دیدبان</b><p class="muted">یک مرکز دیجیتال برای نشر خبرها، اطلاعیه‌ها و منابع آموزشی؛ با دسترسی عمومی، حساب کاربری و مدیریت امن محتوا.</p></section>
 <div class="statusline" id="connection"></div>
 </main>
-<footer><div class="wrap foot"><div><b>دیدبان | مرکز خبر و آگاهی</b><br>تمامی حقوق محفوظ است.</div><div>طراحی و توسعه: <span class="credit">MOEDSH</span></div><div id="footerStatus">نسخه ۷ · بازطراحی</div></div></footer>
+<footer><div class="wrap foot"><div><b>دیدبان | مرکز خبر و آگاهی</b><br>تمامی حقوق محفوظ است.</div><div>طراحی و توسعه: <span class="credit">MOEDSH</span></div><div id="footerStatus">نسخه ۶ · بازطراحی</div></div></footer>
 
 <div class="overlay" id="authModal"><div class="modal"><div class="mhead"><h2 id="authTitle">ورود به حساب</h2><button class="close" data-close="authModal">×</button></div>
 <div class="tabs"><button class="tab active" id="loginTab">ورود</button><button class="tab" id="signupTab">ثبت‌نام</button></div>
@@ -213,8 +151,6 @@ footer{background:var(--glass);-webkit-backdrop-filter:blur(12px);backdrop-filte
 <div class="overlay" id="articleModal"><div class="modal wide"><div class="mhead"><h2 id="articleTitle"></h2><button class="close" data-close="articleModal">×</button></div><small class="muted" id="articleMeta"></small><div id="articleImage"></div><p class="article-body" id="articleBody"></p><hr style="border:0;border-top:1px solid var(--line)"><h3>نظرات کاربران</h3><div id="commentsList"></div><form id="commentForm"><div class="field"><label>نظر شما</label><textarea id="commentText" required maxlength="2000" placeholder="نظر خود را بنویسید..."></textarea></div><button class="btn primary">ارسال نظر برای بررسی</button></form><p class="statusline" id="commentMsg"></p></div></div>
 <div class="overlay" id="adminModal"><div class="modal wide"><div class="mhead"><h2>پنل مدیریت</h2><button class="close" data-close="adminModal">×</button></div><div id="adminGate"><p class="muted">نمایش این پنل به‌تنهایی دسترسی مدیریتی نمی‌دهد؛ مجوز حساب از جدول امن مدیران بررسی می‌شود.</p><button class="btn primary" id="adminLoginOpen">ورود به حساب</button><p class="statusline" id="adminGateMsg"></p></div><div id="adminPanel" class="hidden"><div class="notice" id="adminRole"></div><div class="tabs" id="adminTabs"></div><div id="adminView"></div></div></div></div>
 <div class="overlay" id="managerModal"><div class="modal"><div class="mhead"><h2>مدیریت مدیران</h2><button class="close" data-close="managerModal">×</button></div><form id="managerForm"><div class="field"><label>ایمیل حساب کاربر</label><input id="managerEmail" type="email" required></div><div class="field"><label>نقش</label><select id="managerRole"><option value="content_manager">مدیر محتوا</option><option value="library_manager">مدیر کتابخانه</option><option value="moderator">ناظر نظرات</option><option value="user_manager">مدیر کاربران</option></select></div><button class="btn primary">افزودن مدیر</button></form><p class="statusline" id="managerMsg"></p><div id="managerList" class="list"></div></div></div>
-
-<button id="toTop" type="button" aria-label="بازگشت به بالا">↑</button>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="./config.js"></script>
 <script>
@@ -264,11 +200,28 @@ async function saveProfile(e){e.preventDefault();if(!db||!session)return;let ava
 async function loadNews(){if(!db){say("connection","برای فعال‌شدن امکانات آنلاین، config.js و schema.sql را طبق راهنما تنظیم کنید.");renderNews();return}const {data,error}=await db.from("announcements").select("*").eq("is_published",true).order("created_at",{ascending:false}).limit(100);if(error){say("connection","خطا در دریافت خبرها: "+error.message);return}news=data||[];renderNews()}
 function renderNews(){const q=$("search").value.trim().toLowerCase();const arr=news.filter(n=>(activeCat==="همه"||n.category===activeCat)&&(!q||(n.title+" "+n.body+" "+n.category).toLowerCase().includes(q)));$("newsGrid").innerHTML=arr.length?arr.map(n=>`<article class="card news">${n.image_url?`<img src="${esc(n.image_url)}" loading="lazy" alt="">`:""}<div><span class="tag ${n.importance==="urgent"?"urgent":""}">${esc(n.category)}${n.importance==="urgent"?" • فوری":""}</span></div><h3>${esc(n.title)}</h3><p>${esc(n.body)}</p><div class="news-foot"><small>${fmt(n.created_at)}</small><button class="read" data-open-news="${n.id}">مطالعه کامل ←</button></div></article>`).join(""):'<div class="empty">خبری برای نمایش پیدا نشد.</div>';countTo($("totalNews"),news.length);const day=afghanDayKey(new Date());countTo($("todayNews"),news.filter(n=>afghanDayKey(n.created_at)===day).length);countTo($("urgentNews"),news.filter(n=>n.importance==="urgent").length);$("filters").innerHTML=cats.map(c=>`<button class="filter ${activeCat===c?"active":""}" data-cat="${c}">${c}</button>`).join("");document.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>{activeCat=b.dataset.cat;renderNews()});document.querySelectorAll("[data-open-news]").forEach(b=>b.onclick=()=>openArticle(b.dataset.openNews))}
 $("search").oninput=renderNews;
-async function openArticle(id){const n=news.find(x=>String(x.id)===String(id));if(!n)return;currentArticle=n;$("articleTitle").textContent=n.title;$("articleMeta").textContent=n.category+" • "+fmt(n.created_at);$("articleBody").textContent=n.body;$("articleImage").innerHTML=n.image_url?`<img src="${esc(n.image_url)}" alt="" style="max-width:100%;border-radius:13px;margin:15px 0">`:"";$("commentForm").classList.toggle("hidden",!session);say("commentMsg",session?"":"برای ثبت نظر، وارد حساب کاربری شوید.");await loadComments();open("articleModal")}
-async function loadComments(){if(!db||!currentArticle)return;const {data,error}=await db.from("comments").select("id,body,created_at,profiles(display_name)").eq("announcement_id",currentArticle.id).eq("status","approved").order("created_at",{ascending:true});$("commentsList").innerHTML=error?"خطا در دریافت نظرات":(data||[]).map(c=>`<div class="comment"><b>${esc(c.profiles?.display_name||"کاربر")}</b><small> • ${fmt(c.created_at)}</small><div>${esc(c.body)}</div></div>`).join("")||'<p class="muted">هنوز نظری ثبت نشده است.</p>'}
+async function openArticle(id){const n=news.find(x=>x.id===id);if(!n)return;currentArticle=n;$("articleTitle").textContent=n.title;$("articleMeta").textContent=n.category+" • "+fmt(n.created_at);$("articleBody").textContent=n.body;$("articleImage").innerHTML=n.image_url?`<img src="${esc(n.image_url)}" alt="" style="max-width:100%;border-radius:13px;margin:15px 0">`:"";$("commentForm").classList.toggle("hidden",!session);say("commentMsg",session?"":"برای ثبت نظر، وارد حساب کاربری شوید.");await loadComments();open("articleModal")}
+async function loadCommentAuthors(rows){
+if(!rows||!rows.length)return [];
+const ids=[...new Set(rows.map(c=>c.user_id).filter(Boolean))];
+let names=new Map();
+if(ids.length){
+const {data,error}=await db.from("profiles").select("id,display_name").in("id",ids);
+if(error)console.warn("Comment profile lookup:",error.message);
+else names=new Map((data||[]).map(p=>[p.id,p.display_name]));
+}
+return rows.map(c=>({...c,author_name:names.get(c.user_id)||"کاربر"}));
+}
+async function loadComments(){
+if(!db||!currentArticle)return;
+const {data,error}=await db.from("comments").select("id,body,created_at,user_id").eq("announcement_id",currentArticle.id).eq("status","approved").order("created_at",{ascending:true});
+if(error){console.warn("Comments loading:",error.message);$("commentsList").innerHTML="خطا در دریافت نظرات";return}
+const rows=await loadCommentAuthors(data||[]);
+$("commentsList").innerHTML=rows.map(c=>`<div class="comment"><b>${esc(c.author_name)}</b><small> • ${fmt(c.created_at)}</small><div>${esc(c.body)}</div></div>`).join("")||'<p class="muted">هنوز نظری ثبت نشده است.</p>';
+}
 $("commentForm").onsubmit=async e=>{e.preventDefault();if(!session||!currentArticle)return;const body=$("commentText").value.trim();if(body.length<2)return say("commentMsg","نظر بسیار کوتاه است.");const {data:created,error}=await db.from("comments").insert({announcement_id:currentArticle.id,user_id:session.user.id,body,status:"pending"}).select("id").single();if(error)return say("commentMsg","ارسال نظر ناموفق: "+error.message);$("commentText").value="";say("commentMsg","نظر شما ثبت شد و پس از بررسی مدیر منتشر می‌شود.");if(created?.id)await notifyTelegram({event:"comment",comment_id:created.id})};
 async function loadBooks(){if(!db)return;const {data,error}=await db.from("books").select("*").eq("is_published",true).order("created_at",{ascending:false}).limit(60);if(error){$("booksGrid").innerHTML='<div class="empty">خطا در دریافت کتابخانه.</div>';return}books=data||[];$("booksGrid").innerHTML=books.length?books.map(b=>`<article class="card bookrow"><div class="bookcover">▤</div><div style="min-width:0;flex:1"><b>${esc(b.title)}</b><small class="muted" style="display:block">${esc(b.author||"نویسنده نامشخص")}</small><small class="muted">${esc(b.description||"فایل آموزشی")}</small><div><button class="read" data-book="${b.id}">دریافت PDF ←</button></div></div></article>`).join(""):'<div class="empty">هنوز کتابی منتشر نشده است.</div>';document.querySelectorAll("[data-book]").forEach(b=>b.onclick=()=>downloadBook(b.dataset.book))}
-async function downloadBook(id){const b=books.find(x=>String(x.id)===String(id));if(!b)return;const {data,error}=await db.storage.from("library-files").createSignedUrl(b.file_path,120);if(error)return alert("دریافت فایل ممکن نشد: "+error.message);const a=document.createElement("a");a.href=data.signedUrl;a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove()}
+async function downloadBook(id){const b=books.find(x=>x.id===id);if(!b)return;const {data,error}=await db.storage.from("library-files").createSignedUrl(b.file_path,120);if(error)return alert("دریافت فایل ممکن نشد: "+error.message);window.open(data.signedUrl,"_blank","noopener")}
 async function loadNotifications(){if(!db||!session)return;const {data,error}=await db.from("notifications").select("*").eq("user_id",session.user.id).order("created_at",{ascending:false}).limit(80);if(error)return;const rows=data||[],unread=rows.filter(x=>!x.read_at).length;$("notifCount").textContent=fa(unread);$("notifCount").classList.toggle("hidden",unread===0);$("notifList").innerHTML=rows.length?rows.map(n=>`<div class="listrow"><div><b>${esc(n.title)}</b><small>${esc(n.body||"خبر تازه منتشر شد")} • ${fmt(n.created_at)}</small></div><span class="tag ${n.read_at?"":"urgent"}">${n.read_at?"خوانده‌شده":"جدید"}</span></div>`).join(""):'<div class="empty">اعلانی ندارید.</div>';const ids=rows.filter(x=>!x.read_at).map(x=>x.id);if(ids.length){await db.from("notifications").update({read_at:new Date().toISOString()}).in("id",ids);$("notifCount").classList.add("hidden")}}
 function can(permission){if(!admin)return false;if(admin.role==="super_admin")return true;return admin.permissions?.[permission]===true||({content_manager:["news_manage","media_manage","notifications_manage"],library_manager:["books_manage"],moderator:["comments_moderate"],user_manager:["users_manage"]}[admin.role]||[]).includes(permission)}
 function renderAdminGate(){$("adminGate").classList.toggle("hidden",!!admin);$("adminPanel").classList.toggle("hidden",!admin);if(admin){$("adminRole").textContent="سطح دسترسی: "+({super_admin:"مدیر ارشد",content_manager:"مدیر محتوا",library_manager:"مدیر کتابخانه",moderator:"ناظر نظرات",user_manager:"مدیر کاربران"}[admin.role]||admin.role);renderAdminTabs()}else{const gate=$("adminGate");let msg=adminCheckError?"خطا در بررسی دسترسی: "+adminCheckError:session?"این حساب هنوز در جدول admin_members مدیر ثبت نشده است.":"برای ورود به پنل، ابتدا وارد حساب کاربری شوید.";let line=$("adminGateMsg");if(!line){line=document.createElement("p");line.id="adminGateMsg";line.className="statusline";gate.appendChild(line)}line.textContent=msg}}
@@ -289,7 +242,14 @@ document.querySelectorAll("[data-delnews]").forEach(b=>b.onclick=()=>deleteNews(
 document.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>editNews(b.dataset.edit));
 }
 else if(adminTab==="books"&&can("books_manage")){v.innerHTML=`<form id="bookForm"><div class="field"><label>نام کتاب / جزوه</label><input id="bTitle" required></div><div class="row"><div class="field"><label>نویسنده</label><input id="bAuthor"></div><div class="field"><label>توضیح کوتاه</label><input id="bDesc"></div></div><div class="field"><label>فایل PDF (حداکثر ۲۰ مگابایت)</label><input id="bFile" type="file" accept="application/pdf,.pdf" required></div><button class="btn primary">بارگذاری و انتشار کتاب</button></form><div class="statusline" id="bookMsg"></div>`;$("bookForm").onsubmit=publishBook;}
-else if(adminTab==="comments"&&can("comments_moderate")){const {data,error}=await db.from("comments").select("id,body,created_at,announcement_id,profiles(display_name)").eq("status","pending").order("created_at");v.innerHTML=error?"دریافت نظرات ناموفق":(data||[]).map(c=>`<div class="listrow"><div><b>${esc(c.profiles?.display_name||"کاربر")}</b><small>${esc(c.body)} • ${fmt(c.created_at)}</small></div><div class="actions"><button class="btn small" data-approve="${c.id}">تأیید</button><button class="btn danger small" data-reject="${c.id}">رد</button></div></div>`).join("")||'<div class="empty">نظر در انتظار بررسی وجود ندارد.</div>';document.querySelectorAll("[data-approve]").forEach(b=>b.onclick=()=>moderateComment(b.dataset.approve,"approved"));document.querySelectorAll("[data-reject]").forEach(b=>b.onclick=()=>moderateComment(b.dataset.reject,"rejected"));}
+else if(adminTab==="comments"&&can("comments_moderate")){
+const {data,error}=await db.from("comments").select("id,body,created_at,announcement_id,user_id").eq("status","pending").order("created_at");
+if(error){console.warn("Admin comments loading:",error.message);v.innerHTML="دریافت نظرات ناموفق: "+esc(error.message);return}
+const rows=await loadCommentAuthors(data||[]);
+v.innerHTML=rows.map(c=>`<div class="listrow"><div><b>${esc(c.author_name)}</b><small>${esc(c.body)} • ${fmt(c.created_at)}</small></div><div class="actions"><button class="btn small" data-approve="${c.id}">تأیید</button><button class="btn danger small" data-reject="${c.id}">رد</button></div></div>`).join("")||'<div class="empty">نظر در انتظار بررسی وجود ندارد.</div>';
+document.querySelectorAll("[data-approve]").forEach(b=>b.onclick=()=>moderateComment(b.dataset.approve,"approved"));
+document.querySelectorAll("[data-reject]").forEach(b=>b.onclick=()=>moderateComment(b.dataset.reject,"rejected"));
+}
 else if(adminTab==="managers"&&can("admins_manage")){v.innerHTML=`<p>افزودن و لغو دسترسی مدیران فقط با اختیار مدیر ارشد انجام می‌شود.</p><button class="btn primary" id="openManagers">مدیریت مدیران</button>`;$("openManagers").onclick=loadManagers;}
 else v.innerHTML='<div class="empty">برای این بخش دسترسی ندارید.</div>'}
 async function publishNews(e){
@@ -324,7 +284,7 @@ finally{if($("publishNewsBtn"))$("publishNewsBtn").disabled=false;}
 }
 async function deleteNews(id){if(!confirm("این خبر حذف شود؟"))return;const {error}=await db.from("announcements").delete().eq("id",id);if(error)return alert(error.message);await loadNews();renderAdminView()}
 async function editNews(id){
-const n=news.find(x=>String(x.id)===String(id));if(!n)return;
+const n=news.find(x=>x.id===id);if(!n)return;
 if(!can("news_manage"))return alert("دسترسی ویرایش ندارید.");
 const v=$("adminView");
 v.innerHTML=`<div class="mhead"><h3>ویرایش کامل اطلاعیه</h3><button class="btn ghost small" id="cancelEditNews">بازگشت</button></div>
@@ -367,7 +327,7 @@ async function moderateComment(id,status){const {error}=await db.from("comments"
 async function loadManagers(){if(!can("admins_manage"))return;open("managerModal");const {data,error}=await db.from("admin_members").select("user_id,role,created_at");$("managerList").innerHTML=error?"خطا در دریافت مدیران":(data||[]).map(m=>`<div class="listrow"><div><b>${esc(m.user_id)}</b><small>${esc(m.role)}</small></div>${m.role!=="super_admin"?`<button class="btn danger small" data-revoke="${m.user_id}">لغو دسترسی</button>`:""}</div>`).join("");document.querySelectorAll("[data-revoke]").forEach(b=>b.onclick=async()=>{if(!confirm("دسترسی این مدیر لغو شود؟"))return;const {error}=await db.rpc("revoke_admin_member",{target_user_id:b.dataset.revoke});say("managerMsg",error?error.message:"دسترسی لغو شد.");loadManagers()})}
 $("managerForm").onsubmit=async e=>{e.preventDefault();const {error}=await db.rpc("grant_admin_by_email",{target_email:$("managerEmail").value.trim(),target_role:$("managerRole").value});say("managerMsg",error?"افزودن مدیر ناموفق: "+error.message:"مدیر اضافه شد.");if(!error){e.target.reset();loadManagers()}};
 $("adminLoginOpen").onclick=()=>{authMode="login";renderAuth();open("authModal")};
-
+$("adminOpen")?.addEventListener("click",()=>open("adminModal"));
 async function boot(){if(!db){say("connection","اتصال Supabase تنظیم نشده است. فایل config.js و راهنمای نصب را تکمیل کنید.");renderNews();return}const {data}=await db.auth.getSession();session=data.session;if(session){await afterAuth(session)}else{updateAccountButton()}await loadNews();await loadBooks();db.auth.onAuthStateChange(async(_event,s)=>{session=s;if(s){await afterAuth(s)}else{profile=null;admin=null;renderAdminGate();updateAccountButton()}});}
 $("todayLabel").textContent=new Intl.DateTimeFormat("fa-AF",{weekday:"long",timeZone:"Asia/Kabul"}).format(new Date())+"، "+afghanDate(new Date());
 boot();
@@ -405,7 +365,6 @@ if("IntersectionObserver"in window&&!rm){const els=document.querySelectorAll(".s
   skip?.addEventListener("click",closeIntro);
   video.addEventListener("ended",closeIntro,{once:true});
   video.addEventListener("error",closeIntro,{once:true});
-  const srcEl=video.querySelector("source");if(srcEl)srcEl.addEventListener("error",closeIntro,{once:true});
   // Fallback: the intro never blocks the site for longer than about 4.2 seconds.
   window.setTimeout(closeIntro,4200);
   if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){
@@ -417,23 +376,6 @@ if("IntersectionObserver"in window&&!rm){const els=document.querySelectorAll(".s
     playAttempt.catch(closeIntro);
   }
 })();
-</script>
-
-<script>
-/* v7: نوار پیشرفت، پارالکس پس‌زمینه، نور دنبال‌کنندهٔ کارت‌ها، بازگشت به بالا */
-try{(()=>{
-const rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
-const root=document.documentElement,up=document.getElementById("toTop");
-let busy=false;
-function frame(){busy=false;const y=window.scrollY||0,h=root.scrollHeight-innerHeight;
-root.style.setProperty("--p",h>0?Math.min(1,y/h).toFixed(4):"0");
-if(!rm)root.style.setProperty("--sy",String(Math.min(y*.05,28)));
-if(up)up.classList.toggle("show",y>500)}
-addEventListener("scroll",()=>{if(!busy){busy=true;requestAnimationFrame(frame)}},{passive:true});
-addEventListener("resize",frame);frame();
-if(up)up.addEventListener("click",()=>scrollTo({top:0,behavior:rm?"auto":"smooth"}));
-if(!rm)document.addEventListener("pointermove",e=>{const c=e.target.closest&&e.target.closest(".card");if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty("--mx",(e.clientX-r.left)+"px");c.style.setProperty("--my",(e.clientY-r.top)+"px")},{passive:true});
-})()}catch(e){console.warn("v7:",e)}
 </script>
 
 </body></html>
