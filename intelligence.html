@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1220">
+<meta name="description" content="هوش‌سنجی دیدبان؛ چالش‌های تصویری، عددی و تمرکز">
+<title>هوش‌سنجی | دیدبان</title>
+<style>
+:root{color-scheme:dark;--bg:#08111f;--panel:#101d30;--panel2:#172740;--line:#263954;--text:#edf4ff;--muted:#9eb0c9;--blue:#4b9cff;--cyan:#56e0d0;--gold:#ffc66d;--good:#42d392;--bad:#ff6e7a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#18365b 0,transparent 36%),radial-gradient(ellipse at 90% 25%,#17294a 0,transparent 32%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+a{color:inherit;text-decoration:none}.wrap{width:min(1050px,calc(100% - 28px));margin:auto}
+header{border-bottom:1px solid #ffffff14;background:#08111fbd;backdrop-filter:blur(14px);position:sticky;top:0;z-index:5}
+.nav{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:10px;font-weight:800}.mark{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#236bd2,#37c7c1);display:grid;place-items:center;font-size:22px;box-shadow:0 8px 25px #1684db45}.brand small{display:block;color:var(--muted);font-size:10px;font-weight:400;margin-top:3px}.navlinks{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.btn{border:1px solid var(--line);background:#17263b;color:var(--text);padding:10px 15px;border-radius:12px;font:inherit;font-size:13px;cursor:pointer}.btn.primary{background:linear-gradient(135deg,#246bd2,#188caa);border:0;font-weight:700}.btn:disabled{opacity:.45;cursor:not-allowed}
+main{padding:25px 0 55px}.intro{text-align:center;padding:28px 12px 20px}.eyebrow{color:var(--cyan);font-size:12px;font-weight:bold;letter-spacing:.4px}.intro h1{font-size:clamp(25px,5vw,40px);margin:12px 0 9px}.intro p{color:var(--muted);margin:0;line-height:1.9;font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0 18px}.stat,.panel{background:linear-gradient(145deg,#122139ed,#0e1a2bed);border:1px solid var(--line);border-radius:19px}.stat{padding:13px;text-align:center}.stat strong{display:block;font-size:22px;color:#fff}.stat span{font-size:11px;color:var(--muted)}
+.panel{padding:18px;margin:14px 0}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.panel-head h2{font-size:17px;margin:0}.pill{font-size:11px;padding:6px 10px;border-radius:99px;background:#1d3b5d;color:#9ed5ff}.challenge-area{min-height:300px;display:grid;place-items:center;background:linear-gradient(145deg,#0b1728,#0e1b2e);border:1px dashed #385170;border-radius:17px;padding:18px;overflow:hidden}
+.instruction{font-size:15px;font-weight:bold;text-align:center;margin:0 0 16px}.hint{font-size:11px;color:var(--muted);text-align:center;margin:12px 0 0}
+.number-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;width:min(520px,100%);direction:ltr}
+.num-cell{min-height:49px;border:1px solid #314965;border-radius:11px;background:#172941;color:#eaf3ff;font-weight:800;font-size:clamp(15px,3.5vw,21px);cursor:pointer;transition:.12s}
+.num-cell:active{transform:scale(.95)}.num-cell:hover{border-color:var(--cyan);background:#203c5a}
+.shape-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:min(440px,100%);direction:ltr}
+.shape-cell{aspect-ratio:1;border:1px solid #314965;border-radius:14px;background:#172941;display:grid;place-items:center;font-size:clamp(28px,7vw,44px);cursor:pointer}
+.shape-cell:hover{background:#203c5a;border-color:var(--cyan)}
+.sequence{display:flex;align-items:center;justify-content:center;gap:clamp(8px,3vw,20px);flex-wrap:wrap;direction:ltr}
+.sequence span{font-size:clamp(26px,6vw,42px);font-weight:800;background:#172941;border:1px solid #314965;border-radius:13px;padding:13px 17px;min-width:55px;text-align:center}
+.sequence .missing{color:var(--gold);border-style:dashed}
+.options{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;width:min(420px,100%);margin-top:18px}
+.option{min-height:58px;border:1px solid #314965;background:#172941;border-radius:13px;color:white;font-size:22px;cursor:pointer}
+.option:hover{border-color:var(--cyan);background:#203c5a}
+.answer-input{width:min(220px,100%);padding:13px;border-radius:12px;border:1px solid #385170;background:#0a1627;color:#fff;font-size:20px;text-align:center}
+.timerbar{height:8px;background:#26364b;border-radius:20px;overflow:hidden;margin:12px 0}.timerbar i{height:100%;display:block;width:100%;background:linear-gradient(90deg,#48d5c3,#4a9bff);transition:width .2s linear}
+.actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:16px}.status{min-height:26px;text-align:center;font-size:13px;color:var(--muted);margin-top:12px}.status.good{color:var(--good)}.status.bad{color:var(--bad)}
+.bottom-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.list{display:grid;gap:8px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#14243a;padding:10px 12px;border-radius:11px;font-size:12px}.row small{color:var(--muted)}.empty{color:var(--muted);font-size:12px;text-align:center;padding:16px}
+footer{text-align:center;color:#71839c;font-size:11px;padding:20px}
+@media(max-width:650px){.wrap{width:calc(100% - 20px)}.nav{min-height:62px}.navlinks .btn{padding:8px 10px;font-size:11px}.stats{gap:7px}.stat{padding:10px 5px}.stat strong{font-size:19px}.stat span{font-size:10px}.panel{padding:13px}.challenge-area{min-height:280px;padding:12px}.number-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.num-cell{min-height:45px}.bottom-grid{grid-template-columns:1fr}.intro{padding-top:22px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="brand" href="./index.html"><span class="mark">🧠</span><span>دیدبان<small>مرکز هوش‌سنجی و چالش ذهنی</small></span></a>
+<div class="navlinks"><a class="btn" href="./index.html">بازگشت به دیدبان</a><span class="pill" id="accountState">حالت مهمان</span></div>
+</div></header>
+<main class="wrap">
+<section class="intro"><span class="eyebrow">DIDBAN BRAIN CHALLENGE</span><h1>هر لحظه، یک چالش تازه</h1><p>تمرکز، سرعت تشخیص، حافظه و قدرت دیداری خود را با تمرین‌های عددی و تصویری بسنجید.<br>در این بخش پرسش متنی و آزمون چهارگزینه‌ای عمومی وجود ندارد.</p></section>
+<section class="stats">
+<div class="stat"><strong id="played">۰</strong><span>چالش‌های انجام‌شده</span></div>
+<div class="stat"><strong id="accuracy">۰٪</strong><span>درصد پاسخ درست</span></div>
+<div class="stat"><strong id="best">۰</strong><span>بهترین امتیاز</span></div>
+</section>
+<section class="panel">
+<div class="panel-head"><h2 id="challengeTitle">چالش آماده است</h2><span class="pill" id="difficulty">تصادفی</span></div>
+<div class="instruction" id="instruction">برای دریافت اولین چالش، دکمه زیر را بزنید.</div>
+<div class="timerbar"><i id="timerFill"></i></div>
+<div class="panel-head" style="margin:0 0 10px"><small style="color:var(--muted)" id="timerText">زمان پس از شروع محاسبه می‌شود</small><small style="color:var(--muted)" id="challengeType">چالش تصویری و عددی</small></div>
+<div class="challenge-area" id="challengeArea"><div class="empty">چالش‌ها به‌صورت خودکار و تصادفی ساخته می‌شوند.</div></div>
+<div class="status" id="status" aria-live="polite"></div>
+<div class="actions"><button class="btn primary" id="newChallenge">شروع چالش تصادفی</button><button class="btn" id="skipChallenge" disabled>رد کردن و چالش بعدی</button></div>
+<p class="hint">هر چالش زمان مخصوص خود را دارد. دقت و سرعت هر دو در امتیاز نهایی اثر می‌گذارند.</p>
+</section>
+<section class="bottom-grid">
+<div class="panel"><div class="panel-head"><h2>عملکرد من</h2><span class="pill">در همین دستگاه</span></div><div class="list" id="history"><div class="empty">هنوز چالشی انجام نشده است.</div></div></div>
+<div class="panel"><div class="panel-head"><h2>برترین کاربران دیدبان</h2><span class="pill">امتیازها</span></div><div class="list" id="leaderboard"><div class="empty">برای نمایش رتبه‌بندی، اتصال و جدول امتیازها را فعال کنید.</div></div></div>
+</section>
+</main>
+<footer>دیدبان | هوش‌سنجی تصویری و عددی · این امتیازها معیار تشخیصی IQ استاندارد نیستند.</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./config.js"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const cfg=window.MOEDSH_CONFIG||{},configured=!!(cfg.SUPABASE_URL&&cfg.SUPABASE_ANON_KEY);
+const db=configured?supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}):null;
+let session=null,current=null,timer=null,remaining=0,startedAt=0,answered=false,score=0,correctCount=0,played=0,best=0,history=[];
+const localKey='didban-brain-v1';
+function loadLocal(){try{const x=JSON.parse(localStorage.getItem(localKey)||'{}');score=x.score||0;correctCount=x.correct||0;played=x.played||0;best=x.best||0;history=x.history||[]}catch(e){}renderStats()}
+function saveLocal(){localStorage.setItem(localKey,JSON.stringify({score,correct:correctCount,played,best,history:history.slice(0,12)}))}
+function renderStats(){$('played').textContent=fa(played);$('accuracy').textContent=fa(played?Math.round(correctCount/played*100):0)+'٪';$('best').textContent=fa(best);$('history').innerHTML=history.length?history.slice(0,8).map(x=>`<div class="row"><span>${x.name}</span><small>${x.ok?'درست':'نادرست'} · ${fa(x.points)} امتیاز</small></div>`).join(''):'<div class="empty">هنوز چالشی انجام نشده است.</div>'}
+function rand(a,b){return Math.floor(Math.random()*(b-a+1))+a}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=rand(0,i);[a[i],a[j]]=[a[j],a[i]]}return a}
+function setStatus(t,c=''){$('status').textContent=t;$('status').className='status '+c}
+function stopTimer(){if(timer){clearInterval(timer);timer=null}}
+function startTimer(seconds){remaining=seconds;$('timerText').textContent='زمان باقی‌مانده: '+fa(remaining)+' ثانیه';$('timerFill').style.width='100%';stopTimer();timer=setInterval(()=>{remaining=Math.max(0,remaining-1);$('timerText').textContent='زمان باقی‌مانده: '+fa(remaining)+' ثانیه';$('timerFill').style.width=(remaining/seconds*100)+'%';if(remaining<=0){stopTimer();finish(false,'زمان تمام شد!')}} ,1000)}
+function pickChallenge(){const types=['findNumber','oddShape','sequence','countShape'];const type=types[rand(0,types.length-1)];const level=rand(1,5);const seconds=[18,16,14,12,10][level-1];return makeChallenge(type,level,seconds)}
+function makeChallenge(type,level,seconds){
+ if(type==='findNumber'){const target=String(rand(10,99)),near=target.split('').reverse().join('');const total=level<3?30:40;const cells=Array.from({length:total},()=>{let v=String(rand(10,99));while(v===target)v=String(rand(10,99));return v});let idx=rand(0,total-1);cells[idx]=target;return {type,name:'شکار عدد',instruction:`عدد ${target} را در میان عددهای مختلف پیدا کن.`,seconds,answer:String(idx),data:{cells,target}}}
+ if(type==='oddShape'){const shapes=['●','◆','▲','■','⬟','✦'];const main=shapes[rand(0,shapes.length-1)];let odd=shapes[rand(0,shapes.length-1)];while(odd===main)odd=shapes[rand(0,shapes.length-1)];const total=16,idx=rand(0,total-1),cells=Array(total).fill(main);cells[idx]=odd;return {type,name:'شکل متفاوت',instruction:'شکلی را پیدا کن که با بقیه فرق دارد.',seconds,answer:String(idx),data:{cells}}}
+ if(type==='sequence'){const start=rand(2,12),step=rand(2,level*3+2),arr=Array.from({length:5},(_,i)=>start+i*step),missing=arr[4],opts=shuffle([missing,missing+step,missing-step,missing+step*2].filter((v,i,a)=>a.indexOf(v)===i));while(opts.length<4)opts.push(missing+rand(1,15));return {type,name:'تکمیل الگوی عددی',instruction:'عدد جای خالی را از میان گزینه‌های عددی پیدا کن.',seconds,answer:String(missing),data:{arr:arr.slice(0,4),opts:shuffle(opts).slice(0,4)}}}
+ const target=['●','◆','▲'][rand(0,2)],others=['●','◆','▲','■','✦'],total=level<3?24:36,cells=Array.from({length:total},()=>others[rand(0,others.length-1)]),count=rand(4,Math.min(10,level+5));let positions=shuffle([...Array(total).keys()]).slice(0,count);positions.forEach(i=>cells[i]=target);return {type:'countShape',name:'شمارش سریع',instruction:`تعداد شکل ${target} را در تصویر بشمار.`,seconds,answer:String(count),data:{cells,target}}
+}
+function renderChallenge(c){$('challengeTitle').textContent=c.name;$('difficulty').textContent=['آسان','متوسط','پیشرفته','سخت','بسیار سخت'][c.seconds===18?0:c.seconds===16?1:c.seconds===14?2:c.seconds===12?3:4];$('instruction').textContent=c.instruction;$('challengeType').textContent='چالش تصادفی';const area=$('challengeArea');
+ if(c.type==='findNumber'||c.type==='countShape'){area.innerHTML='<div class="number-grid">'+c.data.cells.map((v,i)=>`<button class="num-cell" data-answer="${i}">${v}</button>`).join('')+'</div>';if(c.type==='findNumber')area.querySelectorAll('[data-answer]').forEach(b=>b.onclick=()=>finish(b.dataset.answer===c.answer,b.dataset.answer===c.answer?'عدد درست پیدا شد.':'این خانه درست نیست.'))}
+ else if(c.type==='oddShape'){area.innerHTML='<div class="shape-grid">'+c.data.cells.map((v,i)=>`<button class="shape-cell" data-answer="${i}">${v}</button>`).join('')+'</div>';area.querySelectorAll('[data-answer]').forEach(b=>b.onclick=()=>finish(b.dataset.answer===c.answer,b.dataset.answer===c.answer?'شکل متفاوت را درست تشخیص دادی.':'این شکل متفاوت نیست.'))}
+ else{area.innerHTML=`<div><div class="sequence">${c.data.arr.map(v=>`<span>${v}</span>`).join('')}<span class="missing">؟</span></div><div class="options">${c.data.opts.map(v=>`<button class="option" data-value="${v}">${v}</button>`).join('')}</div></div>`;area.querySelectorAll('[data-value]').forEach(b=>b.onclick=()=>finish(b.dataset.value===c.answer,b.dataset.value===c.answer?'الگو را درست تکمیل کردی.':'عدد انتخاب‌شده درست نیست.'))}
+ if(c.type==='countShape'){const box=document.createElement('div');box.style.cssText='display:flex;gap:8px;align-items:center;justify-content:center;margin-top:12px;flex-wrap:wrap';box.innerHTML='<input class="answer-input" id="countAnswer" type="number" min="0" max="36" placeholder="تعداد شکل"><button class="btn primary" id="countSubmit">ثبت</button>';area.appendChild(box);$('countSubmit').onclick=()=>finish($('countAnswer').value===c.answer,$('countAnswer').value===c.answer?'شمارش درست است.':'تعداد درست نیست.')}
+}
+function finish(ok,msg){if(!current||answered)return;answered=true;stopTimer();const elapsed=Math.max(0,Math.round((Date.now()-startedAt)/1000));const points=ok?Math.max(10,100-elapsed*3+remaining*2):0;played++;if(ok)correctCount++;score+=points;best=Math.max(best,points);history.unshift({name:current.name,ok,points});history=history.slice(0,12);saveLocal();renderStats();setStatus(msg+(ok?' امتیاز: '+fa(points):''),ok?'good':'bad');$('skipChallenge').disabled=false;$('newChallenge').textContent='چالش بعدی';if(ok&&db&&session)saveResult(current,points,elapsed,true)}
+async function saveResult(c,points,elapsed,ok){const {error}=await db.from('brain_challenge_results').insert({user_id:session.user.id,display_name:session.user.user_metadata?.display_name||session.user.email.split('@')[0],challenge_type:c.type,score:points,duration_seconds:elapsed,correct:ok});if(error)console.warn('Brain score was not saved:',error.message);else loadLeaderboard()}
+async function loadLeaderboard(){if(!db)return;const {data,error}=await db.from('brain_challenge_results').select('display_name,score').order('score',{ascending:false}).limit(10);if(error){$('leaderboard').innerHTML='<div class="empty">برای فعال شدن جدول برترین‌ها، فایل SQL هوش‌سنجی را در پایگاه داده اجرا کنید.</div>';return}const rows=data||[];$('leaderboard').innerHTML=rows.length?rows.map((r,i)=>`<div class="row"><span>${fa(i+1)}. ${escapeHtml(r.display_name||'کاربر دیدبان')}</span><small>${fa(r.score)} امتیاز</small></div>`).join(''):'<div class="empty">هنوز امتیازی ثبت نشده است.</div>'}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function nextChallenge(){stopTimer();answered=false;current=pickChallenge();startedAt=Date.now();renderChallenge(current);setStatus('چالش شروع شد. با دقت و سرعت عمل کن.');$('skipChallenge').disabled=false;$('newChallenge').textContent='چالش جدید';startTimer(current.seconds)}
+$('newChallenge').onclick=nextChallenge;$('skipChallenge').onclick=()=>{if(!current)return;stopTimer();answered=true;setStatus('این چالش رد شد. چالش بعدی را شروع کن.');$('skipChallenge').disabled=true;$('newChallenge').textContent='چالش بعدی'};
+async function boot(){loadLocal();if(db){const {data}=await db.auth.getSession();session=data.session;if(session){$('accountState').textContent='کاربر واردشده';await loadLeaderboard()}else $('accountState').textContent='حالت مهمان';db.auth.onAuthStateChange((_e,s)=>{session=s;$('accountState').textContent=s?'کاربر واردشده':'حالت مهمان';if(s)loadLeaderboard()})}}
+boot();
+</script>
+</body></html>

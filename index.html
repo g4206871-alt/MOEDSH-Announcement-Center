@@ -143,6 +143,29 @@ header{background:color-mix(in srgb,var(--card) 88%,transparent);border-bottom-c
 @media(max-width:600px){.reader-modal{height:94vh;padding:12px}.reader-frame-wrap{min-height:65vh}}
 
 </style>
+
+<style id="didban-header-layout-fix">
+/* اصلاح چیدمان نوار بالایی دیدبان */
+header .wrap.nav{box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:76px;height:auto;padding-top:10px;padding-bottom:10px;width:100%;}
+header .brand{display:flex;align-items:center;gap:10px;flex:0 1 auto;min-width:0;max-width:42%;}
+header .brand img{flex:0 0 46px;width:46px;height:46px;object-fit:contain;}
+header .brand span{display:flex;flex-direction:column;min-width:0;line-height:1.5;}
+header .brand b,header .brand small{white-space:normal;overflow-wrap:anywhere;}
+header .nav-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex:0 1 auto;min-width:0;flex-wrap:wrap;}
+header .nav-actions .btn,header .nav-actions .iconbtn{box-sizing:border-box;white-space:nowrap;max-width:100%;}
+@media(max-width:760px){
+ header .wrap.nav{min-height:0;gap:10px;padding-top:10px;padding-bottom:10px;align-items:center;flex-wrap:wrap;}
+ header .brand{max-width:100%;flex:1 1 100%;justify-content:center;text-align:center;}
+ header .brand img{width:40px;height:40px;flex-basis:40px;}
+ header .brand b{font-size:17px;}
+ header .brand small{font-size:11px;}
+ header .nav-actions{width:100%;flex:1 1 100%;display:flex;justify-content:center;align-items:center;gap:7px;flex-wrap:nowrap;}
+ header .nav-actions .btn{flex:1 1 0;min-width:0;padding:9px 7px;font-size:12px;text-align:center;overflow:hidden;text-overflow:ellipsis;}
+ header .nav-actions .iconbtn{flex:0 0 38px;width:38px;height:38px;padding:0;display:inline-flex;align-items:center;justify-content:center;}
+}
+@media(max-width:360px){header .nav-actions{gap:5px;}header .nav-actions .btn{font-size:11px;padding-left:4px;padding-right:4px;}header .nav-actions .iconbtn{flex-basis:34px;width:34px;height:34px;}}
+</style>
+
 </head>
 <body>
 
@@ -158,6 +181,7 @@ header{background:color-mix(in srgb,var(--card) 88%,transparent);border-bottom-c
 
 <div class="nav-actions">
 <a class="btn" href="./honeycomb.html" style="text-decoration:none" aria-label="گروه‌ها">گروه‌ها</a>
+<a class="btn" href="./intelligence.html" style="text-decoration:none" aria-label="هوش‌سنجی">هوش‌سنجی</a>
 <button class="iconbtn" id="themeBtn" title="تغییر حالت">◐</button>
 <button class="iconbtn" id="notifBtn" title="اعلان‌ها">♧<span class="count hidden" id="notifCount">0</span></button>
 <button class="btn hidden" id="adminOpen">مدیریت</button>
