@@ -126,6 +126,48 @@ header .nav:after{content:"";position:absolute;inset:auto 30px 0;height:2px;bord
 .toast{background:#3a2f1c;color:#fff7e6}.toast.ok{background:#3f8f6b;color:#fff}.toast.err{background:#c4553f;color:#fff}
 :focus-visible{outline-color:rgba(201,150,47,.6)}
 @media(max-width:560px){header .nav{height:62px;border-radius:20px}.hero{padding:24px 18px;border-radius:24px}}
+
+/* اصلاح نوار بالایی بخش گروه‌ها */
+header{width:100%;z-index:50}
+header .nav{
+  height:auto!important; min-height:70px; padding:12px 18px!important;
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between;
+  gap:12px 18px; overflow:visible;
+}
+header .brand{
+  flex:1 1 260px; min-width:0; max-width:100%;
+  display:flex; align-items:center; gap:12px;
+}
+header .brand>span:last-child{min-width:0;display:block}
+header .brand b,header .brand small{
+  display:block; max-width:100%; overflow-wrap:anywhere; white-space:normal;
+}
+header .brand b{font-size:clamp(14px,2vw,19px);line-height:1.45}
+header .brand small{font-size:11px;line-height:1.6}
+header .logo{flex:0 0 46px}
+header .nav-actions{
+  flex:0 1 auto; min-width:0; display:flex; flex-wrap:wrap;
+  align-items:center; justify-content:flex-end; gap:8px;
+}
+header .nav-actions .btn{
+  min-width:0; max-width:100%; white-space:normal;
+  overflow-wrap:anywhere; text-align:center; line-height:1.5;
+}
+@media(max-width:650px){
+  header .nav{width:calc(100% - 20px)!important;margin:10px auto 0!important;
+    justify-content:center;gap:9px;padding:12px!important;border-radius:18px}
+  header .brand{flex:1 1 100%;justify-content:center;text-align:center;gap:9px}
+  header .brand>span:last-child{text-align:right}
+  header .nav-actions{flex:1 1 100%;justify-content:center;width:100%;gap:7px}
+  header .nav-actions .btn{flex:1 1 145px;padding:8px 10px;font-size:12px}
+  header .logo{width:40px;height:40px;flex-basis:40px}
+}
+@media(max-width:360px){
+  header .nav-actions .btn{flex-basis:100%;font-size:11px}
+  header .brand b{font-size:14px}
+  header .brand small{font-size:9px}
+}
+
 </style></head>
 <body>
 <div class="bgfx" aria-hidden="true"><i></i><i></i><b style="--s:90px;--x:6%;--y:22%;--d:11s"></b><b style="--s:60px;--x:84%;--y:12%;--d:9s"></b><b style="--s:120px;--x:72%;--y:62%;--d:14s"></b><b style="--s:50px;--x:20%;--y:74%;--d:8s"></b><b style="--s:70px;--x:48%;--y:8%;--d:12s"></b><b style="--s:40px;--x:92%;--y:44%;--d:10s"></b></div>
