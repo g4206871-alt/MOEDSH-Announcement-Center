@@ -173,6 +173,60 @@ header{background:color-mix(in srgb,var(--card) 88%,transparent);border-bottom-c
 @media(min-width:760px){#adminPanel{display:grid;grid-template-columns:190px minmax(0,1fr);grid-template-rows:auto 1fr;gap:14px}#adminPanel>.notice{grid-column:1/-1}#adminPanel .tabs{grid-column:1;grid-row:2}#adminPanel #adminView{grid-column:2;grid-row:2}}
 @media(max-width:759px){#adminModal .modal.wide{width:100vw;height:100dvh;max-height:100dvh;border-radius:0}#adminPanel .tabs{width:100%;min-width:0;flex-direction:row;overflow:auto;white-space:nowrap;padding:7px}#adminPanel .tab{width:auto;flex:none}#adminPanel{padding:10px}}
 
+
+
+/* Didban admin UI repair v2: desktop sidebar + mobile touch layout */
+#adminModal{padding:0!important;align-items:stretch!important;justify-content:center!important;background:rgba(3,9,17,.88)!important}
+#adminModal>.modal.wide{width:min(1480px,97vw)!important;height:min(94dvh,980px)!important;max-height:96dvh!important;margin:auto!important;padding:0!important;display:flex!important;flex-direction:column!important;overflow:hidden!important;border:1px solid #34465a!important;border-radius:16px!important;background:#101a27!important;color:#edf4fb!important}
+#adminModal .mhead{flex:0 0 auto!important;min-height:58px!important;padding:10px 18px!important;margin:0!important;background:#f3f5f7!important;color:#172536!important;border-bottom:1px solid #d6dde5!important}
+#adminModal .mhead h2{color:#172536!important;font-size:17px!important}
+#adminModal .close{background:#e5ebf1!important;color:#172536!important;border:1px solid #cbd5df!important;min-width:40px!important;min-height:40px!important}
+#adminGate{padding:22px!important;overflow:auto!important;color:#eaf1f8!important}
+#adminGate .muted,#adminGate .statusline{color:#c2d0df!important}
+#adminPanel:not(.hidden){display:grid!important;grid-template-columns:220px minmax(0,1fr)!important;grid-template-rows:auto minmax(0,1fr)!important;gap:14px!important;flex:1 1 auto!important;min-height:0!important;overflow:hidden!important;padding:15px!important;background:#101a27!important;color:#edf4fb!important}
+#adminPanel>.notice{grid-column:1/-1!important;grid-row:1!important;margin:0!important;background:#1a2a3b!important;border:1px solid #344a60!important;color:#d9e8f7!important;line-height:1.8!important}
+#adminPanel>#adminTabs{grid-column:1!important;grid-row:2!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;align-self:stretch!important;gap:7px!important;width:auto!important;min-width:0!important;max-height:100%!important;overflow-y:auto!important;overflow-x:hidden!important;margin:0!important;padding:10px!important;float:none!important;white-space:normal!important;background:#0b1420!important;border:1px solid #2b3d50!important;border-radius:13px!important}
+#adminPanel #adminTabs .tab{display:flex!important;align-items:center!important;justify-content:flex-start!important;width:100%!important;min-height:43px!important;flex:0 0 auto!important;padding:10px 12px!important;text-align:right!important;white-space:normal!important;overflow:visible!important;background:#172536!important;border:1px solid #30465c!important;border-radius:9px!important;color:#e2edf8!important;font-size:13px!important;font-weight:700!important;opacity:1!important;visibility:visible!important}
+#adminPanel #adminTabs .tab.active{background:#155e63!important;border:1px solid #43b9aa!important;border-right:4px solid #62d8c5!important;color:#fff!important}
+#adminPanel #adminView{grid-column:2!important;grid-row:2!important;display:block!important;min-width:0!important;min-height:0!important;width:100%!important;max-width:100%!important;overflow:auto!important;padding:2px 5px 18px!important;color:#edf4fb!important;overscroll-behavior:contain!important}
+#adminPanel #adminView h3,#adminPanel #adminView label,#adminPanel #adminView p{color:inherit}
+#adminPanel .admin-kpi,#adminPanel .listrow,#adminPanel .admin-table-wrap,#adminPanel .push-status{background:#172536!important;border-color:#34485c!important;color:#edf4fb!important}
+#adminPanel .admin-kpi small,#adminPanel .statusline,#adminPanel .muted{color:#b9c9d9!important}
+#adminPanel .admin-kpi strong{color:#79ddca!important}
+#adminPanel .admin-table-wrap{max-width:100%!important;overflow-x:auto!important;-webkit-overflow-scrolling:touch!important}
+#adminPanel .admin-table{min-width:680px!important;color:#edf4fb!important}
+#adminPanel .admin-table th{background:#23364b!important;color:#e0ebf5!important}
+#adminPanel .admin-table td{color:#edf4fb!important;border-color:#34485c!important}
+#adminPanel .admin-toolbar input,#adminPanel .admin-toolbar select,#adminPanel #adminView input,#adminPanel #adminView textarea,#adminPanel #adminView select{min-width:0!important;max-width:100%!important;background:#0d1825!important;border:1px solid #435a70!important;color:#f4f8fc!important}
+#adminPanel #adminView input::placeholder,#adminPanel #adminView textarea::placeholder{color:#a9bacb!important;opacity:1!important}
+#adminPanel #adminView .btn{min-height:40px!important;padding:9px 13px!important;background:#263d55!important;border:1px solid #49627b!important;color:#fff!important;font-weight:700!important;opacity:1!important;visibility:visible!important}
+#adminPanel #adminView .btn.primary{background:#087f79!important;border-color:#29b8a8!important;color:#fff!important}
+#adminPanel #adminView .btn.danger{background:#542b35!important;border-color:#a44c5c!important;color:#fff!important}
+#adminPanel #adminView .notice{background:#1b3044!important;color:#e3effa!important;border-color:#38536c!important}
+#adminPanel .chart-track{background:#2b4054!important}
+#adminPanel .chart-fill{background:linear-gradient(90deg,#278f91,#70d9c2)!important}
+#adminPanel button:focus-visible,#adminPanel input:focus-visible,#adminPanel select:focus-visible,#adminPanel textarea:focus-visible{outline:3px solid #69d8ca!important;outline-offset:2px!important}
+@media(max-width:800px){
+ #adminModal{align-items:stretch!important;justify-content:stretch!important}
+ #adminModal>.modal.wide{width:100vw!important;height:100dvh!important;max-height:100dvh!important;border-radius:0!important;border:0!important}
+ #adminModal .mhead{min-height:54px!important;padding:8px 12px!important}
+ #adminPanel:not(.hidden){grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto minmax(0,1fr)!important;gap:10px!important;padding:10px!important;overflow-y:auto!important;overflow-x:hidden!important}
+ #adminPanel>.notice{grid-column:1!important;grid-row:1!important}
+ #adminPanel>#adminTabs{grid-column:1!important;grid-row:2!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important;width:100%!important;max-height:none!important;overflow:visible!important;padding:8px!important}
+ #adminPanel #adminTabs .tab{width:100%!important;min-width:0!important;min-height:44px!important;justify-content:center!important;text-align:center!important;padding:9px 6px!important;font-size:12px!important;line-height:1.5!important}
+ #adminPanel #adminView{grid-column:1!important;grid-row:3!important;overflow:visible!important;min-height:300px!important;padding:0 1px 20px!important}
+ #adminPanel .admin-kpis{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+ #adminPanel .admin-kpi{padding:11px!important;min-width:0!important}
+ #adminPanel .admin-kpi strong{font-size:20px!important;overflow-wrap:anywhere!important}
+ #adminPanel .admin-toolbar{align-items:stretch!important}
+ #adminPanel .admin-toolbar input,#adminPanel .admin-toolbar select{width:100%!important;flex:1 1 100%!important}
+ #adminPanel #adminView .row{grid-template-columns:minmax(0,1fr)!important}
+ #adminPanel #adminView .actions{gap:7px!important}
+ #adminPanel #adminView .actions .btn{flex:1 1 auto!important}
+ #adminPanel .chart-row{grid-template-columns:72px minmax(0,1fr) 32px!important;gap:6px!important}
+}
+@media(max-width:380px){#adminPanel:not(.hidden){padding:8px!important}#adminPanel>#adminTabs{gap:5px!important;padding:6px!important}#adminPanel #adminTabs .tab{font-size:11px!important;padding:8px 4px!important}#adminPanel .admin-kpi small{font-size:10px!important}}
+
 </style>
 
 <style id="didban-header-layout-fix">
