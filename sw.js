@@ -1,5 +1,5 @@
-const CACHE = "didban-shell-v7";
-const SHELL = ["./", "./index.html", "./manifest.json", "./icon.svg", "./logo-192.png", "./logo-512.png", "./honeycomb.html", "./intelligence.html"];
+const CACHE = "didban-shell-v8";
+const SHELL = ["./", "./index.html", "./manifest.json", "./auth-callback.html", "./icon.svg", "./logo-192.png", "./logo-512.png", "./honeycomb.html"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL)));
   self.skipWaiting();
