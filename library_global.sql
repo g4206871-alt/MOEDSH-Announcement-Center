@@ -36,4 +36,5 @@ create policy "Users delete own library items"
 on public.library_user_items for delete to authenticated
 using (auth.uid() = user_id);
 
+revoke all on public.library_user_items from public, anon, authenticated;
 grant select, insert, update, delete on public.library_user_items to authenticated;

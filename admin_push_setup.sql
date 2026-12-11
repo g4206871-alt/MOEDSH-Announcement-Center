@@ -11,14 +11,115 @@ create table if not exists public.didban_page_visits (
 create index if not exists didban_page_visits_created_at_idx on public.didban_page_visits(created_at desc);
 create index if not exists didban_page_visits_session_idx on public.didban_page_visits(session_key);
 alter table public.didban_page_visits enable row level security;
+-- امنیت ثبت بازدید: فقط کاربران واردشده، فقط از طریق RPC و با محدودیت نرخ.
+create or replace function public.didban_is_admin()
+returns boolean
+language sql
+stable
+security definer
+set search_path = pg_catalog, public
+as $$
+  select exists (
+    select 1
+    from public.admin_members a
+    where a.user_id = auth.uid()
+  );
+$$;
+revoke all on function public.didban_is_admin() from public, anon;
+grant execute on function public.didban_is_admin() to authenticated;
+
+alter table public.didban_page_visits enable row level security;
 drop policy if exists "public can record didban visits" on public.didban_page_visits;
-create policy "public can record didban visits" on public.didban_page_visits for insert to anon, authenticated with check (char_length(session_key) between 10 and 100 and char_length(path) <= 500);
 drop policy if exists "admins can read didban visits" on public.didban_page_visits;
-create policy "admins can read didban visits" on public.didban_page_visits for select to authenticated using (exists(select 1 from public.admin_members a where a.user_id=auth.uid()));
+drop policy if exists "didban admins read visits" on public.didban_page_visits;
+revoke all on public.didban_page_visits from public, anon, authenticated;
+grant select on public.didban_page_visits to authenticated;
+create policy "didban admins read visits"
+on public.didban_page_visits for select
+to authenticated
+using (public.didban_is_admin());
+
+create or replace function public.didban_record_visit(p_session_key text, p_path text)
+returns boolean
+language plpgsql
+security definer
+set search_path = pg_catalog, public
+as $$
+declare
+  v_user_id uuid := auth.uid();
+begin
+  if v_user_id is null then
+    raise exception 'Authentication required';
+  end if;
+  if p_session_key is null or p_session_key !~* '^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$' then
+    raise exception 'Invalid session key';
+  end if;
+  if p_path is null or length(p_path) > 180 or p_path !~ '^/[A-Za-z0-9._/-]*$' then
+    raise exception 'Invalid page path';
+  end if;
+
+  -- قفل تراکنشی مانع عبور هم‌زمان چند درخواست از محدودیت نرخ می‌شود.
+  perform pg_advisory_xact_lock(hashtextextended(v_user_id::text || ':' || p_path, 0));
+
+  -- حداکثر یک ثبت برای هر کاربر و مسیر در هر ۳۰ دقیقه؛ شناسه کاربر از JWT گرفته می‌شود.
+  if exists (
+    select 1
+    from public.didban_page_visits v
+    where v.user_id = v_user_id
+      and v.path = p_path
+      and v.created_at > now() - interval '30 minutes'
+  ) then
+    return false;
+  end if;
+
+  insert into public.didban_page_visits(session_key, user_id, path)
+  values (p_session_key, v_user_id, p_path);
+  return true;
+end;
+$$;
+revoke all on function public.didban_record_visit(text, text) from public, anon;
+grant execute on function public.didban_record_visit(text, text) to authenticated;
+
+
+-- جدول نقش‌ها: کاربران فقط عضویت خود را می‌خوانند؛ نوشتن مستقیم از مرورگر ممنوع است.
+create or replace function public.didban_is_super_admin()
+returns boolean
+language sql
+stable
+security definer
+set search_path = pg_catalog, public
+as $$
+  select exists (
+    select 1 from public.admin_members a
+    where a.user_id = auth.uid() and a.role = 'super_admin'
+  );
+$$;
+revoke all on function public.didban_is_super_admin() from public, anon;
+grant execute on function public.didban_is_super_admin() to authenticated;
+
+alter table public.admin_members enable row level security;
+revoke all on public.admin_members from public, anon, authenticated;
+grant select on public.admin_members to authenticated;
+
+do $$
+declare pol record;
+begin
+  for pol in
+    select policyname from pg_policies
+    where schemaname = 'public' and tablename = 'admin_members'
+  loop
+    execute format('drop policy %I on public.admin_members', pol.policyname);
+  end loop;
+end $$;
+
+create policy "didban read own membership or super admin"
+on public.admin_members for select to authenticated
+using (user_id = auth.uid() or public.didban_is_super_admin());
 
 -- اجازه مشاهده فهرست پروفایل‌ها فقط برای مدیران؛ کاربران همچنان پروفایل خود را طبق policyهای قبلی می‌بینند.
 drop policy if exists "admins can read all profiles" on public.profiles;
-create policy "admins can read all profiles" on public.profiles for select to authenticated using (exists(select 1 from public.admin_members a where a.user_id=auth.uid()));
+create policy "admins can read all profiles" on public.profiles for select to authenticated
+using (exists(select 1 from public.admin_members a where a.user_id=auth.uid() and a.role in ('super_admin','user_manager')));
 
 create table if not exists public.didban_push_subscriptions (
   id uuid primary key default gen_random_uuid(),
@@ -34,7 +135,7 @@ revoke all on public.didban_push_subscriptions from anon, authenticated;
 
 -- افزودن/حذف عضو یا تعیین رهبر از پنل مرکزی با شناسه کاربر، بدون نیاز به دانستن ایمیل او.
 create or replace function public.admin_manage_group_member(target_group_id uuid, target_user_id uuid, action text)
-returns void language plpgsql security definer set search_path=public as $$
+returns void language plpgsql security definer set search_path=pg_catalog, public as $$
 begin
   if not exists(select 1 from public.admin_members where user_id=auth.uid() and role='super_admin') then
     raise exception 'فقط مدیر ارشد می‌تواند عضویت گروه‌ها را از پنل مرکزی تغییر دهد';
@@ -57,11 +158,14 @@ revoke all on function public.admin_manage_group_member(uuid,uuid,text) from pub
 grant execute on function public.admin_manage_group_member(uuid,uuid,text) to authenticated;
 
 create or replace function public.admin_set_user_role(target_user_id uuid, target_role text)
-returns void language plpgsql security definer set search_path=public as $$
+returns void language plpgsql security definer set search_path=pg_catalog, public as $$
 begin
   if not exists(select 1 from public.admin_members where user_id=auth.uid() and role='super_admin') then raise exception 'فقط مدیر ارشد اجازه تغییر نقش مدیران را دارد'; end if;
+  if exists(select 1 from public.admin_members where user_id=target_user_id and role='super_admin') then
+    raise exception 'تغییر نقش مدیر ارشد از این تابع مجاز نیست';
+  end if;
   if target_role='none' then
-    delete from public.admin_members where user_id=target_user_id and role<>'super_admin';
+    delete from public.admin_members where user_id=target_user_id;
   elsif target_role in ('content_manager','library_manager','moderator','user_manager') then
     insert into public.admin_members(user_id,role) values(target_user_id,target_role)
     on conflict(user_id) do update set role=excluded.role;
