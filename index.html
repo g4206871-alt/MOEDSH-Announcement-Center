@@ -364,18 +364,12 @@ $("search").oninput=renderNews;$("heroScrollNews").onclick=()=>$("news").scrollI
 async function openArticle(id){const n=news.find(x=>x.id===id);if(!n)return;currentArticle=n;$("articleTitle").textContent=n.title;$("articleMeta").textContent=n.category+" • "+fmt(n.created_at);$("articleBody").textContent=n.body;$("articleImage").innerHTML=n.image_url?`<img src="${esc(n.image_url)}" alt="" style="max-width:100%;border-radius:13px;margin:15px 0">`:"";$("commentForm").classList.toggle("hidden",!session);say("commentMsg",session?"":"برای ثبت نظر، وارد حساب کاربری شوید.");await loadComments();open("articleModal")}
 async function loadCommentAuthors(rows){
 if(!rows||!rows.length)return [];
-const ids=[...new Set(rows.map(c=>c.user_id).filter(Boolean))];
-let names=new Map();
-if(ids.length){
-const {data,error}=await db.from("profiles").select("id,display_name").in("id",ids);
-if(error)console.warn("Comment profile lookup:",error.message);
-else names=new Map((data||[]).map(p=>[p.id,p.display_name]));
-}
-return rows.map(c=>({...c,author_name:names.get(c.user_id)||"کاربر"}));
+// Use the author-name snapshot stored with each comment; do not query private profiles.
+return rows.map(c=>({...c,author_name:c.author_name||"کاربر"}));
 }
 async function loadComments(){
 if(!db||!currentArticle)return;
-const {data,error}=await db.from("comments").select("id,body,created_at,user_id").eq("announcement_id",currentArticle.id).eq("status","approved").order("created_at",{ascending:true});
+const {data,error}=await db.from("comments").select("id,body,created_at,user_id,author_name").eq("announcement_id",currentArticle.id).eq("status","approved").order("created_at",{ascending:true});
 if(error){console.warn("Comments loading:",error.message);$("commentsList").innerHTML="خطا در دریافت نظرات";return}
 const rows=await loadCommentAuthors(data||[]);
 $("commentsList").innerHTML=rows.map(c=>`<div class="comment"><b>${esc(c.author_name)}</b><small> • ${fmt(c.created_at)}</small><div>${esc(c.body)}</div></div>`).join("")||'<p class="muted">هنوز نظری ثبت نشده است.</p>';
