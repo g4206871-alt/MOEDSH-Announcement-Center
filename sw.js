@@ -4,6 +4,9 @@ const CACHE = 'didban-shell-v9';
 const SHELL = [
   './',
   './index.html',
+  './didban-app.js',
+  './didban-enhance.js',
+  './didban-intro.js',
   './manifest.json',
   './auth-callback.html',
   './icon.svg',
