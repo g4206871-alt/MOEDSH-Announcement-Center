@@ -140,8 +140,8 @@ header{background:color-mix(in srgb,var(--card) 88%,transparent);border-bottom-c
 
 /* Didban in-site book reader */
 .reader-modal{width:min(100%,1050px);height:min(92vh,900px);display:flex;flex-direction:column;overflow:hidden}
-.reader-frame-wrap{flex:1;min-height:0;background:#111827;border-radius:12px;overflow:hidden}
-.reader-frame{width:100%;height:100%;border:0;background:#fff}.reader-fallback{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:9px;background:var(--card);border-top:1px solid var(--line)}.reader-fallback a{font-size:12px;color:var(--blue);font-weight:700;text-decoration:none;padding:7px 11px;border:1px solid var(--line);border-radius:9px}
+.reader-frame-wrap{display:flex;flex:1;flex-direction:column;min-height:0;background:#111827;border-radius:12px;overflow:hidden}
+.reader-frame{flex:1;min-height:0;width:100%;height:100%;border:0;background:#fff}.reader-fallback{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:9px;background:var(--card);border-top:1px solid var(--line)}.reader-fallback a{font-size:12px;color:var(--blue);font-weight:700;text-decoration:none;padding:7px 11px;border:1px solid var(--line);border-radius:9px}
 .reader-note{font-size:12px;color:var(--muted);margin:8px 0}
 @media(max-width:600px){.reader-modal{height:94vh;padding:12px}.reader-frame-wrap{min-height:65vh}}
 
