@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE = 'didban-shell-v11';
+const CACHE = 'didban-shell-v12';
 const SHELL = [
   './',
   './index.html',
@@ -16,6 +16,7 @@ const SHELL = [
   './logo-512.png',
   './moedsh-logo.webp',
   './z208-studio-logo.webp',
+  './z208-studio-logo.svg',
   './honeycomb.html',
   './hemis.html',
   './intelligence.html'
