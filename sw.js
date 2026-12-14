@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE = 'didban-shell-v14';
+const CACHE = 'didban-shell-v15';
 const SHELL = [
   './',
   './index.html',
@@ -9,7 +9,6 @@ const SHELL = [
   './didban-intro.js',
   './manifest.json',
   './auth-callback.html',
-  './icon.svg',
   './icon-192.png',
   './icon-512.png',
   './logo-192.png',
@@ -18,8 +17,7 @@ const SHELL = [
   './z208-studio-logo.webp',
   './z208-studio-logo.svg',
   './honeycomb.html',
-  './hemis.html',
-  './intelligence.html'
+  './hemis.html'
 ];
 
 const SHELL_PATHS = new Set(SHELL.map(path => new URL(path, self.location.href).pathname));
