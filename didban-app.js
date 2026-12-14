@@ -23,7 +23,7 @@ function open(id){$(id).classList.add("show")}
 function close(id){$(id).classList.remove("show")}
 document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>close(b.dataset.close));
 document.querySelectorAll(".overlay").forEach(o=>o.addEventListener("click",e=>{if(e.target===o)close(o.id)}));
-function themeSet(t){document.documentElement.dataset.theme=t;localStorage.setItem("didban-theme",t);$("themeBtn").textContent=t==="dark"?"☀":"◐";document.querySelector('meta[name="theme-color"]').content=t==="dark"?"#0c1423":"#f5f8fe"}
+function themeSet(t){document.documentElement.dataset.theme=t;localStorage.setItem("didban-theme",t);$("themeBtn").textContent=t==="dark"?"☀":"◐";document.querySelector('meta[name="theme-color"]').content=t==="dark"?"#0c1423":"#f4f1e9"}
 themeSet(localStorage.getItem("didban-theme")|| (matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"));
 $("themeBtn").onclick=()=>themeSet(document.documentElement.dataset.theme==="dark"?"light":"dark");
 $("accountBtn").onclick=()=>{if(session){renderProfile();open("profileModal")}else{authMode="login";renderAuth();open("authModal")}};
