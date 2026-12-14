@@ -247,7 +247,8 @@ header .wrap.nav{justify-content:center;min-height:66px}header .brand{max-width:
 @media(max-width:360px){.quick-card{flex-basis:150px;min-height:170px}.quick-art{height:92px}}
 </style>
 <style id="didban-layout-v21">
-:root{--bg:#f4f1e9}
+:root:not([data-theme="dark"]){--bg:#f4f1e9}
+:root[data-theme="dark"]{--bg:#0c1423}
 html,body{min-height:100%;background-color:var(--bg)}
 body{padding-bottom:env(safe-area-inset-bottom,0px);overscroll-behavior-y:none}
 header .wrap.nav{justify-content:space-between;gap:12px;min-height:68px;height:auto;flex-wrap:nowrap}
