@@ -11,3 +11,212 @@ const tb=document.getElementById("themeBtn");tb.addEventListener("click",()=>{tb
 const hd=document.querySelector("header");addEventListener("scroll",()=>hd.classList.toggle("scrolled",scrollY>8),{passive:true});
 if("IntersectionObserver"in window&&!rm){const els=document.querySelectorAll(".stat,.section-head,.about");document.documentElement.classList.add("js");els.forEach(e=>e.classList.add("reveal"));const io=new IntersectionObserver(en=>en.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.12});els.forEach(e=>io.observe(e));setTimeout(()=>els.forEach(e=>e.classList.add("in")),2500)}
 })()}catch(e){console.warn("enhance:",e)}
+
+
+/* Didban: horizontal announcement cards.
+   Additive enhancement: preserves the existing .card.news markup and visual design. */
+(()=>{
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const controllers = new WeakMap();
+
+  const addStyles = () => {
+    if (document.getElementById("didban-card-rail-styles")) return;
+    const style = document.createElement("style");
+    style.id = "didban-card-rail-styles";
+    style.textContent = `
+      #newsGrid.news-card-rail {
+        display: flex;
+        flex-direction: row-reverse;
+        direction: ltr;
+        align-items: stretch;
+        gap: 15px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        padding: 5px 2px 17px;
+        scroll-snap-type: x proximity;
+        scroll-behavior: auto;
+        overscroll-behavior-inline: contain;
+        scrollbar-width: thin;
+        scrollbar-color: var(--line) transparent;
+        touch-action: pan-x pan-y;
+        cursor: grab;
+        -webkit-overflow-scrolling: touch;
+        user-select: none;
+      }
+      #newsGrid.news-card-rail > .card.news {
+        direction: rtl;
+        text-align: right;
+        flex: 0 0 clamp(320px, 36vw, 390px);
+        width: clamp(320px, 36vw, 390px);
+        min-width: 0;
+        scroll-snap-align: start;
+        user-select: text;
+      }
+      #newsGrid.news-card-rail.is-grabbing { cursor: grabbing; }
+      .news-card-rail-hint {
+        margin: -5px 0 10px;
+        color: var(--muted);
+        font-size: 11px;
+        text-align: left;
+        opacity: .85;
+      }
+      @media (max-width: 650px) {
+        #newsGrid.news-card-rail { gap: 11px; }
+        #newsGrid.news-card-rail > .card.news {
+          flex-basis: min(84vw, 330px);
+          width: min(84vw, 330px);
+        }
+        .news-card-rail-hint { text-align: center; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #newsGrid.news-card-rail { scroll-behavior: auto; }
+      }
+    `;
+    document.head.append(style);
+  };
+
+  const initRail = () => {
+    const rail = document.getElementById("newsGrid");
+    if (!rail) return;
+
+    const cardsExist = () => rail.querySelectorAll(":scope > .card.news").length > 1;
+    let hint = rail.previousElementSibling;
+    if (!hint?.classList.contains("news-card-rail-hint")) hint = null;
+
+    let controller = controllers.get(rail);
+    if (!controller) {
+      let raf = 0;
+      let lastTime = 0;
+      let pauseUntil = 0;
+      let direction = 1;
+      let pointerDown = false;
+      let dragStartX = 0;
+      let dragStartScroll = 0;
+      let dragged = false;
+
+      const pause = (ms = 1800) => { pauseUntil = performance.now() + ms; };
+      const stop = () => {
+        if (raf) cancelAnimationFrame(raf);
+        raf = 0;
+        lastTime = 0;
+      };
+      const tick = (now) => {
+        if (!rail.isConnected || reducedMotion.matches || document.hidden || !cardsExist()) {
+          stop();
+          return;
+        }
+        if (lastTime && now >= pauseUntil && !pointerDown &&
+            !rail.matches(":hover") && !rail.contains(document.activeElement)) {
+          const max = Math.max(0, rail.scrollWidth - rail.clientWidth);
+          if (max > 3) {
+            const elapsed = Math.min(50, now - lastTime);
+            rail.scrollLeft += direction * elapsed * 0.006; // حدود ۶ پیکسل در ثانیه
+            if (rail.scrollLeft >= max - 1) direction = -1;
+            if (rail.scrollLeft <= 1) direction = 1;
+          }
+        }
+        lastTime = now;
+        raf = requestAnimationFrame(tick);
+      };
+      const start = () => {
+        if (reducedMotion.matches || raf || !cardsExist()) return;
+        pause(900);
+        raf = requestAnimationFrame(tick);
+      };
+
+      rail.addEventListener("pointerdown", (event) => {
+        pause(2400);
+        if (event.pointerType !== "mouse" || event.button !== 0) return;
+        pointerDown = true;
+        dragged = false;
+        dragStartX = event.clientX;
+        dragStartScroll = rail.scrollLeft;
+        rail.classList.add("is-grabbing");
+        try { rail.setPointerCapture(event.pointerId); } catch (_) {}
+      });
+      rail.addEventListener("pointermove", (event) => {
+        if (!pointerDown) return;
+        const delta = event.clientX - dragStartX;
+        if (Math.abs(delta) > 5) dragged = true;
+        if (dragged) {
+          event.preventDefault();
+          rail.scrollLeft = dragStartScroll - delta;
+          pause(2200);
+        }
+      });
+      const finishDrag = () => {
+        if (!pointerDown) return;
+        pointerDown = false;
+        rail.classList.remove("is-grabbing");
+        if (dragged) {
+          rail.dataset.suppressClick = "1";
+          setTimeout(() => delete rail.dataset.suppressClick, 120);
+        }
+        pause(2200);
+      };
+      rail.addEventListener("pointerup", finishDrag);
+      rail.addEventListener("pointercancel", finishDrag);
+      rail.addEventListener("lostpointercapture", finishDrag);
+      rail.addEventListener("click", (event) => {
+        if (rail.dataset.suppressClick === "1") {
+          event.preventDefault();
+          event.stopPropagation();
+        }
+        pause(1800);
+      }, true);
+      rail.addEventListener("touchstart", () => pause(2600), { passive: true });
+      rail.addEventListener("touchend", () => pause(2200), { passive: true });
+      rail.addEventListener("wheel", () => pause(2200), { passive: true });
+      rail.addEventListener("focusin", () => pause(5000));
+      rail.addEventListener("mouseenter", () => pause(5000));
+      rail.addEventListener("mouseleave", () => pause(1200));
+      rail.addEventListener("scroll", () => pause(1200), { passive: true });
+
+      if (reducedMotion.addEventListener) {
+        reducedMotion.addEventListener("change", () => {
+          if (reducedMotion.matches) stop();
+          else start();
+        });
+      }
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) stop();
+        else start();
+      });
+      controller = { start, stop };
+      controllers.set(rail, controller);
+    }
+
+    if (cardsExist()) {
+      rail.classList.add("news-card-rail");
+      rail.setAttribute("aria-label", "خبرها؛ برای دیدن خبرهای دیگر به چپ و راست بکشید");
+      rail.setAttribute("tabindex", "0");
+      if (!hint) {
+        hint = document.createElement("div");
+        hint.className = "news-card-rail-hint";
+        hint.textContent = "برای دیدن خبرهای بیشتر، کارت‌ها را به چپ و راست بکشید  ←  →";
+        rail.before(hint);
+      }
+      hint.hidden = false;
+      controller.start();
+    } else {
+      controller.stop();
+      rail.classList.remove("news-card-rail", "is-grabbing");
+      if (hint) hint.hidden = true;
+    }
+  };
+
+  const boot = () => {
+    addStyles();
+    initRail();
+    const rail = document.getElementById("newsGrid");
+    if (!rail || !("MutationObserver" in window)) return;
+    const observer = new MutationObserver(() => initRail());
+    observer.observe(rail, { childList: true });
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot, { once: true });
+  } else {
+    boot();
+  }
+})();
