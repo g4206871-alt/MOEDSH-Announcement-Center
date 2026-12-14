@@ -233,23 +233,18 @@ header .nav-actions .btn,header .nav-actions .iconbtn{box-sizing:border-box;whit
 @media(max-width:360px){header .nav-actions{gap:5px;}header .nav-actions .btn{font-size:11px;padding-left:4px;padding-right:4px;}header .nav-actions .iconbtn{flex-basis:34px;width:34px;height:34px;}}
 </style>
 
-<style id="didban-home-cards-v19">
-/* چیدمان تازه صفحه اصلی: کارت‌های دسترسی سریع */
-header .wrap.nav{justify-content:center;min-height:66px}
-header .brand{max-width:100%;justify-content:center;text-align:center}
-.quick-actions{margin:20px 0 26px}
-.quick-actions .section-head{margin-bottom:13px}
-.quick-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
-.quick-card{position:relative;min-width:0;min-height:126px;padding:16px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-align:center;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:19px;box-shadow:0 7px 22px rgba(34,43,52,.045);transition:transform .2s,border-color .2s,box-shadow .2s}
-.quick-card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--blue) 38%,var(--line));box-shadow:var(--shadow)}
-.quick-card:active{transform:scale(.97)}
-.quick-icon{position:relative;width:44px;height:44px;display:grid;place-items:center;border-radius:14px;background:var(--pale);color:var(--blue);font-size:23px;margin-bottom:3px}
-.quick-card strong{font-size:14px;font-weight:800}
-.quick-card small{font-size:11px;color:var(--muted)}
-.quick-card .count{top:-5px;left:-5px}
-@media(max-width:760px){.quick-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.quick-card{min-height:112px;padding:12px 6px}.quick-icon{width:39px;height:39px;font-size:21px}.quick-card strong{font-size:12px}.quick-card small{font-size:10px}}
-@media(max-width:420px){.quick-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.quick-card{min-height:108px}}
-@media(max-width:650px){header .wrap.nav{padding-top:8px;padding-bottom:8px}.quick-actions{margin-top:15px}}
+<style id="didban-home-cards-v20">
+header .wrap.nav{justify-content:center;min-height:66px}header .brand{max-width:100%;justify-content:center;text-align:center}
+.quick-actions{margin:20px 0 26px}.quick-actions .section-head{margin-bottom:13px}
+.quick-rail-wrap{width:100%;overflow:hidden}.quick-grid{display:flex;gap:13px;overflow-x:auto;overflow-y:hidden;padding:7px 3px 18px;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-inline:contain;touch-action:pan-x pan-y}.quick-grid::-webkit-scrollbar{display:none}
+.quick-card{position:relative;flex:0 0 184px;min-width:0;min-height:190px;padding:12px;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-end;gap:5px;text-align:right;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 8px 24px rgba(34,43,52,.065);scroll-snap-align:start;overflow:hidden;transition:transform .2s,border-color .2s,box-shadow .2s;cursor:pointer}
+.quick-card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--blue) 35%,var(--line));box-shadow:var(--shadow)}.quick-card:active{transform:scale(.98)}
+.quick-card strong{font-size:14px;font-weight:850;margin-top:3px}.quick-card small{font-size:11px;color:var(--muted)}
+.quick-art{height:112px;width:100%;display:flex;align-items:center;justify-content:center;border-radius:16px;overflow:hidden;background:linear-gradient(145deg,#edf3fb,#f7f4ed)}.quick-art svg{width:100%;height:100%;max-width:150px;display:block}
+.art-1,.art-5{background:linear-gradient(145deg,#e7f4ee,#f5f8f2)}.art-2,.art-4{background:linear-gradient(145deg,#e9effb,#f5f6fb)}.art-3,.art-7{background:linear-gradient(145deg,#fbefe0,#f8f3ea)}.quick-card .count{position:absolute;top:8px;left:8px}
+@media(min-width:900px){.quick-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible}.quick-card{min-height:190px}}
+@media(max-width:650px){header .wrap.nav{padding-top:8px;padding-bottom:8px}.quick-actions{margin-top:15px}.quick-grid{gap:11px}.quick-card{flex-basis:165px;min-height:178px;padding:10px}.quick-art{height:100px}.quick-card strong{font-size:13px}}
+@media(max-width:360px){.quick-card{flex-basis:150px;min-height:170px}.quick-art{height:92px}}
 </style>
 </head>
 <body>
@@ -259,19 +254,14 @@ header .brand{max-width:100%;justify-content:center;text-align:center}
 
 </div></header>
 <main class="wrap">
-<section class="quick-actions section" aria-label="دسترسی سریع">
-  <div class="section-head"><div><h2>دسترسی سریع</h2><small class="muted">بخش‌های مهم دیدبان</small></div></div>
-  <div class="quick-grid">
-    <button class="quick-card hidden" id="adminOpen" type="button"><span class="quick-icon">⚙</span><strong>مدیریت</strong><small>پنل مدیران</small></button>
-    <a class="quick-card" href="./honeycomb.html" aria-label="گروه‌ها"><span class="quick-icon">♧</span><strong>گروه‌ها</strong><small>گروه‌های صنفی</small></a>
-    <a class="quick-card" href="./hemis.html" aria-label="نمرات من"><span class="quick-icon">◫</span><strong>نمرات من</strong><small>مشاهده نمرات</small></a>
-    <button class="quick-card" id="notifBtn" type="button"><span class="quick-icon">♧<span class="count hidden" id="notifCount">0</span></span><strong>اعلان‌ها</strong><small>پیام‌های تازه</small></button>
-    <button class="quick-card" id="themeBtn" type="button"><span class="quick-icon">◐</span><strong>حالت نمایش</strong><small>روشن / تاریک</small></button>
-    <button class="quick-card" id="accountBtn" type="button"><span class="quick-icon">♙</span><strong>حساب کاربری</strong><small>ورود و پروفایل</small></button>
-    <button class="quick-card" id="heroAccount" type="button"><span class="quick-icon">＋</span><strong>ایجاد حساب</strong><small>عضویت در دیدبان</small></button>
-    <button class="quick-card" id="heroScrollNews" type="button"><span class="quick-icon">▤</span><strong>تازه‌ترین خبرها</strong><small>رفتن به بخش خبرها</small></button>
-  </div>
-</section>
+<section class="quick-actions section" aria-label="دسترسی سریع"><div class="section-head"><div><h2>دسترسی سریع</h2><small class="muted">کارت‌ها را به چپ و راست بکشید و بخش موردنظر را انتخاب کنید.</small></div></div><div class="quick-rail-wrap"><div class="quick-grid" id="quickGrid"><button class="quick-card hidden" id="adminOpen" type="button" aria-label="مدیریت"><span class="quick-art art-0" aria-hidden="true"><svg viewBox="0 0 90 96"><rect x="5" y="5" width="80" height="86" rx="19" fill="rgba(255,255,255,.62)"/><circle cx="45" cy="48" r="36" fill="#e2ecf8"/><path d="M9 82V40l36-20 36 20v42H9Zm22 0V56h28v26M45 20v-9" fill="none" stroke="#527eae" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M45 40a8 8 0 1 0 0-16 8 8 0 0 0 0 16" fill="none" stroke="#d7a65b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><strong>مدیریت</strong><small>پنل مدیران</small></button>
+<a class="quick-card" href="./honeycomb.html" type="" aria-label="گروه‌ها"><span class="quick-art art-1" aria-hidden="true"><svg viewBox="0 0 90 96"><rect x="5" y="5" width="80" height="86" rx="19" fill="rgba(255,255,255,.62)"/><circle cx="45" cy="48" r="36" fill="#e2f1eb"/><path d="M45 48a13 13 0 1 0 0-26 13 13 0 0 0 0 26M12 82c2-17 13-25 33-25s31 8 33 25" fill="none" stroke="#3d8b7b" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 48a9 9 0 1 0 0-18M75 48a9 9 0 1 0 0-18" fill="none" stroke="#d7a65b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><strong>گروه‌ها</strong><small>گروه‌های صنفی</small></a>
+<a class="quick-card" href="./hemis.html" type="" aria-label="نمرات من"><span class="quick-art art-2" aria-hidden="true"><svg viewBox="0 0 90 96"><rect x="5" y="5" width="80" height="86" rx="19" fill="rgba(255,255,255,.62)"/><circle cx="45" cy="48" r="36" fill="#e7eefb"/><path d="M12 82V63h14v19M37 82V45h14v37M62 82V27h14v55" fill="none" stroke="#5886c5" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 48 34 36 49 42 77 17" fill="none" stroke="#d7a65b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><strong>نمرات من</strong><small>مشاهده نمرات</small></a>
+<button class="quick-card" id="notifBtn" type="button" aria-label="اعلان‌ها"><span class="quick-art art-3" aria-hidden="true"><svg viewBox="0 0 90 96"><rect x="5" y="5" width="80" height="86" rx="19" fill="rgba(255,255,255,.62)"/><circle cx="45" cy="48" r="36" fill="#fbefdf"/><path d="M45 17c-15 0-24 11-24 27v18L12 75h66L69 62V44c0-16-9-27-24-27" fill="none" stroke="#c48a4a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M36 80c2 9 16 9 18 0" fill="none" stroke="#d7a65b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><strong>اعلان‌ها</strong><small>پیام‌های تازه</small></button>
+<button class="quick-card" id="themeBtn" type="button" aria-label="حالت نمایش"><span class="quick-art art-4" aria-hidden="true"><svg viewBox="0 0 90 96"><rect x="5" y="5" width="80" height="86" rx="19" fill="rgba(255,255,255,.62)"/><circle cx="45" cy="48" r="36" fill="#e8eef8"/><path d="M48 18a31 31 0 1 0 0 62 30 30 0 0 1 0-62" fill="none" stroke="#5578a8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M68 21l4 9 10 2-8 7 2 10-8-5-9 5 2-10-7-7 10-2z" fill="none" stroke="#d7a65b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><strong>حالت نمایش</strong><small>روشن و تاریک</small></button>
+<button class="quick-card" id="accountBtn" type="button" aria-label="حساب کاربری"><span class="quick-art art-5" aria-hidden="true"><svg viewBox="0 0 90 96"><rect x="5" y="5" width="80" height="86" rx="19" fill="rgba(255,255,255,.62)"/><circle cx="45" cy="48" r="36" fill="#e4f1ed"/><path d="M45 48a17 17 0 1 0 0-34 17 17 0 0 0 0 34M13 84c2-20 13-30 32-30s30 10 32 30" fill="none" stroke="#438d83" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 34h22" fill="none" stroke="#d7a65b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><strong>حساب کاربری</strong><small>ورود و پروفایل</small></button>
+<button class="quick-card" id="heroAccount" type="button" aria-label="ایجاد حساب"><span class="quick-art art-6" aria-hidden="true"><svg viewBox="0 0 90 96"><rect x="5" y="5" width="80" height="86" rx="19" fill="rgba(255,255,255,.62)"/><circle cx="45" cy="48" r="36" fill="#eeeffb"/><path d="M45 48a15 15 0 1 0 0-30 15 15 0 0 0 0 30M17 76c3-17 12-24 28-24s25 7 28 24" fill="none" stroke="#7483bd" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M45 58v22M34 69h22" fill="none" stroke="#d7a65b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><strong>ایجاد حساب</strong><small>عضویت در دیدبان</small></button>
+<button class="quick-card" id="heroScrollNews" type="button" aria-label="تازه‌ترین خبرها"><span class="quick-art art-7" aria-hidden="true"><svg viewBox="0 0 90 96"><rect x="5" y="5" width="80" height="86" rx="19" fill="rgba(255,255,255,.62)"/><circle cx="45" cy="48" r="36" fill="#f8eddf"/><path d="M18 12h54v68H18zM29 27h32M29 40h32M29 54h18M29 67h32" fill="none" stroke="#b77d48" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M55 54h10v13H55z" fill="none" stroke="#d7a65b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><strong>تازه‌ترین خبرها</strong><small>رفتن به بخش خبرها</small></button></div></div></section>
 <section class="stats"><div class="stat"><i>▤</i><div><strong id="totalNews">۰</strong><small>مجموع خبرها</small></div></div><div class="stat"><i>◷</i><div><strong id="todayNews">۰</strong><small>انتشار امروز</small></div></div><div class="stat"><i>⚑</i><div><strong id="urgentNews">۰</strong><small>خبرهای فوری</small></div></div></section>
 <section class="section" id="library">
 <div class="section-head"><div><h2>کتابخانه دیجیتال</h2><small class="muted">جستجو در فهرست‌های جهانی کتاب و منابع علمی؛ فارسی، دری و انگلیسی</small></div></div>
