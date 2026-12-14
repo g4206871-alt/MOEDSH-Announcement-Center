@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE = 'didban-shell-v27';
+const CACHE = 'didban-shell-v28';
 const SHELL = [
   './',
   './index.html',
@@ -47,59 +47,14 @@ self.addEventListener('fetch', event => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin || !SHELL_PATHS.has(url.pathname)) return;
 
-  event.respondWith(
-    fetch(request).then(async response => {
-      if (response && response.ok && response.type === 'basic') {
-        const copy = response.clone();
-        await caches.open(CACHE).then(cache => cache.put(request, copy));
-      }
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE);
+    const cached = await cache.match(request);
+    const network = fetch(request).then(async response => {
+      if (response && response.ok && response.type === "basic") await cache.put(request, response.clone());
       return response;
-    }).catch(() => caches.match(request).then(cached => cached || caches.match('./index.html')))
-  );
-});
-
-self.addEventListener('push', event => {
-  let data = {};
-  try {
-    data = event.data ? event.data.json() : {};
-  } catch (_) {
-    data = { body: event.data?.text() || 'یک پیام تازه در دیدبان' };
-  }
-
-  const title = String(data.title || 'دیدبان | پیام تازه').slice(0, 100);
-  const body = String(data.body || 'یک اطلاعیه تازه منتشر شد').slice(0, 300);
-  const options = {
-    body,
-    icon: './logo-192.png',
-    badge: './icon-192.png',
-    data: { url: data.url || './' },
-    tag: 'didban-announcement',
-    renotify: false
-  };
-  event.waitUntil(self.registration.showNotification(title, options));
-});
-
-self.addEventListener('notificationclick', event => {
-  event.notification.close();
-
-  let candidate;
-  try {
-    candidate = new URL(event.notification.data?.url || './', self.registration.scope);
-  } catch (_) {
-    candidate = new URL(self.registration.scope);
-  }
-
-  const scope = new URL(self.registration.scope);
-  const withinScope = candidate.origin === scope.origin &&
-    candidate.pathname.startsWith(scope.pathname);
-  const target = withinScope ? candidate.href : scope.href;
-
-  event.waitUntil(
-    clients.matchAll({ type: 'window', includeUncontrolled: true }).then(list => {
-      for (const client of list) {
-        if (client.url === target && 'focus' in client) return client.focus();
-      }
-      return clients.openWindow ? clients.openWindow(target) : undefined;
-    })
-  );
+    }).catch(() => null);
+    if (cached) { event.waitUntil(network); return cached; }
+    return (await network) || await cache.match("./index.html");
+  })());
 });
