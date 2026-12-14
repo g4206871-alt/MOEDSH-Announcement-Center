@@ -1,11 +1,12 @@
 'use strict';
 
-const CACHE = 'didban-shell-v22';
+const CACHE = 'didban-shell-v23';
 const SHELL = [
   './',
   './index.html',
   './library.html',
   './didban-app.js',
+  './config.js',
   './didban-enhance.js',
   './manifest.json',
   './didban-app-icon.svg',
