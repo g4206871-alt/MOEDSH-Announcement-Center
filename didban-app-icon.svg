@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0878ff"/><stop offset=".48" stop-color="#062a82"/><stop offset="1" stop-color="#020b2a"/></linearGradient>
+ <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#53f4ff"/><stop offset=".48" stop-color="#168cff"/><stop offset="1" stop-color="#073cce"/></linearGradient>
+ <linearGradient id="silver" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#fff"/><stop offset=".55" stop-color="#d9efff"/><stop offset="1" stop-color="#7ebaff"/></linearGradient>
+ <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#69ffff"/><stop offset=".55" stop-color="#00b8ff"/><stop offset="1" stop-color="#1260e8"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#168cff" stop-opacity=".5"/><stop offset="1" stop-color="#168cff" stop-opacity="0"/></radialGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="8"/></filter>
+ <pattern id="dots" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.6" fill="#40caff" opacity=".45"/></pattern>
+</defs>
+<rect width="512" height="512" rx="112" fill="#02091e"/>
+<rect x="12" y="12" width="488" height="488" rx="100" fill="url(#bg)" stroke="url(#edge)" stroke-width="7"/>
+<circle cx="256" cy="222" r="194" fill="url(#glow)"/>
+<path d="M55 154 Q130 48 260 58 Q387 60 458 158 L458 242 Q360 177 256 190 Q148 204 55 267Z" fill="url(#dots)" opacity=".9"/>
+<path d="M112 258 C150 151 290 103 410 133 C360 140 300 161 257 206 C215 250 169 286 112 258Z" fill="none" stroke="url(#cyan)" stroke-width="18" stroke-linecap="round"/>
+<path d="M145 214 C178 183 211 162 245 149" fill="none" stroke="#d9ffff" stroke-width="4" stroke-linecap="round" opacity=".85"/>
+<text x="256" y="267" text-anchor="middle" font-size="180" font-weight="700" font-family="Noto Naskh Arabic, Noto Sans Arabic, Arial, sans-serif" fill="#061b52" opacity=".65" transform="translate(0 8)">د</text>
+<text x="256" y="257" text-anchor="middle" font-size="180" font-weight="700" font-family="Noto Naskh Arabic, Noto Sans Arabic, Arial, sans-serif" fill="url(#silver)">د</text>
+<path d="M91 365 Q165 326 248 365 Q256 370 264 365 Q347 326 421 365 L404 411 Q329 378 256 414 Q183 378 108 411Z" fill="#03194d" opacity=".85"/>
+<path d="M91 350 Q171 313 249 352 Q256 356 263 352 Q341 313 421 350 L402 391 Q329 360 256 395 Q183 360 110 391Z" fill="url(#silver)" stroke="#52dfff" stroke-width="4"/>
+<path d="M256 354 L256 393" stroke="#0877e8" stroke-width="5"/>
+<path d="M106 350 Q178 327 249 359 M263 359 Q334 327 406 350" fill="none" stroke="#fff" stroke-width="4" opacity=".9"/>
+<path d="M35 104 Q42 35 111 25" fill="none" stroke="#a7faff" stroke-width="4" stroke-linecap="round" opacity=".65"/>
+<path d="M477 408 Q469 475 402 486" fill="none" stroke="#137dff" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+</svg>
