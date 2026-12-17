@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; script-src 'self' 'sha256-V7bf0/894glg21zW84Y7KYFDBIXm+fXZZe/0MLw+JvE=' 'sha256-KB056WPcuhW7IYMjQfVqc3sGCMfJzEK0lqJh1KgmtCo=' 'sha256-cFmmLRtmcwpi9JCMr/fwfDMgMhjtFyPZbIoASb3j0FU=' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: data:; connect-src 'self' https://mjpypufpamlsvlaciexf.supabase.co wss://mjpypufpamlsvlaciexf.supabase.co https://openlibrary.org https://www.googleapis.com https://archive.org https://directory.doabooks.org https://hdl.handle.net https://gutendex.com https://*.archive.org https://books.googleusercontent.com https://*.gutenberg.org https://hdl.handle.net; worker-src 'self' blob: https://cdnjs.cloudflare.com; frame-src https://books.google.com https://archive.org https://www.archive.org https://directory.doabooks.org https://mjpypufpamlsvlaciexf.supabase.co https://www.gutenberg.org https://gutenberg.org; manifest-src 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f4f1e9"><meta name="color-scheme" content="light dark"><meta name="description" content="دیدبان؛ اطلاعیه‌ها و منابع صنف ادبیات انگلیسی دانشگاه هرات">
+<meta name="theme-color" content="#07080a"><meta name="color-scheme" content="light dark"><meta name="description" content="دیدبان؛ اطلاعیه‌ها و منابع صنف ادبیات انگلیسی دانشگاه هرات">
 <link rel="manifest" href="./manifest.json"><link rel="icon" type="image/svg+xml" href="./didban-app-icon.svg?v=2"><link rel="apple-touch-icon" sizes="192x192" href="./logo-192.png?v=5"><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap">
 <title>دیدبان | صنف ادبیات انگلیسی</title>
 <style>
@@ -321,12 +321,81 @@ header .nav-actions .btn{flex:0 0 auto;white-space:nowrap;padding:7px 11px;font-
 <link rel="stylesheet" href="./didban-glass.css?v=1">
 <link rel="stylesheet" href="./didban-reference.css?v=2">
 <link rel="stylesheet" href="./didban-reference.css?v=4">
+<style id="didban-glass-dashboard">
+/* ===== تم داشبورد شیشه‌ای تیره (مطابق طرح مرجع) ===== */
+html:root:root{color-scheme:dark;--bg:#07080a;--card:#15181c;--ink:#f3f5f0;--muted:#a0a6ad;--line:rgba(255,255,255,.11);--blue:#d6ff3d;--blue2:#2de2e6;--pale:rgba(255,255,255,.07);--red:#ff8a7a;--green:#7be3b0;--shadow:0 18px 50px rgba(0,0,0,.45);--radius:28px;--lime:#d6ff3d;--cyan:#2de2e6;--amber:#ffc53d;--glass:linear-gradient(145deg,rgba(255,255,255,.10),rgba(255,255,255,.03));}
+html{background:#07080a!important}
+body{background:transparent!important;color:var(--ink)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+radial-gradient(520px 380px at 18% -4%,rgba(130,150,20,.50),transparent 70%),
+radial-gradient(560px 420px at 55% 62%,rgba(30,150,170,.30),transparent 70%),
+radial-gradient(520px 420px at 96% 96%,rgba(170,90,60,.35),transparent 70%),
+radial-gradient(420px 320px at 4% 80%,rgba(60,110,40,.22),transparent 70%)}
+/* هدر شناور */
+header{background:transparent!important;border:0!important;backdrop-filter:none!important;padding-top:14px;box-shadow:none!important}
+header.scrolled{box-shadow:none!important}
+header .wrap.nav{background:var(--glass);border:1px solid var(--line);border-radius:999px;padding:8px 18px!important;min-height:64px;box-shadow:var(--shadow);-webkit-backdrop-filter:blur(26px);backdrop-filter:blur(26px);max-width:1180px;width:calc(100% - 40px)!important}
+header .brand{color:var(--ink)}header .brand b{font-size:18px}
+header .brand::before{content:"";flex:0 0 38px;width:38px;height:38px;border-radius:50%;border:2.5px solid #fff;box-shadow:0 0 0 5px rgba(255,255,255,.07)}
+.pillnav{display:flex;gap:4px;padding:5px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid var(--line)}
+.pillnav a{padding:8px 20px;border-radius:999px;color:var(--ink);text-decoration:none;font-size:13px;font-weight:500;white-space:nowrap;transition:.2s}
+.pillnav a:first-child{background:rgba(255,255,255,.14)}
+.pillnav a:hover{background:rgba(255,255,255,.18)}
+header .nav-actions .btn,header .nav-actions .iconbtn{background:rgba(255,255,255,.08);color:var(--ink);border:1px solid var(--line);border-radius:999px}
+header .nav-actions .iconbtn:hover{background:var(--lime);color:#111}
+/* دکمه‌ها و فیلترها */
+.btn{background:rgba(255,255,255,.08);color:var(--ink);border-color:var(--line);border-radius:999px}
+.btn.primary,.btn.primary:hover{background:var(--lime)!important;color:#12150a!important;box-shadow:0 8px 22px rgba(214,255,61,.22)}
+.filter,.search{background:rgba(255,255,255,.06);border-color:var(--line);color:var(--muted);border-radius:999px}
+.search{padding:11px 18px;color:var(--ink)}
+.filter.active{background:var(--lime);color:#12150a;border-color:var(--lime);font-weight:700}
+/* چیدمان کلی */
+main.wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:18px;align-items:stretch}
+main.wrap>*{margin:0!important;min-width:0}
+.quick-actions{grid-column:span 2}
+#news,#about,.statusline{grid-column:1/-1}
+.glass,.quick-actions,.stats,.about,.card,.stat,.creator-mark{background:var(--glass);border:1px solid var(--line);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}
+.quick-actions,.stats,.about{border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+.statusline:empty{display:none}
+.section-head h2{font-size:21px;font-weight:600}
+/* دسترسی سریع */
+.quick-rail-wrap:before,.quick-rail-wrap:after{display:none}
+.quick-card{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:22px;color:var(--ink);box-shadow:none}
+.quick-card:hover{background:rgba(255,255,255,.11);border-color:rgba(214,255,61,.45);box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.quick-art,.art-1,.art-2,.art-3,.art-4,.art-5,.art-7,.art-library,.art-news,.art-groups,.art-grades,.art-admin{background:radial-gradient(circle at 50% 25%,rgba(214,255,61,.16),rgba(255,255,255,.04))!important}
+.quick-guide-arrows i{background:rgba(255,255,255,.08);border-color:var(--line);color:var(--lime)}
+@media(min-width:900px){.quick-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* آمار */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;align-content:start;margin:0}
+.stats::before{content:"آمار خبرها";grid-column:1/-1;font-size:21px;font-weight:600;margin-bottom:18px}
+.stat{background:rgba(255,255,255,.05);backdrop-filter:none;border:0;border-radius:0;flex-direction:column;text-align:center;gap:6px;padding:20px 6px;border-inline-start:1px solid var(--line)}
+.stat:first-of-type{border-inline-start:0;border-radius:0 22px 22px 0}
+.stat:last-of-type{border-radius:22px 0 0 22px}
+.stat i{width:54px;height:54px;border-radius:50%;font-size:22px;color:#12150a;background:var(--lime)}
+.stat:nth-of-type(2) i{background:var(--cyan)}.stat:nth-of-type(3) i{background:var(--amber)}
+.stat strong{font-size:26px;font-weight:500}.stat small{color:var(--ink);font-size:12px}
+/* خبرها */
+.card{border-radius:26px;box-shadow:none;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.22)}
+.news img{border-radius:18px}
+.tag{background:rgba(214,255,61,.14);color:var(--lime);border-radius:999px;padding:4px 12px}
+.tag.urgent{background:rgba(255,197,61,.16);color:var(--amber)}
+.news p{color:var(--muted)}.news-foot{border-color:var(--line)}
+.read{color:var(--cyan)}
+.empty{border-color:var(--line);border-radius:22px}
+.creator-mark{border-radius:20px}
+footer{border-color:var(--line);background:transparent}
+.credit{color:var(--lime)}
+@media(max-width:899px){main.wrap{grid-template-columns:1fr}.quick-actions{grid-column:1/-1}}
+@media(max-width:900px){.pillnav{display:none}}
+@media(max-width:760px){header .wrap.nav{border-radius:30px;width:calc(100% - 26px)!important}}
+</style>
 </head>
 <body class="auth-locked">
 
 <header><div class="wrap nav">
 <a class="brand" href="#"><span><b>دیدبان</b><small>مرکز خبر و آگاهی</small></span></a>
-
+<nav class="pillnav" aria-label="منوی اصلی"><a href="#news">خبرها</a><a href="./library.html">کتابخانه</a><a href="./hemis.html">نمرات</a><a href="./honeycomb.html">گروه‌ها</a><a href="#about">درباره</a></nav>
 <div class="nav-actions" aria-label="دسترسی‌های کاربری">
 <button class="iconbtn" id="notifBtn" type="button" title="اعلان‌ها" aria-label="اعلان‌ها"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg><span class="count hidden" id="notifCount">0</span></button>
 <button class="btn" id="accountBtn" type="button">پروفایل</button>
