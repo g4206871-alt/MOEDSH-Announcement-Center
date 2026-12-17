@@ -24,9 +24,8 @@ function close(id){if(id==="authModal"&&!session)return;$(id).classList.remove("
 function setAuthGate(authenticated){document.body.classList.toggle("auth-locked",!authenticated);if(authenticated){$("authModal")?.classList.remove("show")}else{open("authModal");const x=$("authMsg");if(x&&!db)x.textContent="اتصال امن پایگاه داده در دسترس نیست؛ لطفاً اتصال اینترنت را بررسی کنید."}}
 document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>close(b.dataset.close));
 document.querySelectorAll(".overlay").forEach(o=>o.addEventListener("click",e=>{if(e.target===o)close(o.id)}));
-function themeSet(t){document.documentElement.dataset.theme=t;localStorage.setItem("didban-theme",t);const themeButton=$("themeBtn");if(themeButton)themeButton.textContent=t==="dark"?"☀":"◐";const themeMeta=document.querySelector('meta[name="theme-color"]');if(themeMeta)themeMeta.content=t==="dark"?"#0c1423":"#f4f1e9"}
-themeSet(localStorage.getItem("didban-theme")|| (matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"));
-if($("themeBtn"))$("themeBtn").onclick=()=>themeSet(document.documentElement.dataset.theme==="dark"?"light":"dark");
+function themeSet(){document.documentElement.dataset.theme="dark";const themeMeta=document.querySelector('meta[name="theme-color"]');if(themeMeta)themeMeta.content="#0b0b12"}
+themeSet();
 if($("accountBtn"))$("accountBtn").onclick=()=>{if(session){renderProfile();open("profileModal")}else{authMode="login";renderAuth();open("authModal")}};
 
 if($("notifBtn"))$("notifBtn").onclick=async()=>{if(!session){authMode="login";renderAuth();open("authModal");return}await loadNotifications();if(session){await db.from("notifications").update({read_at:new Date().toISOString()}).eq("user_id",session.user.id).is("read_at",null);$("notifCount")?.classList.add("hidden")}open("notifModal")};
