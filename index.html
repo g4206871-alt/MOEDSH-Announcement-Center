@@ -390,8 +390,133 @@ footer{border-color:var(--line);background:transparent}
 @media(max-width:900px){.pillnav{display:none}}
 @media(max-width:760px){header .wrap.nav{border-radius:30px;width:calc(100% - 26px)!important}}
 </style>
+
+<style id="didban-home-final-v1">
+/* صفحه اصلی دیدبان: یکپارچه‌سازی نهایی ظاهر، بدون تغییر منطق برنامه */
+html:root:root,html:root:root[data-theme="dark"]{
+ color-scheme:dark!important;
+ --bg:#0a111b;--card:#121e2b;--ink:#f0f4f7;--muted:#a1adba;
+ --line:rgba(210,226,239,.13);--blue:#79b9d0;--blue2:#45a7bd;
+ --pale:#1b3040;--red:#f08b82;--green:#83c5a7;
+ --shadow:0 16px 42px rgba(0,0,0,.24);--radius:20px;
+}
+body.didban-home{background:var(--bg)!important;color:var(--ink);font-family:"Vazirmatn",Tahoma,sans-serif}
+body.didban-home header{background:rgba(10,17,27,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(18px);box-shadow:0 8px 28px rgba(0,0,0,.16)}
+body.didban-home header .wrap.nav{width:min(1180px,100% - 26px);min-height:70px;height:auto;padding:9px 0;display:flex;flex-wrap:nowrap;justify-content:space-between;gap:12px}
+body.didban-home .brand{min-width:0;flex:1;color:var(--ink);justify-content:flex-start;text-align:right}
+body.didban-home .brand b{font-size:19px;font-weight:800}
+body.didban-home .brand small{font-size:11px;color:var(--muted)}
+body.didban-home .nav-actions{display:flex;flex:0 0 auto;flex-wrap:nowrap;align-items:center;gap:8px}
+body.didban-home .nav-actions .btn,body.didban-home .nav-actions .iconbtn{min-height:40px;border-radius:13px}
+body.didban-home .btn{background:#172738;border:1px solid var(--line);color:#dceaf2}
+body.didban-home .btn.primary{background:linear-gradient(135deg,#2b758e,#42a9b7);border:0;color:#06141c;box-shadow:0 8px 22px rgba(48,151,174,.22)}
+body.didban-home .iconbtn{background:#172738;border:1px solid var(--line);color:#9bd6e2}
+body.didban-home .campus-hero{width:min(1140px,calc(100% - 32px));min-height:clamp(320px,40vw,455px);margin:24px auto 22px;padding:clamp(25px,5vw,58px);border:1px solid rgba(255,255,255,.1);border-radius:26px;background-color:#142638;background-position:center 42%;box-shadow:0 24px 55px rgba(0,0,0,.26)}
+body.didban-home .campus-hero:before{background:linear-gradient(90deg,rgba(4,12,21,.91),rgba(4,12,21,.72) 54%,rgba(4,12,21,.25))}
+body.didban-home .campus-copy{max-width:650px}
+body.didban-home .campus-hero .eyebrow{background:rgba(116,191,211,.15);border:1px solid rgba(148,215,230,.25);color:#d8f3f7}
+body.didban-home .campus-hero h1{font-size:clamp(30px,4.6vw,49px);line-height:1.5;color:#fff}
+body.didban-home .campus-hero h1 em{color:#9fe0e7;-webkit-text-fill-color:#9fe0e7}
+body.didban-home .campus-hero p{color:rgba(244,249,252,.86);line-height:2}
+body.didban-home .campus-hero .btn:not(.primary){background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.25);color:#fff}
+body.didban-home main.wrap{width:min(1180px,100% - 32px);padding:0;display:grid;grid-template-columns:minmax(0,2fr) minmax(250px,1fr);gap:18px;align-items:start;margin-top:10px}
+body.didban-home main.wrap>*{min-width:0;margin:0!important}
+body.didban-home .quick-actions{grid-column:1;grid-row:1;padding:20px;background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow)}
+body.didban-home .quick-actions .section-head{margin:0 0 14px}
+body.didban-home .section-head h2{font-size:21px;color:var(--ink);font-weight:800}
+body.didban-home .section-head h2:after{background:linear-gradient(90deg,#3f9fb5,#8dd5d8);width:42px}
+body.didban-home .quick-scroll-guide{font-size:11px;color:var(--muted)}
+body.didban-home .quick-grid{display:flex!important;flex-wrap:nowrap;gap:12px;overflow-x:auto!important;overflow-y:hidden;padding:6px 2px 15px;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#416477 transparent;overscroll-behavior-inline:contain}
+body.didban-home .quick-card{flex:0 0 178px;min-height:178px;padding:11px;background:#172635;border:1px solid var(--line);border-radius:18px;color:var(--ink);box-shadow:none}
+body.didban-home .quick-card:hover{transform:translateY(-3px);border-color:rgba(112,196,214,.5);box-shadow:0 12px 26px rgba(0,0,0,.2)}
+body.didban-home .quick-art,body.didban-home .art-1,body.didban-home .art-2,body.didban-home .art-3,body.didban-home .art-4,body.didban-home .art-5,body.didban-home .art-7,body.didban-home .art-library,body.didban-home .art-news,body.didban-home .art-groups,body.didban-home .art-grades,body.didban-home .art-admin{height:105px;background:linear-gradient(145deg,#20394b,#172735)!important;border:1px solid rgba(255,255,255,.06);border-radius:14px}
+body.didban-home .quick-card strong{font-size:13px;font-weight:800}
+body.didban-home .quick-card small{color:#aab9c5}
+body.didban-home .quick-guide-arrows i{background:#1c3040;border-color:var(--line);color:#9bdce4}
+body.didban-home .stats{grid-column:2;grid-row:1;display:grid;grid-template-columns:1fr;gap:10px;margin:0;padding:0;background:transparent;border:0;box-shadow:none}
+body.didban-home .stats:before{content:"آمار خبرها";font-size:19px;font-weight:800;color:var(--ink);margin:0 0 2px}
+body.didban-home .stat{min-width:0;display:flex;align-items:center;gap:13px;padding:13px 15px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 7px 20px rgba(0,0,0,.12)}
+body.didban-home .stat i{width:40px;height:40px;flex:0 0 40px;background:#20394b;color:#9bdce4;border-radius:12px}
+body.didban-home .stat strong{font-size:23px;color:var(--ink)}
+body.didban-home .stat small{font-size:11px;color:var(--muted)}
+body.didban-home #news,body.didban-home #about,body.didban-home #connection{grid-column:1/-1}
+body.didban-home #news{padding:22px;background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow)}
+body.didban-home #news .section-head{align-items:center}
+body.didban-home .toolbar{gap:10px}
+body.didban-home .search{min-height:44px;background:#0e1925;border:1px solid var(--line);border-radius:12px;color:var(--ink)}
+body.didban-home .filter{background:#172635;border-color:var(--line);color:#b5c3ce;border-radius:10px}
+body.didban-home .filter.active{background:#234456;border-color:#4d9db2;color:#d9f5f7}
+body.didban-home .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+body.didban-home .grid>.card{min-width:0;background:#172635;border:1px solid var(--line);border-radius:18px;box-shadow:none}
+body.didban-home .grid>.card:hover{border-color:rgba(112,196,214,.4);box-shadow:0 12px 28px rgba(0,0,0,.2)}
+body.didban-home .news img{border-radius:13px}
+body.didban-home .news h3{color:var(--ink)}
+body.didban-home .news p,body.didban-home .news-foot small{color:var(--muted)}
+body.didban-home .tag{background:#20394b;color:#a9e0e8}
+body.didban-home .tag.urgent{background:#482b30;color:#ffaaa0}
+body.didban-home .empty{background:#152331;border:1px dashed #456073;color:#b5c3ce;border-radius:16px}
+body.didban-home #about{padding:22px;background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow)}
+body.didban-home #about> b{font-size:19px}
+body.didban-home #about p{color:var(--muted);line-height:2}
+body.didban-home .creator-grid{grid-template-columns:1fr}
+body.didban-home .creator-mark{display:none}
+body.didban-home .creator-note{display:none}
+body.didban-home footer{margin-top:30px;padding:22px 0;border-top:1px solid var(--line);background:#0c1520;color:var(--muted)}
+body.didban-home .footer-partners{display:none!important}
+body.didban-home .credit{color:#9bdce4}
+body.didban-home .overlay{background:rgba(2,8,14,.78)}
+body.didban-home .modal{background:#121e2b;border:1px solid var(--line);color:var(--ink);border-radius:20px}
+body.didban-home .field input,body.didban-home .field textarea,body.didban-home .field select{background:#0d1925;color:var(--ink);border-color:var(--line)}
+body.didban-home .tab{background:#172635;color:#b8c6d0;border-color:var(--line)}
+body.didban-home .tab.active{background:#234456;color:#c7f0f2;border-color:#4d9db2}
+body.didban-home .notice{background:#1b3040;color:#c6e7ec;border:1px solid var(--line)}
+body.didban-home :focus-visible{outline:2px solid #8bd4df;outline-offset:3px}
+@media(max-width:900px){
+ body.didban-home main.wrap{grid-template-columns:minmax(0,1fr)}
+ body.didban-home .quick-actions,body.didban-home .stats{grid-column:1;grid-row:auto}
+ body.didban-home .stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ body.didban-home .stats:before{grid-column:1/-1}
+ body.didban-home .stat{display:block;padding:11px;text-align:center}
+ body.didban-home .stat i{margin:0 auto 6px}
+ body.didban-home .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+ body.didban-home header .wrap.nav{width:calc(100% - 22px);min-height:62px;gap:6px}
+ body.didban-home .brand b{font-size:16px}
+ body.didban-home .brand small{display:none}
+ body.didban-home .nav-actions{gap:5px}
+ body.didban-home .nav-actions .btn{padding:7px 9px;font-size:11px}
+ body.didban-home .nav-actions .iconbtn{width:36px;height:36px;min-height:36px}
+ body.didban-home .campus-hero{width:calc(100% - 22px);min-height:365px;margin:13px auto 16px;padding:22px 18px;background-position:55% center;border-radius:20px}
+ body.didban-home .campus-hero:before{background:linear-gradient(0deg,rgba(4,12,21,.94),rgba(4,12,21,.68) 65%,rgba(4,12,21,.25))}
+ body.didban-home .campus-copy{align-self:flex-end}
+ body.didban-home .campus-hero h1{font-size:30px;line-height:1.55}
+ body.didban-home .campus-hero p{font-size:13px}
+ body.didban-home .campus-hero .actions{gap:8px}
+ body.didban-home .campus-hero .btn{font-size:11px;padding:9px 11px}
+ body.didban-home main.wrap{width:calc(100% - 22px);gap:13px}
+ body.didban-home .quick-actions,body.didban-home #news,body.didban-home #about{padding:15px;border-radius:18px}
+ body.didban-home .quick-card{flex-basis:158px;min-height:165px}
+ body.didban-home .quick-art{height:91px}
+ body.didban-home .stats{gap:6px}
+ body.didban-home .stat{padding:9px 5px}
+ body.didban-home .stat i{width:30px;height:30px;font-size:16px}
+ body.didban-home .stat strong{font-size:18px}
+ body.didban-home .stat small{font-size:10px}
+ body.didban-home .section-head h2{font-size:19px}
+ body.didban-home .grid{grid-template-columns:1fr}
+ body.didban-home .toolbar{display:grid;grid-template-columns:1fr}
+ body.didban-home .filters{overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px}
+ body.didban-home .filter{white-space:nowrap}
+ body.didban-home .modal{max-height:90dvh}
+}
+@media(prefers-reduced-motion:reduce){
+ body.didban-home *,body.didban-home *:before,body.didban-home *:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}
+}
+</style>
+
 </head>
-<body class="auth-locked">
+<body class="auth-locked didban-home">
 
 <header><div class="wrap nav">
 <a class="brand" href="#"><span><b>دیدبان</b><small>مرکز خبر و آگاهی</small></span></a>
@@ -401,6 +526,18 @@ footer{border-color:var(--line);background:transparent}
 <button class="btn" id="accountBtn" type="button">پروفایل</button>
 <button class="btn hidden" id="adminOpen" type="button">مدیریت</button>
 </div></div></header>
+<section class="campus-hero wrap" aria-label="دانشگاه هرات و معرفی دیدبان">
+  <div class="campus-copy">
+    <span class="eyebrow">دانشگاه هرات · صنف ادبیات انگلیسی</span>
+    <h1>دیدبان؛ <em>همراه آگاهی و یادگیری</em></h1>
+    <p>اطلاعیه‌ها، منابع درسی و خبرهای صنف را در یک فضای منظم و در دسترس دنبال کنید.</p>
+    <div class="actions">
+      <a class="btn primary" href="#news">مشاهده آخرین خبرها</a>
+      <a class="btn" href="./library.html">ورود به کتابخانه</a>
+    </div>
+  </div>
+  <span class="campus-credit">دانشگاه هرات</span>
+</section>
 <main class="wrap">
 <section class="quick-actions section" aria-label="دسترسی سریع">
 <div class="section-head"><div><h2>دسترسی سریع</h2><small class="muted">بخش‌های مهم دیدبان</small></div></div>
