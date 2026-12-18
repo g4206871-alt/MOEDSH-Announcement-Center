@@ -722,6 +722,61 @@ body.didban-home .calendar-stats span{padding:6px 10px;border-radius:20px;backgr
 body.didban-home .calendar-stats b{color:#244d64;margin-inline-start:4px}
 @media(max-width:480px){body.didban-home .calendar-panel{padding:15px!important;border-radius:21px!important}body.didban-home .calendar-top{align-items:flex-start;flex-direction:column}body.didban-home .calendar-month-control{width:100%;justify-content:space-between}body.didban-home .calendar-day{min-height:35px;border-radius:9px;font-size:12px}body.didban-home .calendar-weekdays{gap:3px}body.didban-home .calendar-days{gap:4px}}
 </style>
+<style id="didban-top-calendar-typography-v7">
+/* تقویم نخستین بخش محتوایی؛ حفظ نوار بالایی */
+body.didban-home .calendar-panel.wrap{
+ box-sizing:border-box;width:calc(100% - 26px)!important;max-width:1180px!important;
+ margin:16px auto 22px!important;padding:clamp(17px,3vw,26px)!important;
+}
+@media(max-width:650px){body.didban-home .calendar-panel.wrap{width:calc(100% - 22px)!important;margin:12px auto 17px!important;padding:15px!important}}
+/* تقویم با رنگ و تایپوگرافی خوانا */
+body.didban-home .calendar-panel,body.didban-home .calendar-panel *{font-family:"Vazirmatn",Tahoma,sans-serif!important}
+body.didban-home .calendar-panel{color:#19374d!important}
+body.didban-home .calendar-top h2{font-size:clamp(20px,3vw,25px)!important;font-weight:800!important;line-height:1.65!important;color:#173b53!important}
+body.didban-home .calendar-top p{font-size:13px!important;font-weight:500!important;color:#506c80!important;line-height:1.9!important}
+body.didban-home .calendar-kicker{font-size:12px!important;font-weight:800!important;letter-spacing:0!important}
+body.didban-home .calendar-weekdays span{font-size:clamp(10px,2.4vw,13px)!important;font-weight:700!important;color:#3f6278!important}
+body.didban-home .calendar-day{font-size:14px!important;font-weight:700!important;color:#254c65!important}
+body.didban-home .calendar-day.outside{color:#8298a7!important}
+body.didban-home .calendar-day.today{font-weight:900!important;color:#20351b!important}
+body.didban-home .calendar-month-control strong{font-size:15px!important;font-weight:800!important;color:#1c4963!important}
+body.didban-home .calendar-month-control button{font-family:"Vazirmatn",Tahoma,sans-serif!important;font-weight:800!important;color:#194b66!important;background:rgba(255,255,255,.9)!important;box-shadow:0 3px 10px rgba(32,64,84,.08)!important}
+body.didban-home .calendar-stats span{font-size:11px!important;font-weight:600!important;color:#47677c!important}
+body.didban-home .calendar-stats b{font-weight:900!important;color:#173e58!important}
+/* دکمه مطالعه کامل: متن تیره روی سطح روشن، نه سفید/کم‌رنگ */
+body.didban-home .news-foot .read,body.didban-home button.read{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ min-height:36px!important;padding:7px 12px!important;border-radius:11px!important;
+ border:1px solid rgba(43,91,117,.2)!important;
+ background:rgba(226,240,246,.92)!important;color:#174b66!important;
+ font-family:"Vazirmatn",Tahoma,sans-serif!important;font-size:12px!important;
+ font-weight:800!important;line-height:1.7!important;text-decoration:none!important;
+ opacity:1!important;box-shadow:0 3px 10px rgba(39,73,94,.07)!important;
+}
+body.didban-home .news-foot .read:hover,body.didban-home button.read:hover{
+ background:#d8edf4!important;color:#103d56!important;border-color:#78aabd!important;
+}
+/* فونت یکدست و سلسله‌مراتب تایپوگرافی */
+body.didban-home,body.didban-home button,body.didban-home input,
+body.didban-home textarea,body.didban-home select{
+ font-family:"Vazirmatn",Tahoma,Arial,sans-serif!important;
+ font-feature-settings:"kern" 1,"liga" 1!important;
+ -webkit-font-smoothing:antialiased!important;text-rendering:optimizeLegibility!important;
+}
+body.didban-home{font-weight:500!important;line-height:1.9!important}
+body.didban-home h1,body.didban-home h2,body.didban-home h3,
+body.didban-home .section-head h2,body.didban-home .quick-card strong{
+ font-family:"Vazirmatn",Tahoma,sans-serif!important;font-weight:800!important;
+ line-height:1.75!important;letter-spacing:-.25px!important;
+}
+body.didban-home p,body.didban-home small,body.didban-home label,
+body.didban-home .muted{font-weight:500!important;line-height:1.95!important}
+body.didban-home .btn,body.didban-home .iconbtn,body.didban-home .filter,
+body.didban-home .tab,body.didban-home .close{font-family:"Vazirmatn",Tahoma,sans-serif!important;font-weight:700!important;line-height:1.7!important}
+/* تصویرسازی‌های کارت‌های دسترسی سریع محفوظ و واضح */
+body.didban-home .quick-art{min-height:112px!important;display:flex!important;align-items:center!important;justify-content:center!important;overflow:hidden!important}
+body.didban-home .quick-art svg{display:block!important;visibility:visible!important;opacity:1!important;width:100%!important;height:100%!important;max-height:112px!important;min-height:90px!important}
+</style>
 </head>
 <body class="auth-locked didban-home">
 
@@ -732,29 +787,7 @@ body.didban-home .calendar-stats b{color:#244d64;margin-inline-start:4px}
 <button class="iconbtn" id="notifBtn" type="button" title="اعلان‌ها" aria-label="اعلان‌ها"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg><span class="count hidden" id="notifCount">0</span></button>
 <button class="btn hidden" id="adminOpen" type="button">مدیریت</button>
 </div></div></header>
-<section class="campus-hero wrap" aria-label="دانشگاه هرات و معرفی دیدبان">
-  <div class="campus-copy">
-    <span class="eyebrow">دانشگاه هرات · صنف ادبیات انگلیسی</span>
-    <h1>دیدبان؛ <em>همراه آگاهی و یادگیری</em></h1>
-    <p>اطلاعیه‌ها، منابع درسی و خبرهای صنف را در یک فضای منظم و در دسترس دنبال کنید.</p>
-    <div class="actions">
-      <a class="btn primary" href="#news">مشاهده آخرین خبرها</a>
-      <a class="btn" href="./library.html">ورود به کتابخانه</a>
-    </div>
-  </div>
-  <span class="campus-credit">دانشگاه هرات</span>
-</section>
-<main class="wrap">
-<section class="quick-actions section" aria-label="دسترسی سریع">
-<div class="section-head"><div><h2>دسترسی سریع</h2><small class="muted">بخش‌های مهم دیدبان</small></div></div>
-<div class="quick-scroll-guide"><span>برای دیدن بخش‌های دیگر، کارت‌ها را به چپ و راست بکشید</span><span class="quick-guide-arrows" aria-hidden="true"><i>‹</i><i>›</i></span></div><div class="quick-rail-wrap"><div class="quick-grid" id="quickGrid">
-<button class="quick-card hidden" id="adminOpenCard" type="button" aria-label="مدیریت"><span class="quick-art art-admin"><svg viewBox="0 0 90 96"><rect x="5" y="5" width="80" height="86" rx="19" fill="#e2ecf8"/><path d="M9 82V40l36-20 36 20v42H9Zm22 0V56h28v26" fill="none" stroke="#527eae" stroke-width="7" stroke-linejoin="round"/></svg></span><strong>مدیریت</strong><small>پنل مدیران</small></button>
-<a class="quick-card" href="./honeycomb.html" aria-label="گروه‌ها"><span class="quick-art art-groups"><svg viewBox="0 0 90 96"><circle cx="45" cy="35" r="15" fill="#3d8b7b"/><path d="M12 82c2-20 13-30 33-30s31 10 33 30" fill="#9bc9bb"/><circle cx="17" cy="39" r="9" fill="#d7a65b"/><circle cx="73" cy="39" r="9" fill="#789bc8"/></svg></span><strong>گروه‌ها</strong><small>گروه‌های صنفی</small></a>
-<a class="quick-card" href="./hemis.html" aria-label="نمرات من"><span class="quick-art art-grades"><svg viewBox="0 0 90 96"><rect x="10" y="10" width="70" height="76" rx="12" fill="#e5edf9"/><path d="M22 72V53h11v19M40 72V39h11v33M58 72V25h11v47" fill="#5886c5"/><path d="m18 44 20-12 16 4 20-19" fill="none" stroke="#d99a4b" stroke-width="4" stroke-linecap="round"/></svg></span><strong>نمرات من</strong><small>مشاهده نمرات</small></a>
-<a class="quick-card" href="./library.html" aria-label="کتابخانه دیجیتال"><span class="quick-art art-library"><svg viewBox="0 0 90 96"><path d="M12 22q16-8 33 2v54q-17-10-33-2z" fill="#e2b875"/><path d="M78 22q-16-8-33 2v54q17-10 33-2z" fill="#7197c4"/><path d="M45 24v54" stroke="#fff" stroke-width="4"/><path d="M20 34q10-3 18 2M70 34q-10-3-18 2M20 45q10-3 18 2M70 45q-10-3-18 2" stroke="#fff" stroke-width="2" fill="none"/></svg></span><strong>کتابخانه دیجیتال</strong><small>جستجو و مطالعه کتاب</small></a>
-<button class="quick-card" id="heroScrollNews" type="button"><span class="quick-art art-news"><svg viewBox="0 0 90 96"><rect x="13" y="9" width="64" height="78" rx="9" fill="#f5e5cf"/><path d="M25 28h40M25 40h40M25 53h25M25 66h40" stroke="#b77d48" stroke-width="5" stroke-linecap="round"/></svg></span><strong>تازه‌ترین خبرها</strong><small>اطلاعیه‌های صنف</small></button>
-</div></div></section>
-<section class="calendar-panel" aria-label="تقویم هجری شمسی">
+<section class="calendar-panel wrap" aria-label="تقویم هجری شمسی">
  <div class="calendar-top">
   <div><span class="calendar-kicker">تقویم افغانستان</span><h2>تقویم هجری شمسی</h2><p id="calendarTodayLabel">امروز</p></div>
   <div class="calendar-month-control"><button type="button" id="calendarPrev" aria-label="ماه قبل">‹</button><strong id="calendarMonthTitle">—</strong><button type="button" id="calendarNext" aria-label="ماه بعد">›</button></div>
@@ -765,6 +798,19 @@ body.didban-home .calendar-stats b{color:#244d64;margin-inline-start:4px}
   <div class="calendar-stats" aria-label="آمار دیدبان"><span>خبرها <b id="totalNews">۰</b></span><span>امروز <b id="todayNews">۰</b></span><span>فوری <b id="urgentNews">۰</b></span></div>
  </div>
 </section>
+
+
+<main class="wrap">
+<section class="quick-actions section" aria-label="دسترسی سریع">
+<div class="section-head"><div><h2>دسترسی سریع</h2><small class="muted">بخش‌های مهم دیدبان</small></div></div>
+<div class="quick-scroll-guide"><span>برای دیدن بخش‌های دیگر، کارت‌ها را به چپ و راست بکشید</span><span class="quick-guide-arrows" aria-hidden="true"><i>‹</i><i>›</i></span></div><div class="quick-rail-wrap"><div class="quick-grid" id="quickGrid">
+<button class="quick-card hidden" id="adminOpenCard" type="button" aria-label="مدیریت"><span class="quick-art art-admin"><svg viewBox="0 0 90 96"><rect x="5" y="5" width="80" height="86" rx="19" fill="#e2ecf8"/><path d="M9 82V40l36-20 36 20v42H9Zm22 0V56h28v26" fill="none" stroke="#527eae" stroke-width="7" stroke-linejoin="round"/></svg></span><strong>مدیریت</strong><small>پنل مدیران</small></button>
+<a class="quick-card" href="./honeycomb.html" aria-label="گروه‌ها"><span class="quick-art art-groups"><svg viewBox="0 0 90 96"><circle cx="45" cy="35" r="15" fill="#3d8b7b"/><path d="M12 82c2-20 13-30 33-30s31 10 33 30" fill="#9bc9bb"/><circle cx="17" cy="39" r="9" fill="#d7a65b"/><circle cx="73" cy="39" r="9" fill="#789bc8"/></svg></span><strong>گروه‌ها</strong><small>گروه‌های صنفی</small></a>
+<a class="quick-card" href="./hemis.html" aria-label="نمرات من"><span class="quick-art art-grades"><svg viewBox="0 0 90 96"><rect x="10" y="10" width="70" height="76" rx="12" fill="#e5edf9"/><path d="M22 72V53h11v19M40 72V39h11v33M58 72V25h11v47" fill="#5886c5"/><path d="m18 44 20-12 16 4 20-19" fill="none" stroke="#d99a4b" stroke-width="4" stroke-linecap="round"/></svg></span><strong>نمرات من</strong><small>مشاهده نمرات</small></a>
+<a class="quick-card" href="./library.html" aria-label="کتابخانه دیجیتال"><span class="quick-art art-library"><svg viewBox="0 0 90 96"><path d="M12 22q16-8 33 2v54q-17-10-33-2z" fill="#e2b875"/><path d="M78 22q-16-8-33 2v54q17-10 33-2z" fill="#7197c4"/><path d="M45 24v54" stroke="#fff" stroke-width="4"/><path d="M20 34q10-3 18 2M70 34q-10-3-18 2M20 45q10-3 18 2M70 45q-10-3-18 2" stroke="#fff" stroke-width="2" fill="none"/></svg></span><strong>کتابخانه دیجیتال</strong><small>جستجو و مطالعه کتاب</small></a>
+<button class="quick-card" id="heroScrollNews" type="button"><span class="quick-art art-news"><svg viewBox="0 0 90 96"><rect x="13" y="9" width="64" height="78" rx="9" fill="#f5e5cf"/><path d="M25 28h40M25 40h40M25 53h25M25 66h40" stroke="#b77d48" stroke-width="5" stroke-linecap="round"/></svg></span><strong>تازه‌ترین خبرها</strong><small>اطلاعیه‌های صنف</small></button>
+</div></div></section>
+
 <section class="section" id="news"><div class="section-head"><div><h2>آخرین خبرها</h2><small class="muted">تمام خبرهای منتشرشده در این بخش قابل پیگیری است.</small></div><small class="muted" id="todayLabel"></small></div><div class="toolbar"><input class="search" id="search" placeholder="جستجو در خبرها..."><div class="filters" id="filters"></div></div><div class="grid" id="newsGrid"><div class="empty">برای نمایش خبرها، اتصال پایگاه داده را تنظیم کنید.</div></div></section>
 <section class="section about" id="about"><b>درباره دیدبان</b><p class="muted">دیدبان برای آسان‌ترشدن دسترسی اعضای صنف ادبیات انگلیسی به اطلاعیه‌ها، منابع درسی و ارتباطات صنفی ساخته شده است.</p><p class="muted">در این نسخه، تمرکز ما بر امکانات ضروری و قابل استفاده با اینترنت و منابع محدود است. قابلیت‌های تازه به‌تدریج و پس از بررسی اضافه می‌شوند.</p><div class="creator-grid"><div class="creator-mark moedsh-mark"><img class="creator-logo" src="./moedsh-logo.webp?v=1" alt="لوگوی رسمی MOEDSH" loading="lazy"><small>آموزش · فناوری · توسعه</small></div><div class="creator-mark z208-mark"><img class="creator-logo" src="./z208-studio-logo.webp?v=2" alt="لوگوی رسمی Z208 Studio" loading="lazy"><small>STUDIO · بازی و نرم‌افزار</small></div></div><p class="muted creator-note">دیدبان با همکاری MOEDSH و Z208 Studio توسعه می‌یابد. نشان‌های تصویری رسمی دو مجموعه در این بخش نمایش داده می‌شوند.</p></section>
 <div class="statusline" id="connection"></div>
