@@ -660,6 +660,22 @@ body.didban-home .modal select:focus{outline:2px solid #73b9cb!important;outline
 body.didban-home .modal .statusline:empty{display:none}
 body.didban-home .modal .listrow *,body.didban-home .modal .pcard *{color:#29465b}
 </style>
+<style id="didban-glass-surfaces-v5">
+body.didban-home .quick-actions,body.didban-home #news,
+body.didban-home #about,body.didban-home .stat,
+body.didban-home .quick-card,body.didban-home .grid>.card,
+body.didban-home header{
+ -webkit-backdrop-filter:blur(22px) saturate(150%)!important;
+ backdrop-filter:blur(22px) saturate(150%)!important;
+}
+body.didban-home .quick-actions,body.didban-home #news,
+body.didban-home #about,body.didban-home .stat,
+body.didban-home .quick-card,body.didban-home .grid>.card{
+ background:rgba(255,255,255,.48)!important;
+ border:1px solid rgba(255,255,255,.88)!important;
+ box-shadow:0 12px 34px rgba(43,67,86,.10),inset 0 1px 0 rgba(255,255,255,.88)!important;
+}
+</style>
 </head>
 <body class="auth-locked didban-home">
 
