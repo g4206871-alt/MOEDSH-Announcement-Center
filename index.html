@@ -543,6 +543,106 @@ body.didban-home .modal{background:rgba(248,251,252,.94);color:#172b3d;border:1p
 body.didban-home .field input,body.didban-home .field textarea,body.didban-home .field select{background:rgba(255,255,255,.8);color:#172b3d;border-color:#d8e2e8}
 @media(max-width:650px){body.didban-home header{width:calc(100% - 22px);margin-top:9px;border-radius:28px}body.didban-home header .wrap.nav{padding:7px 10px;min-height:62px;gap:7px}body.didban-home .brand{gap:7px;flex:0 1 auto}body.didban-home .brand b{font-size:16px}body.didban-home .brand small{display:none}body.didban-home #accountBtn{min-width:42px;width:42px;height:42px;padding:3px;border-radius:50%;max-width:42px}body.didban-home #accountBtn .nm{display:none}body.didban-home #accountBtn .av{width:34px;height:34px}body.didban-home .nav-actions{gap:6px}body.didban-home .nav-actions .btn,body.didban-home .nav-actions .iconbtn{min-width:38px;width:38px;height:38px;padding:4px}}
 </style>
+<style id="didban-home-contrast-glass-v3">
+/* اصلاح نهایی کنتراست متن، آواتار داخل حلقه و پنجره‌های شیشه‌ای */
+html:root:root,html:root:root[data-theme="dark"]{
+ color-scheme:light!important;
+ --bg:#eaf0f4!important;--card:rgba(255,255,255,.68)!important;
+ --ink:#172b3d!important;--muted:#52677a!important;
+ --line:rgba(77,105,126,.20)!important;
+ --pale:rgba(224,237,244,.82)!important;
+ --shadow:0 16px 42px rgba(36,62,82,.12)!important;
+}
+html,body,body.didban-home{background:#eaf0f4!important;color:#172b3d!important}
+body.didban-home{background:linear-gradient(145deg,#edf2f5 0%,#dce7ed 52%,#f4f1eb 100%)!important}
+body.didban-home main,body.didban-home main.wrap,body.didban-home .section,
+body.didban-home .quick-actions,body.didban-home #news,body.didban-home #about,
+body.didban-home .stats,body.didban-home .stat,body.didban-home .quick-card,
+body.didban-home .grid>.card{color:#20384c!important}
+body.didban-home .section-head h2,body.didban-home .stats:before,
+body.didban-home #about>b,body.didban-home .quick-card strong,
+body.didban-home .news h3,body.didban-home .stat strong,
+body.didban-home #news h2,body.didban-home #about h2{color:#18354b!important}
+body.didban-home p,body.didban-home small,body.didban-home .muted,
+body.didban-home .quick-card small,body.didban-home .news p,
+body.didban-home .news-foot small,body.didban-home .stat small,
+body.didban-home .quick-scroll-guide,body.didban-home #about p{color:#52677a!important}
+body.didban-home label,body.didban-home .field label,
+body.didban-home .toolbar label{color:#29465b!important}
+body.didban-home .btn:not(.primary):not(.danger),
+body.didban-home .iconbtn,body.didban-home .filter,
+body.didban-home .tab{color:#24465d!important}
+body.didban-home .btn.primary{color:#102b20!important}
+body.didban-home .tag{color:#20546a!important}
+body.didban-home .tag.urgent{color:#8d3030!important}
+body.didban-home .empty{color:#405a6d!important}
+body.didban-home .search,body.didban-home input,
+body.didban-home textarea,body.didban-home select,
+body.didban-home .field input,body.didban-home .field textarea,
+body.didban-home .field select{background:rgba(255,255,255,.88)!important;color:#18354b!important;border:1px solid #c4d3dd!important}
+body.didban-home input::placeholder,body.didban-home textarea::placeholder{color:#718494!important;opacity:1!important}
+/* آواتار دقیقاً داخل حلقه سفید؛ متن دکمه دیگر کنار تصویر قرار نمی‌گیرد */
+body.didban-home #accountBtn{width:46px!important;height:46px!important;min-width:46px!important;min-height:46px!important;max-width:46px!important;padding:3px!important;border-radius:50%!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;overflow:hidden!important;background:rgba(255,255,255,.92)!important;border:3px solid #fff!important;box-shadow:0 0 0 1px rgba(42,77,99,.22),0 4px 14px rgba(35,62,82,.15)!important;color:#24465d!important}
+body.didban-home #accountBtn .av{position:relative!important;display:block!important;flex:0 0 100%!important;width:100%!important;height:100%!important;min-width:0!important;margin:0!important;border-radius:50%!important;overflow:hidden!important;background:#dce8ef!important;box-shadow:none!important}
+body.didban-home #accountBtn .av b{position:absolute!important;inset:0!important;display:flex!important;align-items:center!important;justify-content:center!important;color:#31566e!important;font-size:17px!important}
+body.didban-home #accountBtn .av img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;display:block!important;object-fit:cover!important;border-radius:50%!important}
+body.didban-home #accountBtn .nm{display:none!important}
+body.didban-home .brand{gap:10px!important;align-items:center!important}
+body.didban-home .brand>span{order:2!important}
+body.didban-home #accountBtn{order:1!important}
+/* پنجره‌ها: شیشه روشن، نه پنل سیاه؛ محتوای داخلی نیز کنتراست کافی دارد */
+body.didban-home .overlay,
+body.didban-home .overlay.show{background:rgba(55,78,96,.22)!important;backdrop-filter:blur(15px) saturate(135%)!important;-webkit-backdrop-filter:blur(15px) saturate(135%)!important}
+body.didban-home .modal,
+body.didban-home .overlay .modal,
+body.didban-home .overlay.show .modal{
+ background:rgba(247,251,253,.82)!important;
+ color:#18354b!important;
+ border:1px solid rgba(255,255,255,.94)!important;
+ box-shadow:0 24px 70px rgba(32,57,76,.20),inset 0 1px 0 rgba(255,255,255,.95)!important;
+ backdrop-filter:blur(28px) saturate(155%)!important;
+ -webkit-backdrop-filter:blur(28px) saturate(155%)!important;
+ border-radius:23px!important;
+}
+body.didban-home .modal h1,body.didban-home .modal h2,
+body.didban-home .modal h3,body.didban-home .modal h4,
+body.didban-home .modal b,body.didban-home .modal strong,
+body.didban-home .modal label,body.didban-home .modal .mhead,
+body.didban-home .modal .mhead h2{color:#18354b!important}
+body.didban-home .modal p,body.didban-home .modal small,
+body.didban-home .modal .muted,body.didban-home .modal .statusline,
+body.didban-home .modal .reader-note{color:#536b7d!important}
+body.didban-home .modal .notice,body.didban-home .modal .push-status{
+ background:rgba(218,234,242,.76)!important;color:#29485e!important;border:1px solid #c8dce6!important
+}
+body.didban-home .modal .tabs{background:rgba(224,236,243,.72)!important;border:1px solid #d2e0e7!important}
+body.didban-home .modal .tab{color:#496276!important}
+body.didban-home .modal .tab.active{background:rgba(255,255,255,.96)!important;color:#164c67!important}
+body.didban-home .modal .close{background:rgba(220,234,241,.9)!important;color:#244b63!important;border:1px solid #c8d8e1!important}
+body.didban-home .modal .btn:not(.primary):not(.danger){background:rgba(255,255,255,.78)!important;color:#24465d!important;border-color:#c9d9e2!important}
+body.didban-home .modal .btn.primary{background:linear-gradient(120deg,#327e98,#54b4bd)!important;color:#fff!important}
+body.didban-home .modal .btn.danger{background:#fce8e8!important;color:#9c3333!important;border-color:#edcaca!important}
+body.didban-home .modal .listrow,body.didban-home .modal .card,
+body.didban-home .modal .pcard,body.didban-home .modal .admin-form,
+body.didban-home .modal .admin-chart,body.didban-home .modal .admin-table-wrap{
+ background:rgba(255,255,255,.65)!important;color:#244258!important;border-color:#d2e0e7!important;box-shadow:0 6px 20px rgba(38,65,84,.07)!important
+}
+body.didban-home .modal table,body.didban-home .modal td,
+body.didban-home .modal th{color:#29465b!important;border-color:#d4e0e7!important}
+body.didban-home .modal th{background:#e4eff4!important}
+body.didban-home .modal iframe{background:#fff!important;border:1px solid #d2e0e7!important;border-radius:12px}
+body.didban-home .modal .admin-kpi{background:rgba(230,242,246,.9)!important;border-color:#d0e0e8!important}
+body.didban-home .modal .admin-kpi small{color:#526b7d!important}
+body.didban-home .modal .admin-kpi strong{color:#236b82!important}
+body.didban-home .modal .admin-section-title h3{color:#18354b!important}
+body.didban-home .modal .admin-table td{color:#29465b!important}
+body.didban-home .modal .admin-table th{color:#18354b!important}
+body.didban-home footer{color:#52677a!important}
+@media(max-width:650px){
+ body.didban-home #accountBtn{width:43px!important;height:43px!important;min-width:43px!important;min-height:43px!important;max-width:43px!important}
+ body.didban-home .modal{max-height:90dvh!important}
+}
+</style>
 </head>
 <body class="auth-locked didban-home">
 
