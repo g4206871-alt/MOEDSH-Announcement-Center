@@ -222,37 +222,90 @@ if("IntersectionObserver"in window&&!rm){const els=document.querySelectorAll(".s
 })();
 
 
-/* تقویم هجری شمسی دیدبان — مستقل از منطق ورود و خبرها */
+/* تقویم هجری شمسی افغانستان — مستقل از Intl Persian Calendar و تنظیمات مرورگر */
 (function(){
+ "use strict";
  const root=document.getElementById("calendarDays");
- if(!root||!window.Intl||!Intl.DateTimeFormat)return;
- let jalali,localFmt,monthFmt,digits;
- try{
-  jalali=new Intl.DateTimeFormat("en-u-ca-persian",{year:"numeric",month:"numeric",day:"numeric"});
-  localFmt=new Intl.DateTimeFormat("fa-AF-u-ca-persian",{day:"numeric",month:"long",year:"numeric"});
-  monthFmt=new Intl.DateTimeFormat("fa-AF-u-ca-persian",{month:"long",year:"numeric"});
-  digits=new Intl.NumberFormat("fa-AF");
- }catch(e){root.textContent="تقویم در این مرورگر پشتیبانی نمی‌شود.";return;}
- const parts=d=>{const o={};jalali.formatToParts(d).forEach(x=>{if(x.type!=="literal")o[x.type]=Number(x.value)});return o};
- let view=new Date();view.setHours(12,0,0,0);
- const today=new Date();today.setHours(12,0,0,0);
+ if(!root)return;
+ const months=["حمل","ثور","جوزا","سرطان","اسد","سنبله","میزان","عقرب","قوس","جدی","دلو","حوت"];
+ const digits="۰۱۲۳۴۵۶۷۸۹";
+ const faNum=n=>String(n).replace(/\d/g,d=>digits[Number(d)]);
+ const g2j=(gy,gm,gd)=>{
+  const gdm=[0,31,59,90,120,151,181,212,243,273,304,334];
+  const gy2=gm>2?gy+1:gy;
+  let days=355666+365*gy+Math.floor((gy2+3)/4)-Math.floor((gy2+99)/100)+Math.floor((gy2+399)/400)+gd+gdm[gm-1];
+  let jy=-1595+33*Math.floor(days/12053);
+  days%=12053;jy+=4*Math.floor(days/1461);days%=1461;
+  if(days>365){jy+=Math.floor((days-1)/365);days=(days-1)%365;}
+  let jm,jd;
+  if(days<186){jm=1+Math.floor(days/31);jd=1+days%31;}
+  else{jm=7+Math.floor((days-186)/30);jd=1+(days-186)%30;}
+  return{jy,jm,jd};
+ };
+ const dateKey=d=>d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
+ const yearStart=jy=>{
+  const gy=jy+621,probe=new Date(gy,2,19,12);
+  for(let i=0;i<7;i++){
+   const d=new Date(probe);d.setDate(probe.getDate()+i);
+   const p=g2j(d.getFullYear(),d.getMonth()+1,d.getDate());
+   if(p.jy===jy&&p.jm===1&&p.jd===1)return d;
+  }
+  throw new Error("آغاز سال هجری شمسی محاسبه نشد: "+jy);
+ };
+ const monthStart=(jy,jm)=>{
+  const d=yearStart(jy);
+  let offset=0;
+  for(let m=1;m<jm;m++)offset+=m<=6?31:30;
+  d.setDate(d.getDate()+offset);
+  return d;
+ };
+ const getKabulToday=()=>{
+  try{
+   const p=new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Kabul",year:"numeric",month:"numeric",day:"numeric"}).formatToParts(new Date());
+   const v={};p.forEach(x=>{if(x.type!=="literal")v[x.type]=Number(x.value)});
+   return new Date(v.year,v.month-1,v.day,12);
+  }catch(_){const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate(),12);}
+ };
+ let today=getKabulToday(),todayJ=g2j(today.getFullYear(),today.getMonth()+1,today.getDate());
+ let viewYear=todayJ.jy,viewMonth=todayJ.jm;
+ const weekdays=["شنبه","یکشنبه","دوشنبه","سه‌شنبه","چهارشنبه","پنجشنبه","جمعه"];
  function render(){
-  const p=parts(view),first=new Date(view);first.setDate(first.getDate()-(p.day-1));
-  const offset=(first.getDay()+1)%7,start=new Date(first);start.setDate(start.getDate()-offset);
-  const title=document.getElementById("calendarMonthTitle"),label=document.getElementById("calendarTodayLabel");
-  if(title)title.textContent=monthFmt.format(view);
-  if(label)label.textContent="امروز: "+localFmt.format(today);
-  root.innerHTML="";
-  for(let i=0;i<42;i++){
-   const d=new Date(start);d.setDate(start.getDate()+i);
-   const dp=parts(d),cell=document.createElement("span");
-   cell.className="calendar-day"+(dp.month!==p.month||dp.year!==p.year?" outside":"")+(d.toDateString()===today.toDateString()?" today":"");
-   cell.textContent=digits.format(dp.day);
-   if(d.toDateString()===today.toDateString())cell.setAttribute("aria-label","امروز");
-   root.appendChild(cell);
+  try{
+   const first=monthStart(viewYear,viewMonth);
+   const next= viewMonth===12?monthStart(viewYear+1,1):monthStart(viewYear,viewMonth+1);
+   const length=Math.round((next-first)/86400000);
+   const offset=(first.getDay()+1)%7;
+   const title=document.getElementById("calendarMonthTitle");
+   const label=document.getElementById("calendarTodayLabel");
+   if(title)title.textContent=months[viewMonth-1]+" "+faNum(viewYear);
+   if(label)label.textContent="امروز: "+faNum(todayJ.jd)+" "+months[todayJ.jm-1]+" "+faNum(todayJ.jy)+" · افغانستان";
+   root.replaceChildren();
+   const cells=Math.ceil((offset+length)/7)*7;
+   for(let i=0;i<cells;i++){
+    const day=i-offset+1,cell=document.createElement("span");
+    cell.className="calendar-day";
+    if(day<1||day>length)cell.classList.add("outside");
+    else cell.textContent=faNum(day);
+    if(day>=1&&day<=length){
+     const current=new Date(first);current.setDate(first.getDate()+day-1);
+     if(dateKey(current)===dateKey(today))cell.classList.add("today");
+     cell.setAttribute("aria-label",day===todayJ.jd&&viewYear===todayJ.jy&&viewMonth===todayJ.jm?"امروز "+faNum(day):faNum(day)+" "+months[viewMonth-1]);
+    }
+    root.appendChild(cell);
+   }
+   root.setAttribute("aria-label",months[viewMonth-1]+" "+faNum(viewYear));
+  }catch(error){
+   root.textContent="نمایش تقویم ممکن نشد؛ صفحه را یک‌بار تازه‌سازی کنید.";
+   console.error("Didban Jalali calendar:",error);
   }
  }
- document.getElementById("calendarPrev")?.addEventListener("click",()=>{view.setDate(1);view.setMonth(view.getMonth()-1);render()});
- document.getElementById("calendarNext")?.addEventListener("click",()=>{view.setDate(1);view.setMonth(view.getMonth()+1);render()});
+ document.getElementById("calendarPrev")?.addEventListener("click",()=>{
+  if(viewMonth===1){viewMonth=12;viewYear--;}else viewMonth--;
+  render();
+ });
+ document.getElementById("calendarNext")?.addEventListener("click",()=>{
+  if(viewMonth===12){viewMonth=1;viewYear++;}else viewMonth++;
+  render();
+ });
  render();
 })();
