@@ -220,3 +220,39 @@ if("IntersectionObserver"in window&&!rm){const els=document.querySelectorAll(".s
     boot();
   }
 })();
+
+
+/* تقویم هجری شمسی دیدبان — مستقل از منطق ورود و خبرها */
+(function(){
+ const root=document.getElementById("calendarDays");
+ if(!root||!window.Intl||!Intl.DateTimeFormat)return;
+ let jalali,localFmt,monthFmt,digits;
+ try{
+  jalali=new Intl.DateTimeFormat("en-u-ca-persian",{year:"numeric",month:"numeric",day:"numeric"});
+  localFmt=new Intl.DateTimeFormat("fa-AF-u-ca-persian",{day:"numeric",month:"long",year:"numeric"});
+  monthFmt=new Intl.DateTimeFormat("fa-AF-u-ca-persian",{month:"long",year:"numeric"});
+  digits=new Intl.NumberFormat("fa-AF");
+ }catch(e){root.textContent="تقویم در این مرورگر پشتیبانی نمی‌شود.";return;}
+ const parts=d=>{const o={};jalali.formatToParts(d).forEach(x=>{if(x.type!=="literal")o[x.type]=Number(x.value)});return o};
+ let view=new Date();view.setHours(12,0,0,0);
+ const today=new Date();today.setHours(12,0,0,0);
+ function render(){
+  const p=parts(view),first=new Date(view);first.setDate(first.getDate()-(p.day-1));
+  const offset=(first.getDay()+1)%7,start=new Date(first);start.setDate(start.getDate()-offset);
+  const title=document.getElementById("calendarMonthTitle"),label=document.getElementById("calendarTodayLabel");
+  if(title)title.textContent=monthFmt.format(view);
+  if(label)label.textContent="امروز: "+localFmt.format(today);
+  root.innerHTML="";
+  for(let i=0;i<42;i++){
+   const d=new Date(start);d.setDate(start.getDate()+i);
+   const dp=parts(d),cell=document.createElement("span");
+   cell.className="calendar-day"+(dp.month!==p.month||dp.year!==p.year?" outside":"")+(d.toDateString()===today.toDateString()?" today":"");
+   cell.textContent=digits.format(dp.day);
+   if(d.toDateString()===today.toDateString())cell.setAttribute("aria-label","امروز");
+   root.appendChild(cell);
+  }
+ }
+ document.getElementById("calendarPrev")?.addEventListener("click",()=>{view.setDate(1);view.setMonth(view.getMonth()-1);render()});
+ document.getElementById("calendarNext")?.addEventListener("click",()=>{view.setDate(1);view.setMonth(view.getMonth()+1);render()});
+ render();
+})();
