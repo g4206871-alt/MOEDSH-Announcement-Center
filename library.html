@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; script-src 'self' 'sha256-V7bf0/894glg21zW84Y7KYFDBIXm+fXZZe/0MLw+JvE=' 'sha256-KB056WPcuhW7IYMjQfVqc3sGCMfJzEK0lqJh1KgmtCo=' 'sha256-cFmmLRtmcwpi9JCMr/fwfDMgMhjtFyPZbIoASb3j0FU=' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: data:; connect-src 'self' https://mjpypufpamlsvlaciexf.supabase.co wss://mjpypufpamlsvlaciexf.supabase.co https://openlibrary.org https://www.googleapis.com https://archive.org https://directory.doabooks.org https://hdl.handle.net https://gutendex.com; worker-src 'self'; frame-src https://books.google.com https://archive.org https://www.archive.org https://directory.doabooks.org https://mjpypufpamlsvlaciexf.supabase.co https://www.gutenberg.org https://gutenberg.org; manifest-src 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f4f1e9"><meta name="color-scheme" content="light dark"><meta name="description" content="دیدبان؛ اطلاعیه‌ها و منابع صنف ادبیات انگلیسی دانشگاه هرات">
+<meta name="theme-color" content="#f4f1e9"><meta name="color-scheme" content="light"><meta name="description" content="دیدبان؛ اطلاعیه‌ها و منابع صنف ادبیات انگلیسی دانشگاه هرات">
 <link rel="manifest" href="./manifest.json"><link rel="icon" type="image/svg+xml" href="./didban-app-icon.svg?v=1"><link rel="apple-touch-icon" sizes="192x192" href="./logo-192.png?v=5"><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap">
 <title>کتابخانه دیجیتال | دیدبان</title>
 <style>
@@ -509,4 +509,40 @@ footer b,footer .credit{color:#285c78!important}
 <script src="./didban-app.js" defer></script>
 <script src="./didban-enhance.js" defer></script>
 
+<style id="library-header-clean-select-v2">
+/* سربرگ کتابخانه بدون کلیدهای اضافی */
+header .nav-actions{display:none!important}
+header .wrap.nav{justify-content:flex-start!important}
+header .brand{margin-inline-start:0!important}
+/* منوی بازشونده زبان و منبع؛ شامل فهرست گزینه‌های سیستم‌عامل */
+html,body,:root{color-scheme:light!important}
+.didban-library-page select,
+.didban-library-page .global-filters select,
+.didban-library-page #globalLanguage,
+.didban-library-page #globalSource{
+ background-color:#ffffff!important;
+ color:#18354b!important;
+ border:1px solid #cbd9e1!important;
+ color-scheme:light!important;
+ -webkit-appearance:auto!important;
+ appearance:auto!important;
+}
+.didban-library-page select option,
+.didban-library-page select optgroup,
+.didban-library-page #globalLanguage option,
+.didban-library-page #globalSource option{
+ background-color:#ffffff!important;
+ color:#18354b!important;
+ color-scheme:light!important;
+}
+.didban-library-page select:focus,
+.didban-library-page #globalLanguage:focus,
+.didban-library-page #globalSource:focus{
+ background-color:#ffffff!important;
+ color:#18354b!important;
+ outline:2px solid rgba(50,126,152,.18)!important;
+ outline-offset:1px!important;
+ border-color:#8db8c8!important;
+}
+</style>
 </body></html>
