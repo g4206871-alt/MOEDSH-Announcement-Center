@@ -981,4 +981,152 @@ body.didban-home #news .news-foot .read:focus-visible,body.didban-home #news .fi
 <script src="./didban-app.js" defer></script>
 <script src="./didban-enhance.js" defer></script>
 
+<style id="admin-panel-white-background-v4">
+/* اصلاح ریشه‌ای: پس‌زمینه تمام بخش‌های پنل مدیریت روشن و سفید باشد */
+#adminModal{background:rgba(24,43,57,.30)!important}
+#adminModal>.modal.wide,
+#adminModal .modal.wide,
+#adminModal #adminPanel,
+#adminModal #adminView,
+#adminModal #adminView>div,
+#adminModal #adminView>section,
+#adminModal #adminView form{
+ background:#f4f8fa!important;
+ color:#18354b!important;
+}
+#adminModal>.modal.wide,
+#adminModal .modal.wide{
+ border:1px solid #dce7ed!important;
+}
+#adminModal #adminPanel{
+ background:#f4f8fa!important;
+ color:#18354b!important;
+}
+#adminModal #adminView{
+ background:#f4f8fa!important;
+ color:#18354b!important;
+}
+#adminModal .mhead{
+ background:#ffffff!important;
+ color:#18354b!important;
+ border-bottom:1px solid #dce7ed!important;
+}
+#adminModal .mhead h2,
+#adminModal #adminView h1,
+#adminModal #adminView h2,
+#adminModal #adminView h3,
+#adminModal #adminView h4,
+#adminModal #adminView label,
+#adminModal #adminView b,
+#adminModal #adminView strong{
+ color:#18354b!important;
+}
+#adminModal #adminView p,
+#adminModal #adminView small,
+#adminModal #adminView .muted,
+#adminModal #adminView .statusline{
+ color:#526b7d!important;
+}
+#adminModal #adminRole,
+#adminModal #adminPanel>.notice,
+#adminModal #adminView .notice,
+#adminModal #adminView .push-status{
+ background:#ffffff!important;
+ color:#31566d!important;
+ border:1px solid #d5e2e9!important;
+}
+#adminModal #adminTabs{
+ background:#ffffff!important;
+ border:1px solid #d5e2e9!important;
+}
+#adminModal #adminTabs .tab{
+ background:#f0f5f7!important;
+ color:#31566d!important;
+ border:1px solid #d5e2e9!important;
+}
+#adminModal #adminTabs .tab.active{
+ background:linear-gradient(120deg,#327e98,#54a9b5)!important;
+ color:#ffffff!important;
+ border-color:transparent!important;
+}
+#adminModal #adminView .didban-dashboard,
+#adminModal #adminView .didban-dash-panel,
+#adminModal #adminView .didban-dash-welcome,
+#adminModal #adminView .didban-metric,
+#adminModal #adminView .listrow,
+#adminModal #adminView .card,
+#adminModal #adminView .admin-kpi,
+#adminModal #adminView .admin-chart,
+#adminModal #adminView .admin-table-wrap,
+#adminModal #adminView .admin-form,
+#adminModal #adminView .push-status{
+ background:#ffffff!important;
+ color:#18354b!important;
+ border-color:#d5e2e9!important;
+}
+#adminModal #adminView input,
+#adminModal #adminView textarea,
+#adminModal #adminView select,
+#adminModal #adminView .admin-toolbar input,
+#adminModal #adminView .admin-toolbar select{
+ background:#ffffff!important;
+ color:#18354b!important;
+ border:1px solid #c7d7e0!important;
+ box-shadow:none!important;
+}
+#adminModal #adminView input::placeholder,
+#adminModal #adminView textarea::placeholder{
+ color:#718797!important;
+ opacity:1!important;
+}
+#adminModal #adminView input[type="file"]{
+ background:#ffffff!important;
+ color:#31566d!important;
+}
+#adminModal #adminView table,
+#adminModal #adminView thead,
+#adminModal #adminView tbody,
+#adminModal #adminView tr,
+#adminModal #adminView td{
+ background:#ffffff!important;
+ color:#29465b!important;
+ border-color:#d5e2e9!important;
+}
+#adminModal #adminView th{
+ background:#edf4f7!important;
+ color:#24465d!important;
+ border-color:#d5e2e9!important;
+}
+#adminModal #adminView .didban-storage-box,
+#adminModal #adminView .didban-content-track{
+ background:#edf4f7!important;
+ color:#31566d!important;
+}
+#adminModal #adminView .didban-activity-item{
+ background:#ffffff!important;
+ border-color:#e0e9ee!important;
+}
+#adminModal #adminView .didban-activity-item b{color:#18354b!important}
+#adminModal #adminView .didban-activity-item small,
+#adminModal #adminView .didban-activity-item time{color:#526b7d!important}
+#adminModal #adminView .didban-dash-empty{
+ background:#ffffff!important;
+ color:#526b7d!important;
+ border-color:#d5e2e9!important;
+}
+#adminModal #adminView .btn:not(.primary):not(.danger){
+ background:#edf4f7!important;
+ color:#285c78!important;
+ border:1px solid #cbdce5!important;
+}
+#adminModal #adminView .btn.primary,
+#adminModal #adminView .didban-refresh,
+#adminModal .admin-back-link{
+ background:linear-gradient(120deg,#327e98,#54a9b5)!important;
+ color:#ffffff!important;
+}
+@media(max-width:759px){
+ #adminModal #adminPanel,#adminModal #adminView{background:#f4f8fa!important}
+}
+</style>
 </body></html>
