@@ -103,11 +103,11 @@ async function fetchArchive(q,lang){
    const meta=await response.json();
    const restricted=!!(meta.metadata?.['access-restricted-item']||meta.metadata?.access==='restricted');
    if(restricted)return {identifier:x.identifier,restricted:true};
-   const files=(meta.files||[]).filter(file=>file.name&&/\\.(pdf|epub)$/i.test(file.name)&&String(file.private||'false')!=='true'&&!/encrypted|protected/i.test(file.name));
-   const file=files.find(v=>/\\.pdf$/i.test(v.name))||files.find(v=>/\\.epub$/i.test(v.name));
+   const files=(meta.files||[]).filter(file=>file.name&&/\.(pdf|epub)$/i.test(file.name)&&String(file.private||'false')!=='true'&&!/encrypted|protected/i.test(file.name));
+   const file=files.find(v=>/\.pdf$/i.test(v.name))||files.find(v=>/\.epub$/i.test(v.name));
    if(!file)return {identifier:x.identifier};
    const url='https://archive.org/download/'+encodeURIComponent(x.identifier)+'/'+file.name.split('/').map(encodeURIComponent).join('/');
-   return {identifier:x.identifier,downloadUrl:url,readerUrl:/\\.pdf$/i.test(file.name)?url:null,pdf:/\\.pdf$/i.test(file.name)};
+   return {identifier:x.identifier,downloadUrl:url,readerUrl:/\.pdf$/i.test(file.name)?url:null,pdf:/\.pdf$/i.test(file.name)};
   }catch(_){return {identifier:x.identifier}}
  }));
  const byId=new Map(details.map(x=>[x.identifier,x]));
