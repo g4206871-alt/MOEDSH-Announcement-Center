@@ -318,41 +318,8 @@ header .nav-actions .btn{flex:0 0 auto;white-space:nowrap;padding:7px 11px;font-
 @keyframes quickArrowHint{0%,100%{transform:translateX(0);opacity:.65}50%{transform:translateX(-4px);opacity:1}}
 @media(prefers-reduced-motion:reduce){.quick-card,.quick-guide-arrows i{animation:none!important}}
 
-/* Admin panel: final overrides after the homepage's inline visual theme */
-#adminModal .admin-panel-toolbar{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;margin:4px 0 14px!important}
-#adminModal .admin-panel-toolbar #adminRole{margin:0!important;flex:1!important;min-width:0!important}
-#adminModal .admin-back-link{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;white-space:nowrap!important;text-decoration:none!important;background:var(--lime)!important;color:#111!important;border:1px solid var(--lime)!important;border-radius:999px!important;padding:10px 16px!important;font-weight:800!important}
-#adminModal .admin-back-link:hover{transform:translateY(-2px)!important;box-shadow:0 9px 24px rgba(214,255,61,.2)!important}
-#adminModal .didban-dashboard .didban-dash-welcome,
-#adminModal .didban-dashboard .didban-dash-panel,
-#adminModal .didban-dashboard .didban-metric{background:var(--glass)!important;border:1px solid var(--line)!important;box-shadow:var(--shadow)!important;color:var(--ink)!important;backdrop-filter:blur(24px) saturate(140%)!important;-webkit-backdrop-filter:blur(24px) saturate(140%)!important}
-#adminModal .didban-dashboard .didban-dash-welcome{background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.035))!important}
-#adminModal .didban-dashboard .didban-dash-welcome h2,
-#adminModal .didban-dashboard .didban-dash-panel h3,
-#adminModal .didban-dashboard .didban-metric strong,
-#adminModal .didban-dashboard .didban-content-row b,
-#adminModal .didban-dashboard .didban-storage-box strong{color:var(--ink)!important}
-#adminModal .didban-dashboard .didban-eyebrow,
-#adminModal .didban-dashboard .didban-dash-link{color:var(--lime)!important}
-#adminModal .didban-dashboard .didban-metric-icon,
-#adminModal .didban-dashboard .didban-activity-mark{background:rgba(255,255,255,.08)!important;color:var(--lime)!important}
-#adminModal .didban-dashboard .didban-dash-panel-head p,
-#adminModal .didban-dashboard .didban-metric-top,
-#adminModal .didban-dashboard .didban-metric small,
-#adminModal .didban-dashboard .didban-activity-item small,
-#adminModal .didban-dashboard .didban-activity-item time,
-#adminModal .didban-dashboard .didban-dash-footnote{color:var(--muted)!important}
-#adminModal .didban-dashboard .didban-refresh{background:rgba(255,255,255,.08)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:999px!important}
-#adminModal #adminTabs .tab{background:rgba(255,255,255,.07)!important;color:var(--muted)!important;border:1px solid var(--line)!important;border-radius:999px!important;padding:10px 15px!important;font-weight:700!important}
-#adminModal #adminTabs .tab.active{background:var(--lime)!important;color:#111!important;border-color:var(--lime)!important;box-shadow:0 8px 22px rgba(214,255,61,.16)!important}
-#adminModal #adminTabs .tab:hover{background:rgba(255,255,255,.14)!important;color:var(--ink)!important;transform:translateY(-2px)!important}
-#adminModal .didban-dashboard .didban-content-track{background:rgba(255,255,255,.09)!important}
-#adminModal .didban-dashboard .didban-storage-box{background:rgba(255,255,255,.05)!important;border:1px solid var(--line)!important;color:var(--muted)!important}
-#adminModal .didban-dashboard .didban-activity-item{border-color:var(--line)!important}
-@media(max-width:520px){#adminModal .admin-panel-toolbar{align-items:stretch!important;gap:8px!important}#adminModal .admin-back-link{padding:8px 11px!important;font-size:11px!important}#adminModal #adminTabs .tab{padding:8px 12px!important;font-size:10px!important}}
-
 </style>
-<link rel="stylesheet" href="./didban-glass.css?v=5">
+<link rel="stylesheet" href="./didban-glass.css?v=6">
 <style id="didban-glass-dashboard">
 /* ===== تم داشبورد شیشه‌ای تیره (مطابق طرح مرجع) ===== */
 html:root:root{color-scheme:dark;--bg:#07080a;--card:#15181c;--ink:#f3f5f0;--muted:#a0a6ad;--line:rgba(255,255,255,.11);--blue:#d6ff3d;--blue2:#2de2e6;--pale:rgba(255,255,255,.07);--red:#ff8a7a;--green:#7be3b0;--shadow:0 18px 50px rgba(0,0,0,.45);--radius:28px;--lime:#d6ff3d;--cyan:#2de2e6;--amber:#ffc53d;--glass:linear-gradient(145deg,rgba(255,255,255,.10),rgba(255,255,255,.03));}
@@ -834,6 +801,35 @@ body.didban-home #news .news-foot .read,body.didban-home #news button.read{backg
 body.didban-home #news .news-foot .read:focus-visible,body.didban-home #news .filter:focus-visible{outline:3px solid #327e9c!important;outline-offset:3px!important}
 @media(max-width:480px){body.didban-home>header #accountBtn{width:46px!important;height:46px!important;min-width:46px!important;min-height:46px!important;max-width:46px!important;max-height:46px!important;flex-basis:46px!important}body.didban-home #about .creator-grid{gap:9px!important}body.didban-home #about .creator-mark{min-height:112px!important;padding:10px!important}body.didban-home #about .creator-mark img.creator-logo{height:58px!important}}
 </style>
+
+<style id="admin-panel-final-theme-v2">
+/* پنل مدیریت: هماهنگی قطعی با تم روشن و شیشه‌ای صفحه اصلی دیدبان */
+#adminModal .admin-panel-toolbar{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;margin:4px 0 14px!important}
+#adminModal .admin-panel-toolbar #adminRole{margin:0!important;flex:1!important;min-width:0!important}
+#adminModal .admin-back-link{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;white-space:nowrap!important;text-decoration:none!important;background:linear-gradient(120deg,#285c78,#4386a0)!important;color:#fff!important;border:1px solid transparent!important;border-radius:14px!important;padding:10px 16px!important;font-weight:800!important;box-shadow:0 8px 22px rgba(40,92,120,.18)!important}
+#adminModal .admin-back-link:hover{transform:translateY(-2px)!important;box-shadow:0 12px 26px rgba(40,92,120,.24)!important}
+#adminModal .didban-dashboard{color:var(--ink)!important}
+#adminModal .didban-dashboard .didban-dash-welcome,#adminModal .didban-dashboard .didban-dash-panel,#adminModal .didban-dashboard .didban-metric{background:rgba(255,255,255,.58)!important;border:1px solid rgba(255,255,255,.82)!important;box-shadow:0 16px 42px rgba(41,66,84,.10)!important;color:var(--ink)!important;backdrop-filter:blur(22px) saturate(145%)!important;-webkit-backdrop-filter:blur(22px) saturate(145%)!important;border-radius:22px!important}
+#adminModal .didban-dashboard .didban-dash-welcome{background:linear-gradient(120deg,rgba(255,255,255,.82),rgba(255,255,255,.48))!important}
+#adminModal .didban-dashboard .didban-dash-welcome h2,#adminModal .didban-dashboard .didban-dash-panel h3,#adminModal .didban-dashboard .didban-metric strong,#adminModal .didban-dashboard .didban-content-row b,#adminModal .didban-dashboard .didban-storage-box strong,#adminModal .didban-dashboard .didban-activity-item b{color:#172b3d!important}
+#adminModal .didban-dashboard .didban-eyebrow,#adminModal .didban-dashboard .didban-dash-link{color:#285c78!important}
+#adminModal .didban-dashboard .didban-metric-icon,#adminModal .didban-dashboard .didban-activity-mark{background:rgba(40,92,120,.09)!important;color:#285c78!important}
+#adminModal .didban-dashboard .didban-dash-welcome p,#adminModal .didban-dashboard .didban-dash-panel-head p,#adminModal .didban-dashboard .didban-metric-top,#adminModal .didban-dashboard .didban-metric small,#adminModal .didban-dashboard .didban-chart-total span,#adminModal .didban-dashboard .didban-chart-note,#adminModal .didban-dashboard .didban-chart-labels,#adminModal .didban-dashboard .didban-content-row>div:first-child,#adminModal .didban-dashboard .didban-storage-box,#adminModal .didban-dashboard .didban-activity-item small,#adminModal .didban-dashboard .didban-activity-item time,#adminModal .didban-dashboard .didban-dash-footnote{color:#647587!important}
+#adminModal .didban-dashboard .didban-live,#adminModal .didban-dashboard .didban-dash-pill{background:rgba(40,92,120,.07)!important;border:1px solid rgba(40,92,120,.13)!important;color:#285c78!important}
+#adminModal .didban-dashboard .didban-live i{background:#438f79!important}
+#adminModal .didban-dashboard .didban-refresh{background:rgba(40,92,120,.08)!important;color:#285c78!important;border:1px solid rgba(40,92,120,.16)!important;border-radius:13px!important}
+#adminModal .didban-dashboard .didban-refresh:hover{background:#285c78!important;color:#fff!important}
+#adminModal .didban-dashboard .didban-content-track{background:rgba(40,92,120,.10)!important}
+#adminModal .didban-dashboard .didban-storage-box{background:rgba(40,92,120,.045)!important;border:1px solid rgba(40,92,120,.12)!important}
+#adminModal .didban-dashboard .didban-activity-item{border-color:rgba(40,92,120,.12)!important}
+#adminModal .didban-dashboard .didban-dash-empty{border-color:rgba(40,92,120,.20)!important;color:#647587!important}
+#adminModal #adminTabs .tab{background:rgba(255,255,255,.55)!important;color:#647587!important;border:1px solid rgba(40,92,120,.13)!important;border-radius:13px!important;padding:10px 15px!important;font-weight:700!important;transition:all .2s ease!important}
+#adminModal #adminTabs .tab.active{background:linear-gradient(120deg,#285c78,#4386a0)!important;color:#fff!important;border-color:transparent!important;box-shadow:0 8px 22px rgba(40,92,120,.18)!important}
+#adminModal #adminTabs .tab:hover{background:rgba(40,92,120,.09)!important;color:#285c78!important;transform:translateY(-2px)!important}
+#adminModal .modal.wide{background:rgba(255,255,255,.82)!important;border:1px solid rgba(255,255,255,.85)!important;box-shadow:0 22px 60px rgba(41,66,84,.14)!important}
+@media(max-width:520px){#adminModal .admin-panel-toolbar{align-items:stretch!important;gap:8px!important}#adminModal .admin-back-link{padding:8px 11px!important;font-size:11px!important}#adminModal #adminTabs .tab{padding:8px 12px!important;font-size:10px!important}}
+</style>
+
 
 </head>
 <body class="auth-locked didban-home">
