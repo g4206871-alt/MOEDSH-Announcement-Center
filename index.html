@@ -317,8 +317,42 @@ header .nav-actions .btn{flex:0 0 auto;white-space:nowrap;padding:7px 11px;font-
 @keyframes quickCardIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 @keyframes quickArrowHint{0%,100%{transform:translateX(0);opacity:.65}50%{transform:translateX(-4px);opacity:1}}
 @media(prefers-reduced-motion:reduce){.quick-card,.quick-guide-arrows i{animation:none!important}}
+
+/* Admin panel: final overrides after the homepage's inline visual theme */
+#adminModal .admin-panel-toolbar{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;margin:4px 0 14px!important}
+#adminModal .admin-panel-toolbar #adminRole{margin:0!important;flex:1!important;min-width:0!important}
+#adminModal .admin-back-link{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;white-space:nowrap!important;text-decoration:none!important;background:var(--lime)!important;color:#111!important;border:1px solid var(--lime)!important;border-radius:999px!important;padding:10px 16px!important;font-weight:800!important}
+#adminModal .admin-back-link:hover{transform:translateY(-2px)!important;box-shadow:0 9px 24px rgba(214,255,61,.2)!important}
+#adminModal .didban-dashboard .didban-dash-welcome,
+#adminModal .didban-dashboard .didban-dash-panel,
+#adminModal .didban-dashboard .didban-metric{background:var(--glass)!important;border:1px solid var(--line)!important;box-shadow:var(--shadow)!important;color:var(--ink)!important;backdrop-filter:blur(24px) saturate(140%)!important;-webkit-backdrop-filter:blur(24px) saturate(140%)!important}
+#adminModal .didban-dashboard .didban-dash-welcome{background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.035))!important}
+#adminModal .didban-dashboard .didban-dash-welcome h2,
+#adminModal .didban-dashboard .didban-dash-panel h3,
+#adminModal .didban-dashboard .didban-metric strong,
+#adminModal .didban-dashboard .didban-content-row b,
+#adminModal .didban-dashboard .didban-storage-box strong{color:var(--ink)!important}
+#adminModal .didban-dashboard .didban-eyebrow,
+#adminModal .didban-dashboard .didban-dash-link{color:var(--lime)!important}
+#adminModal .didban-dashboard .didban-metric-icon,
+#adminModal .didban-dashboard .didban-activity-mark{background:rgba(255,255,255,.08)!important;color:var(--lime)!important}
+#adminModal .didban-dashboard .didban-dash-panel-head p,
+#adminModal .didban-dashboard .didban-metric-top,
+#adminModal .didban-dashboard .didban-metric small,
+#adminModal .didban-dashboard .didban-activity-item small,
+#adminModal .didban-dashboard .didban-activity-item time,
+#adminModal .didban-dashboard .didban-dash-footnote{color:var(--muted)!important}
+#adminModal .didban-dashboard .didban-refresh{background:rgba(255,255,255,.08)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:999px!important}
+#adminModal #adminTabs .tab{background:rgba(255,255,255,.07)!important;color:var(--muted)!important;border:1px solid var(--line)!important;border-radius:999px!important;padding:10px 15px!important;font-weight:700!important}
+#adminModal #adminTabs .tab.active{background:var(--lime)!important;color:#111!important;border-color:var(--lime)!important;box-shadow:0 8px 22px rgba(214,255,61,.16)!important}
+#adminModal #adminTabs .tab:hover{background:rgba(255,255,255,.14)!important;color:var(--ink)!important;transform:translateY(-2px)!important}
+#adminModal .didban-dashboard .didban-content-track{background:rgba(255,255,255,.09)!important}
+#adminModal .didban-dashboard .didban-storage-box{background:rgba(255,255,255,.05)!important;border:1px solid var(--line)!important;color:var(--muted)!important}
+#adminModal .didban-dashboard .didban-activity-item{border-color:var(--line)!important}
+@media(max-width:520px){#adminModal .admin-panel-toolbar{align-items:stretch!important;gap:8px!important}#adminModal .admin-back-link{padding:8px 11px!important;font-size:11px!important}#adminModal #adminTabs .tab{padding:8px 12px!important;font-size:10px!important}}
+
 </style>
-<link rel="stylesheet" href="./didban-glass.css?v=4">
+<link rel="stylesheet" href="./didban-glass.css?v=5">
 <style id="didban-glass-dashboard">
 /* ===== تم داشبورد شیشه‌ای تیره (مطابق طرح مرجع) ===== */
 html:root:root{color-scheme:dark;--bg:#07080a;--card:#15181c;--ink:#f3f5f0;--muted:#a0a6ad;--line:rgba(255,255,255,.11);--blue:#d6ff3d;--blue2:#2de2e6;--pale:rgba(255,255,255,.07);--red:#ff8a7a;--green:#7be3b0;--shadow:0 18px 50px rgba(0,0,0,.45);--radius:28px;--lime:#d6ff3d;--cyan:#2de2e6;--amber:#ffc53d;--glass:linear-gradient(145deg,rgba(255,255,255,.10),rgba(255,255,255,.03));}
