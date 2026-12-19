@@ -181,7 +181,7 @@ async function downloadGlobalBook(index,button){
  button.disabled=true;
  const cleanName=(b.title||'book').replace(/[\\/:*?"<>|]+/g,' ').trim().slice(0,90)||'book';
  let extension='.pdf';
- try{const path=new URL(url).pathname;const match=path.match(/\\.(pdf|epub)$/i);if(match)extension=match[0].toLowerCase()}catch(_){}
+ try{const path=new URL(url).pathname;const match=path.match(/\.(pdf|epub)$/i);if(match)extension=match[0].toLowerCase()}catch(_){}
  // ابتدا دانلود واقعی در دستگاه را امتحان می‌کنیم؛ اگر سرور دانلود بین‌مبدأ را نپذیرد، لینک رسمی جایگزین نشان داده می‌شود.
  try{await streamBookDownload(url,cleanName+extension,ui)}
  catch(err){showDownloadProgress(ui,'دانلود مستقیم انجام نشد؛ لینک رسمی منبع را باز کنید.',0,false);addDownloadFallback(ui,url)}
