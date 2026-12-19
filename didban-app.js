@@ -66,33 +66,56 @@ function safeReaderUrl(value){const safe=safeHttpUrl(value);if(!safe)return '';c
 function cleanBookText(v){return String(v??'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim()}
 function bookLangLabel(v){const x=String(v||'').toLowerCase();if(['fa','per','fas','prs','fa-af','persian','dari'].some(k=>x.includes(k)))return 'فارسی / دری';if(['en','eng','english'].some(k=>x.includes(k)))return 'انگلیسی';return v||'نامشخص'}
 function normalBook(b){return {...b,title:cleanBookText(b.title)||'بدون عنوان',author:cleanBookText(b.author)||'نویسنده نامشخص',description:cleanBookText(b.description),language:bookLangLabel(b.language)}}
-async function fetchOpenLibrary(q,lang){let url='https://openlibrary.org/search.json?q='+encodeURIComponent(q)+'&limit=18&fields=key,title,author_name,first_publish_year,cover_i,language,edition_count';if(lang==='fa')url+='&language=per';if(lang==='en')url+='&language=eng';const r=await fetch(url);if(!r.ok)throw Error('Open Library');const j=await r.json();return (j.docs||[]).map(x=>normalBook({source:'Open Library',sourceKey:x.key,title:x.title,author:(x.author_name||[]).slice(0,3).join('، '),year:x.first_publish_year,cover:x.cover_i?'https://covers.openlibrary.org/b/id/'+x.cover_i+'-M.jpg':null,language:(x.language||[]).join(', '),description:(x.edition_count||1)+' نسخه ثبت‌شده',readUrl:'https://openlibrary.org'+x.key,sourceUrl:'https://openlibrary.org'+x.key,downloadUrl:null,access:'اطلاعات کتاب'}))}
+async function fetchOpenLibrary(q,lang){
+ const makeUrl=filtered=>{let url='https://openlibrary.org/search.json?q='+encodeURIComponent(q)+'&limit=18&fields=key,title,author_name,first_publish_year,cover_i,language,edition_count';if(filtered&&lang==='fa')url+='&language=per';if(filtered&&lang==='en')url+='&language=eng';return url};
+ let r=await fetch(makeUrl(true),{headers:{Accept:'application/json'}});
+ if(!r.ok)throw Error('Open Library HTTP '+r.status);
+ let j=await r.json(),docs=j.docs||[];
+ // بعضی نسخه‌های API کد زبان فارسی/دری را ناقص ثبت کرده‌اند؛ در صورت نتیجه صفر، جستجوی عمومی انجام بده.
+ if(!docs.length&&lang!=='all'){
+  r=await fetch(makeUrl(false),{headers:{Accept:'application/json'}});
+  if(!r.ok)throw Error('Open Library HTTP '+r.status);
+  j=await r.json();docs=j.docs||[];
+ }
+ return docs.map(x=>normalBook({source:'Open Library',sourceKey:x.key,title:x.title,author:(x.author_name||[]).slice(0,3).join('، '),year:x.first_publish_year,cover:x.cover_i?'https://covers.openlibrary.org/b/id/'+x.cover_i+'-M.jpg':null,language:(x.language||[]).join(', '),description:(x.edition_count||1)+' نسخه ثبت‌شده',readUrl:'https://openlibrary.org'+x.key,sourceUrl:'https://openlibrary.org'+x.key,downloadUrl:null,access:'اطلاعات کتاب؛ دریافت فایل به صفحه نسخه وابسته است'}))
+}
 async function fetchGoogleBooks(q,lang){let url='https://www.googleapis.com/books/v1/volumes?q='+encodeURIComponent(q)+'&maxResults=18';if(lang==='fa')url+='&langRestrict=fa';if(lang==='en')url+='&langRestrict=en';const r=await fetch(url);if(!r.ok)throw Error('Google Books');const j=await r.json();return (j.items||[]).map(x=>{const v=x.volumeInfo||{},a=x.accessInfo||{},pdf=a.pdf||{},epub=a.epub||{};const canPreview=!!v.previewLink&&['PARTIAL','ALL_PAGES'].includes(a.viewability);const readerUrl=canPreview?'https://books.google.com/books?id='+encodeURIComponent(x.id)+'&printsec=frontcover&output=embed':null;const downloadUrl=pdf.isAvailable&&pdf.downloadLink?pdf.downloadLink:(epub.isAvailable&&epub.downloadLink?epub.downloadLink:null);return normalBook({source:'Google Books',sourceKey:x.id,title:v.title,author:(v.authors||[]).join('، '),year:(v.publishedDate||'').slice(0,4),cover:v.imageLinks?.thumbnail?.replace('http://','https://')||null,language:v.language,description:v.description||v.publisher||'',readUrl:readerUrl,readerUrl,sourceUrl:v.infoLink||'https://books.google.com/',downloadUrl,access:readerUrl?'پیش‌نمایش قابل مطالعه در دیدبان':downloadUrl?'فایل قابل دریافت':'فقط اطلاعات / پیش‌نمایش محدود'})})}
 async function fetchDOAB(q,lang){let query=q;if(lang==='fa')query='('+q+') AND (dc.language:per OR dc.language:fas OR dc.language:prs)';if(lang==='en')query='('+q+') AND dc.language:eng';const url='https://directory.doabooks.org/rest/search?query='+encodeURIComponent(query)+'&expand=metadata,bitstreams';const r=await fetch(url,{headers:{Accept:'application/json'}});if(!r.ok)throw Error('DOAB');const j=await r.json();const records=j.searchResult?.objects||j.results||j.items||j._embedded?.objects||[];const metaValue=(meta,key)=>{if(Array.isArray(meta)){const x=meta.find(v=>(v.key||v.element||v.name)===key);return x?.value||x?.text||''}if(meta&&typeof meta==='object')return meta[key]?.value||meta[key]||'';return ''};return records.map(x=>{const m=x.metadata||x.metadataList||[];const title=metaValue(m,'dc.title')||x.name||x.title;const author=metaValue(m,'dc.contributor.author')||metaValue(m,'dc.creator');const language=metaValue(m,'dc.language');const bitstreams=x.bitstreams||x._embedded?.bitstreams||[];const file=bitstreams.find(f=>/pdf/i.test((f.mimeType||'')+' '+(f.name||f.fileName||'')));let dl=file?.retrieveLink||file?.link||file?.downloadUrl||null;if(dl&&dl.startsWith('/'))dl='https://directory.doabooks.org'+dl;const handle=x.handle||metaValue(m,'dc.identifier.uri');const itemUrl=handle?(String(handle).startsWith('http')?handle:'https://hdl.handle.net/'+String(handle).replace(/^.*\//,'')):x.link||'https://www.doabooks.org/';const isPdf=!!dl&&/\.pdf(?:$|[?#])/i.test(dl);return normalBook({source:'DOAB',sourceKey:x.uuid||x.id||handle,title,author,year:metaValue(m,'dc.date.issued'),language,description:metaValue(m,'dc.description.abstract')||'کتاب دانشگاهی با دسترسی آزاد؛ فایل فقط در صورت ارائه رسمی ناشر فعال می‌شود.',cover:null,readUrl:isPdf?dl:null,readerUrl:isPdf?dl:null,sourceUrl:itemUrl,downloadUrl:dl,access:dl?'فایل رسمی دسترسی آزاد':'فقط صفحه معرفی ناشر'})}).filter(x=>x.title)}
 async function fetchArchive(q,lang){
  let query='('+q.replace(/[()]/g,' ') +') AND mediatype:texts';
  if(lang==='fa')query+=' AND (language:per OR language:fas OR language:prs)';
  if(lang==='en')query+=' AND language:eng';
- const url='https://archive.org/advancedsearch.php?q='+encodeURIComponent(query)+'&fl[]=identifier,title,creator,year,language&rows=12&page=1&output=json';
- const r=await fetch(url);if(!r.ok)throw Error('Internet Archive');
- const j=await r.json();const docs=j.response?.docs||[];
- return Promise.all(docs.map(async x=>{
-  let downloadUrl=null,readerUrl=null,access='فقط اطلاعات منبع';
+ const makeUrl=qstr=>'https://archive.org/advancedsearch.php?q='+encodeURIComponent(qstr)+'&fl[]=identifier,title,creator,year,language&rows=10&page=1&output=json';
+ let r=await fetch(makeUrl(query),{headers:{Accept:'application/json'}});
+ if(!r.ok)throw Error('Internet Archive HTTP '+r.status);
+ let j=await r.json(),docs=j.response?.docs||[];
+ // اگر کد زبان در آرشیو ناقص باشد، یک بار بدون فیلتر زبان جستجو می‌کنیم.
+ if(!docs.length&&lang!=='all'){
+  r=await fetch(makeUrl('('+q.replace(/[()]/g,' ') +') AND mediatype:texts'),{headers:{Accept:'application/json'}});
+  if(!r.ok)throw Error('Internet Archive HTTP '+r.status);
+  j=await r.json();docs=j.response?.docs||[];
+ }
+ // فهرست کتاب‌ها را حتی در صورت کندی متادیتا فوراً برمی‌گردانیم؛ فقط برای پنج مورد اول فایل را بررسی می‌کنیم.
+ const details=await Promise.all(docs.slice(0,5).map(async x=>{
   try{
-   const mr=await fetch('https://archive.org/metadata/'+encodeURIComponent(x.identifier));
-   if(mr.ok){
-    const meta=await mr.json();
-    const restricted=!!(meta.metadata?.['access-restricted-item']||meta.metadata?.access==='restricted');
-    if(restricted){access='دسترسی محدود یا امانتی';}
-    else{
-     const fs=(meta.files||[]).filter(f=>f.name&&/\.(pdf|epub)$/i.test(f.name)&&String(f.private||'false')!=='true'&&!/encrypted|protected/i.test(f.name));
-     const pdf=fs.find(f=>/\.pdf$/i.test(f.name));const epub=fs.find(f=>/\.epub$/i.test(f.name));const f=pdf||epub;
-     if(f){downloadUrl='https://archive.org/download/'+encodeURIComponent(x.identifier)+'/'+f.name.split('/').map(encodeURIComponent).join('/');if(pdf){readerUrl=downloadUrl;access='PDF رایگان؛ مطالعه و دانلود در دیدبان';}else{access='EPUB رایگان؛ دانلود در دسترس';}}
-    }
-   }
-  }catch(e){}
-  return normalBook({source:'Internet Archive',sourceKey:x.identifier,title:x.title,author:Array.isArray(x.creator)?x.creator.slice(0,3).join('، '):x.creator,year:x.year,cover:'https://archive.org/services/img/'+encodeURIComponent(x.identifier),language:x.language,description:readerUrl?'نسخه PDF عمومی؛ در همین سایت قابل مطالعه است.':downloadUrl?'نسخه EPUB عمومی؛ دانلود مستقیم فعال است.':'برای این نسخه فایل عمومی قابل مطالعه یا دانلود شناسایی نشد.',readUrl:readerUrl,readerUrl,sourceUrl:'https://archive.org/details/'+encodeURIComponent(x.identifier),downloadUrl,access});
+   const response=await Promise.race([fetch('https://archive.org/metadata/'+encodeURIComponent(x.identifier),{headers:{Accept:'application/json'}}),new Promise((_,reject)=>setTimeout(()=>reject(new Error('metadata timeout')),6500))]);
+   if(!response.ok)return {identifier:x.identifier};
+   const meta=await response.json();
+   const restricted=!!(meta.metadata?.['access-restricted-item']||meta.metadata?.access==='restricted');
+   if(restricted)return {identifier:x.identifier,restricted:true};
+   const files=(meta.files||[]).filter(file=>file.name&&/\\.(pdf|epub)$/i.test(file.name)&&String(file.private||'false')!=='true'&&!/encrypted|protected/i.test(file.name));
+   const file=files.find(v=>/\\.pdf$/i.test(v.name))||files.find(v=>/\\.epub$/i.test(v.name));
+   if(!file)return {identifier:x.identifier};
+   const url='https://archive.org/download/'+encodeURIComponent(x.identifier)+'/'+file.name.split('/').map(encodeURIComponent).join('/');
+   return {identifier:x.identifier,downloadUrl:url,readerUrl:/\\.pdf$/i.test(file.name)?url:null,pdf:/\\.pdf$/i.test(file.name)};
+  }catch(_){return {identifier:x.identifier}}
  }));
+ const byId=new Map(details.map(x=>[x.identifier,x]));
+ return docs.map(x=>{
+  const d=byId.get(x.identifier)||{};
+  const access=d.restricted?'دسترسی محدود یا امانتی':d.downloadUrl?(d.pdf?'PDF عمومی؛ مطالعه و دانلود':'EPUB عمومی؛ دانلود'):'صفحه کتاب در Internet Archive؛ وضعیت فایل را در منبع ببینید';
+  return normalBook({source:'Internet Archive',sourceKey:x.identifier,title:x.title,author:Array.isArray(x.creator)?x.creator.slice(0,3).join('، '):x.creator,year:x.year,cover:'https://archive.org/services/img/'+encodeURIComponent(x.identifier),language:x.language,description:d.downloadUrl?'نسخه فایل از منبع اصلی شناسایی شد.':'برای دیدن نسخه‌ها و شرایط دسترسی، صفحه اصلی کتاب را باز کنید.',readUrl:d.readerUrl||null,readerUrl:d.readerUrl||null,sourceUrl:'https://archive.org/details/'+encodeURIComponent(x.identifier),downloadUrl:d.downloadUrl||null,access});
+ });
 }
 async function fetchGutenberg(q,lang){let url='https://gutendex.com/books/?search='+encodeURIComponent(q)+'&page_size=18';if(lang==='fa')url+='&languages=fa';if(lang==='en')url+='&languages=en';const r=await fetch(url);if(!r.ok)throw Error('Project Gutenberg');const j=await r.json();return (j.results||[]).map(x=>{const fm=x.formats||{};const html=fm['text/html; charset=utf-8']||fm['text/html']||fm['text/html; charset=iso-8859-1']||null;const epub=fm['application/epub+zip']||null;return normalBook({source:'Project Gutenberg',sourceKey:String(x.id),title:x.title,author:(x.authors||[]).map(a=>a.name).join('، '),language:(x.languages||[]).join(', '),cover:fm['image/jpeg']||null,description:'کتاب دیجیتال رایگان از مجموعه Project Gutenberg.',readerUrl:html,readUrl:html,downloadUrl:epub||null,sourceUrl:'https://www.gutenberg.org/ebooks/'+x.id,access:epub?'دانلود EPUB رایگان':html?'مطالعه آنلاین رایگان؛ فایل دانلودی مستقیم موجود نیست':'صفحه معرفی کتاب'})}).filter(x=>x.title)}
 function globalBookCard(b,i){const coverUrl=safeHttpUrl(b.cover),downloadUrl=safeHttpUrl(b.downloadUrl),sourceUrl=safeHttpUrl(b.sourceUrl);const canRead=!!safeReaderUrl(b.readerUrl);const cover=coverUrl?`<img class="global-book-cover" src="${esc(coverUrl)}" alt="جلد ${esc(b.title)}" loading="lazy" referrerpolicy="no-referrer" data-fallback="cover">`:'<div class="global-book-cover global-book-cover-placeholder">▤</div>';return `<article class="card global-book-card">${cover}<div class="global-book-info"><h3>${esc(b.title)}</h3><p>${esc(b.author)}${b.year?' · '+esc(b.year):''}</p><div class="global-book-tags"><span>${esc(b.language)}</span><span>${esc(b.source)}</span><span>${esc(b.access||'دسترسی متغیر')}</span></div>${b.description?`<p>${esc(b.description.slice(0,180))}</p>`:''}<div class="global-book-actions">${canRead?`<button type="button" class="primary-action" data-read-global="${i}">مطالعه در دیدبان</button>`:''}${downloadUrl?`<button type="button" data-download-global="${i}">دانلود کتاب</button>`:''}<button type="button" data-save-global="${i}">ذخیره کتاب</button><a href="${esc(sourceUrl||'#')}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">منبع اصلی</a></div>${downloadUrl?`<div class="download-progress" data-global-progress="${i}" hidden><div class="download-track"><span></span></div><small>آماده دانلود...</small></div>`:''}</div></article>`}
@@ -121,8 +144,8 @@ async function searchGlobalBooks(e){
  try{
   await Promise.allSettled(sources.map(async([name,run])=>{
    try{
-    const rows=await Promise.race([run(),new Promise((_,reject)=>setTimeout(()=>reject(new Error('timeout')),12000))]);
-    for(const b of rows||[]){const k=(b.title+'|'+b.author+'|'+b.source).toLowerCase();if(!unique.has(k))unique.set(k,b);}
+    const rows=await Promise.race([run(),new Promise((_,reject)=>setTimeout(()=>reject(new Error('timeout')),20000))]);
+    for(const b of rows||[]){const k=(b.title+'|'+b.author).toLowerCase().replace(/\\s+/g,' ').trim();if(!unique.has(k))unique.set(k,b);}
    }catch(err){failed++;console.warn('Library source unavailable:',name,err?.message||err);}
    finally{completed++;renderPartial();}
   }));
