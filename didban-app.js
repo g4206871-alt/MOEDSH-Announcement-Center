@@ -178,27 +178,14 @@ async function downloadGlobalBook(index,button){
  const b=globalBooks[index],url=globalDownloadTarget(b);
  if(!url)return;
  const ui=document.querySelector('[data-global-progress="'+index+'"]');
- const source=b.source||'منبع اصلی';
  button.disabled=true;
- showDownloadProgress(ui,'در حال بازکردن فایل رسمی از '+source+'…',null,true);
- try{
-  const link=document.createElement('a');
-  link.href=url;
-  link.target='_blank';
-  link.rel='noopener noreferrer';
-  link.referrerPolicy='no-referrer';
-  link.style.display='none';
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
-  showDownloadProgress(ui,'لینک رسمی فایل باز شد. اگر فایل در مرورگر نمایش داده شد، از منوی مرورگر گزینه «دانلود» یا «ذخیره» را انتخاب کنید.',100);
-  addDownloadFallback(ui,url);
- }catch(err){
-  showDownloadProgress(ui,'بازکردن فایل خودکار ممکن نشد؛ از لینک رسمی زیر استفاده کنید.',0,false);
-  addDownloadFallback(ui,url);
- }finally{
-  button.disabled=false;
- }
+ const cleanName=(b.title||'book').replace(/[\\/:*?"<>|]+/g,' ').trim().slice(0,90)||'book';
+ let extension='.pdf';
+ try{const path=new URL(url).pathname;const match=path.match(/\\.(pdf|epub)$/i);if(match)extension=match[0].toLowerCase()}catch(_){}
+ // ابتدا دانلود واقعی در دستگاه را امتحان می‌کنیم؛ اگر سرور دانلود بین‌مبدأ را نپذیرد، لینک رسمی جایگزین نشان داده می‌شود.
+ try{await streamBookDownload(url,cleanName+extension,ui)}
+ catch(err){showDownloadProgress(ui,'دانلود مستقیم انجام نشد؛ لینک رسمی منبع را باز کنید.',0,false);addDownloadFallback(ui,url)}
+ finally{button.disabled=false}
 }
 function bindGlobalBookActions(){const grid=$('globalBooksGrid');grid.querySelectorAll('[data-save-global]').forEach(el=>el.onclick=()=>saveGlobalBook(globalBooks[Number(el.dataset.saveGlobal)]));grid.querySelectorAll('[data-read-global]').forEach(el=>el.onclick=()=>openGlobalBookReader(globalBooks[Number(el.dataset.readGlobal)]));grid.querySelectorAll('[data-download-global]').forEach(el=>el.onclick=()=>downloadGlobalBook(Number(el.dataset.downloadGlobal),el));}
 function isPdfBookUrl(url){try{return /\.pdf$/i.test(new URL(url).pathname)}catch(_){return false}}
