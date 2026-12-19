@@ -309,6 +309,140 @@ header .nav-actions .btn{flex:0 0 auto;white-space:nowrap;padding:7px 11px;font-
 @media(prefers-reduced-motion:reduce){header .nav-actions *{transition:none!important}}
 </style>
 <link rel="stylesheet" href="./didban-glass.css?v=3">
+<style id="library-white-theme-v1">
+/* کتابخانه دیدبان: پوسته روشن و سفید در تمام حالت‌ها */
+:root,:root[data-theme="dark"]{
+ color-scheme:light!important;
+ --bg:#ffffff!important;
+ --card:#ffffff!important;
+ --ink:#18354b!important;
+ --muted:#607789!important;
+ --line:#dce6ec!important;
+ --blue:#327e98!important;
+ --blue2:#54a9b5!important;
+ --pale:#edf4f7!important;
+ --red:#bd4b4b!important;
+ --green:#438f79!important;
+ --shadow:0 12px 32px rgba(38,65,84,.08)!important;
+ --glass:#ffffff!important;
+ --glass-strong:#ffffff!important;
+ --glow-a:rgba(50,126,152,.05)!important;
+ --glow-b:rgba(50,126,152,.035)!important;
+ --glow-c:rgba(50,126,152,.025)!important;
+}
+html,body,body.auth-locked{
+ background:#ffffff!important;
+ background-image:none!important;
+ color:#18354b!important;
+ color-scheme:light!important;
+}
+body:before{display:none!important}
+header{
+ background:rgba(255,255,255,.97)!important;
+ border-bottom:1px solid #e0e8ed!important;
+ box-shadow:0 5px 22px rgba(38,65,84,.055)!important;
+}
+header .brand,header .brand b{color:#18354b!important}
+header .brand small{color:#607789!important}
+header .nav-actions .iconbtn,
+header .nav-actions .btn:not(.primary){
+ background:#f1f6f8!important;color:#285c78!important;border:1px solid #dce6ec!important;
+}
+.didban-library-page,
+.didban-library-page #library,
+.didban-library-page .section,
+.didban-library-page .quick-actions,
+.didban-library-page .stats,
+.didban-library-page .toolbar,
+.didban-library-page .global-library,
+.didban-library-page .global-library *,
+.didban-library-page #globalBooksGrid,
+.didban-library-page #booksGrid{
+ color:#18354b!important;
+}
+.didban-library-page .card,
+.didban-library-page .global-library,
+.didban-library-page .stat,
+.didban-library-page .quick-card,
+.didban-library-page .about,
+.didban-library-page .creator-mark,
+.didban-library-page .news,
+.didban-library-page .empty{
+ background:#ffffff!important;
+ color:#18354b!important;
+ border:1px solid #dce6ec!important;
+ box-shadow:0 8px 25px rgba(38,65,84,.055)!important;
+}
+.didban-library-page .quick-card small,
+.didban-library-page .stat small,
+.didban-library-page .muted,
+.didban-library-page .news p,
+.didban-library-page .news-foot small,
+.didban-library-page .creator-note{
+ color:#607789!important;
+}
+.didban-library-page .search,
+.didban-library-page input,
+.didban-library-page textarea,
+.didban-library-page select,
+.didban-library-page .global-filters select{
+ background:#ffffff!important;
+ color:#18354b!important;
+ border:1px solid #cbd9e1!important;
+ box-shadow:none!important;
+ color-scheme:light!important;
+}
+.didban-library-page input::placeholder,
+.didban-library-page textarea::placeholder{color:#8295a2!important;opacity:1!important}
+.didban-library-page .filter{
+ background:#ffffff!important;color:#526b7d!important;border:1px solid #dce6ec!important;
+}
+.didban-library-page .filter.active{
+ background:#edf4f7!important;color:#285c78!important;border-color:#bcd1dc!important;
+}
+.didban-library-page .btn:not(.primary):not(.danger){
+ background:#edf4f7!important;color:#285c78!important;border:1px solid #cbdce5!important;
+}
+.didban-library-page .btn.primary{
+ background:linear-gradient(120deg,#327e98,#54a9b5)!important;
+ color:#ffffff!important;border:1px solid transparent!important;
+ box-shadow:0 7px 18px rgba(50,126,152,.17)!important;
+}
+.didban-library-page .tag{background:#edf4f7!important;color:#285c78!important}
+.didban-library-page .tag.urgent{background:#fcebea!important;color:#a13d3d!important}
+.didban-library-page .bookcover{background:#edf4f7!important;color:#327e98!important}
+.didban-library-page .news-foot{border-color:#e0e8ed!important}
+.didban-library-page .quick-art{border:1px solid #edf1f3!important}
+footer{
+ background:#ffffff!important;color:#607789!important;
+ border-top:1px solid #e0e8ed!important;
+}
+footer b,footer .credit{color:#285c78!important}
+.overlay{background:rgba(24,43,57,.32)!important}
+.overlay .modal{
+ background:#ffffff!important;color:#18354b!important;
+ border:1px solid #dce6ec!important;
+ box-shadow:0 22px 65px rgba(28,48,65,.18)!important;
+}
+.overlay .mhead{border-bottom:1px solid #e3ebef!important}
+.overlay .mhead h2,.overlay h3,.overlay label,.overlay b,.overlay strong{color:#18354b!important}
+.overlay .muted,.overlay p,.overlay small,.overlay .statusline{color:#607789!important}
+.overlay input,.overlay textarea,.overlay select{
+ background:#ffffff!important;color:#18354b!important;
+ border:1px solid #cbd9e1!important;color-scheme:light!important;
+}
+.overlay .tabs{background:#f2f6f8!important;border:1px solid #dce6ec!important}
+.overlay .tab{background:#ffffff!important;color:#526b7d!important;border:1px solid #dce6ec!important}
+.overlay .tab.active{background:#edf4f7!important;color:#285c78!important;border-color:#bcd1dc!important}
+.overlay .listrow{background:#ffffff!important;color:#18354b!important;border-color:#dce6ec!important}
+.overlay .notice,.overlay .push-status{background:#edf4f7!important;color:#285c78!important;border-color:#d5e2e9!important}
+.overlay .close{background:#edf4f7!important;color:#285c78!important}
+@media(max-width:650px){
+ .didban-library-page .global-library{padding:14px!important}
+ .didban-library-page .quick-card{background:#ffffff!important}
+ .overlay .modal{background:#ffffff!important}
+}
+</style>
 
 </head>
 <body class="auth-locked">
