@@ -145,7 +145,7 @@ async function searchGlobalBooks(e){
   await Promise.allSettled(sources.map(async([name,run])=>{
    try{
     const rows=await Promise.race([run(),new Promise((_,reject)=>setTimeout(()=>reject(new Error('timeout')),20000))]);
-    for(const b of rows||[]){const k=(b.title+'|'+b.author).toLowerCase().replace(/\\s+/g,' ').trim();if(!unique.has(k))unique.set(k,b);}
+    for(const b of rows||[]){const k=(b.title+'|'+b.author).toLowerCase().replace(/\s+/g,' ').trim();if(!unique.has(k))unique.set(k,b);}
    }catch(err){failed++;console.warn('Library source unavailable:',name,err?.message||err);}
    finally{completed++;renderPartial();}
   }));
