@@ -103,36 +103,43 @@ async function searchGlobalBooks(e){
  const status=$('globalLibraryStatus'),grid=$('globalBooksGrid'),btn=$('globalSearchBtn');
  const oldLabel=btn.textContent;
  btn.disabled=true;btn.setAttribute('aria-busy','true');btn.innerHTML='<span class="search-btn-spinner" aria-hidden="true"></span> در حال جستجو';
- status.textContent='در حال جستجو در فهرست‌های جهانی؛ لطفاً کمی صبر کنید...';
+ status.textContent='جستجو در منابع آغاز شد؛ نتایج به‌محض دریافت نمایش داده می‌شوند...';
  grid.setAttribute('aria-busy','true');
- grid.innerHTML='<div class="library-search-loader" role="status" aria-live="polite"><div class="search-orbit" aria-hidden="true"><span></span><i></i><b></b></div><strong>در حال جستجو...</strong><p>در حال بررسی کتابخانه‌ها و منابع علمی جهانی</p><div class="search-wave" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div><small>لطفاً این صفحه را نبندید</small></div>';
+ grid.innerHTML='<div class="library-search-loader" role="status" aria-live="polite"><div class="search-orbit" aria-hidden="true"><span></span><i></i><b></b></div><strong>در حال جستجو...</strong><p>نتایج هر منبع را بدون انتظار برای منابع دیگر نمایش می‌دهیم.</p><div class="search-wave" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div><small>لطفاً کمی صبر کنید</small></div>';
+ const sources=[];
+ if(source==='all'||source==='openlibrary')sources.push(['Open Library',()=>fetchOpenLibrary(q,lang)]);
+ if(source==='all'||source==='google')sources.push(['Google Books',()=>fetchGoogleBooks(q,lang)]);
+ if(source==='all'||source==='archive')sources.push(['Internet Archive',()=>fetchArchive(q,lang)]);
+ if(source==='all'||source==='doab')sources.push(['DOAB',()=>fetchDOAB(q,lang)]);
+ if(source==='all'||source==='gutenberg')sources.push(['Project Gutenberg',()=>fetchGutenberg(q,lang)]);
+ const unique=new Map();let completed=0,failed=0;
+ const renderPartial=()=>{
+  globalBooks=[...unique.values()];
+  if(globalBooks.length){grid.innerHTML=globalBooks.map(globalBookCard).join('');bindGlobalBookActions();}
+  status.textContent='تا این لحظه '+fa(globalBooks.length)+' نتیجه از '+fa(completed)+' منبع دریافت شد؛ جستجو ادامه دارد...';
+ };
  try{
-  const tasks=[];
-  if(source==='all'||source==='openlibrary')tasks.push(fetchOpenLibrary(q,lang));
-  if(source==='all'||source==='google')tasks.push(fetchGoogleBooks(q,lang));
-  if(source==='all'||source==='archive')tasks.push(fetchArchive(q,lang));
-  if(source==='all'||source==='doab')tasks.push(fetchDOAB(q,lang));
-  if(source==='all'||source==='gutenberg')tasks.push(fetchGutenberg(q,lang));
-  const settled=await Promise.allSettled(tasks);
-  globalBooks=settled.flatMap(x=>x.status==='fulfilled'?x.value:[]);
-  const unique=new Map();
-  for(const b of globalBooks){const k=(b.title+'|'+b.author+'|'+b.source).toLowerCase();if(!unique.has(k))unique.set(k,b)}
+  await Promise.allSettled(sources.map(async([name,run])=>{
+   try{
+    const rows=await Promise.race([run(),new Promise((_,reject)=>setTimeout(()=>reject(new Error('timeout')),12000))]);
+    for(const b of rows||[]){const k=(b.title+'|'+b.author+'|'+b.source).toLowerCase();if(!unique.has(k))unique.set(k,b);}
+   }catch(err){failed++;console.warn('Library source unavailable:',name,err?.message||err);}
+   finally{completed++;renderPartial();}
+  }));
   globalBooks=[...unique.values()];
   if(globalBooks.length){
-   grid.innerHTML=globalBooks.map(globalBookCard).join('');
-   status.textContent='یافته‌شده: '+fa(globalBooks.length)+' نتیجه. برای دانلود، وضعیت دسترسی هر کتاب را در منبع اصلی بررسی کنید.';
-   bindGlobalBookActions();
+   grid.innerHTML=globalBooks.map(globalBookCard).join('');bindGlobalBookActions();
+   status.textContent='جستجو تکمیل شد: '+fa(globalBooks.length)+' نتیجه از '+fa(sources.length-failed)+' منبع پاسخ‌گو.';
   }else{
    grid.innerHTML='<div class="empty">نتیجه‌ای پیدا نشد. عبارت دیگری را امتحان کنید یا فیلتر زبان و منبع را تغییر دهید.</div>';
-   status.textContent=settled.every(x=>x.status==='rejected')?'منابع جستجو فعلاً پاسخ ندادند؛ اتصال اینترنت یا دسترسی API را بررسی کنید.':'جستجو تکمیل شد؛ نتیجه‌ای پیدا نشد.';
+   status.textContent=failed===sources.length?'منابع جستجو پاسخ ندادند یا اتصال اینترنت کند است. دوباره تلاش کنید.':'جستجو تکمیل شد؛ نتیجه‌ای پیدا نشد.';
   }
  }catch(err){
   console.error('Global library search failed:',err);
   grid.innerHTML='<div class="empty">در جستجو مشکلی رخ داد. لطفاً دوباره تلاش کنید.</div>';
-  status.textContent='جستجو ناموفق بود؛ اتصال اینترنت را بررسی و دوباره تلاش کنید.';
+  status.textContent='جستجو ناموفق بود؛ اتصال اینترنت را بررسی کنید.';
  }finally{
-  btn.disabled=false;btn.removeAttribute('aria-busy');btn.textContent=oldLabel;
-  grid.removeAttribute('aria-busy');
+  btn.disabled=false;btn.removeAttribute('aria-busy');btn.textContent=oldLabel;grid.removeAttribute('aria-busy');
  }
 }
 async function saveGlobalBook(b){if(!b)return;const item={source:b.source,external_id:b.sourceKey||b.sourceUrl,title:b.title,author:b.author,cover_url:b.cover||null,item_url:b.sourceUrl||b.readUrl||null,item_type:'favorite'};if(db&&session){const {error}=await db.from('library_user_items').upsert({...item,user_id:session.user.id},{onConflict:'user_id,source,external_id,item_type'});if(error){alert('ذخیره در حساب ممکن نشد. فایل SQL تکمیلی کتابخانه را در Supabase اجرا کنید.');return}}else{const arr=JSON.parse(localStorage.getItem('didban-library-favorites')||'[]');if(!arr.some(x=>x.external_id===item.external_id&&x.source===item.source))arr.push(item);localStorage.setItem('didban-library-favorites',JSON.stringify(arr))}alert('کتاب در فهرست ذخیره‌شده‌ها قرار گرفت.')}
