@@ -926,6 +926,16 @@ body.didban-home #news .news-foot .read:focus-visible,body.didban-home #news .fi
 </style>
 
 
+
+<style id="didban-article-modal-compact-v1">
+#articleModal{padding:12px!important;align-items:center!important}
+#articleModal>.modal.wide{width:min(640px,calc(100vw - 28px))!important;max-width:640px!important;max-height:78vh!important;padding:18px!important;border-radius:20px!important;overflow-y:auto!important}
+#articleModal .mhead{position:sticky;top:-18px;z-index:2;padding:4px 0 10px;background:inherit}
+#articleModal #articleTitle{font-size:17px!important;line-height:1.65!important}
+#articleModal #articleImage img{display:block;max-height:190px;width:auto;max-width:100%;object-fit:contain;margin:12px auto!important}
+#articleModal .article-body{font-size:13px;line-height:1.95;margin:10px 0}
+@media(max-width:650px){#articleModal>.modal.wide{width:calc(100vw - 24px)!important;max-height:76vh!important;padding:14px!important}#articleModal .mhead{top:-14px}}
+</style>
 </head>
 <body class="auth-locked didban-home">
 
