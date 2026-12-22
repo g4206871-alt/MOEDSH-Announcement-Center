@@ -936,6 +936,138 @@ body.didban-home #news .news-foot .read:focus-visible,body.didban-home #news .fi
 #articleModal .article-body{font-size:13px;line-height:1.95;margin:10px 0}
 @media(max-width:650px){#articleModal>.modal.wide{width:calc(100vw - 24px)!important;max-height:76vh!important;padding:14px!important}#articleModal .mhead{top:-14px}}
 </style>
+
+<style id="didban-desktop-layout-repair-v1">
+/* Desktop layout repair: consolidate conflicting legacy layout overrides */
+@media (min-width: 761px) {
+  body.didban-home { min-width: 320px; }
+  body.didban-home > header {
+    width: min(1180px, calc(100% - 48px)) !important;
+    margin: 18px auto 0 !important;
+    border-radius: 22px !important;
+  }
+  body.didban-home > header .wrap.nav {
+    width: 100% !important;
+    max-width: none !important;
+    min-height: 76px !important;
+    padding: 10px 22px !important;
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 18px !important;
+  }
+  body.didban-home .brand {
+    flex: 0 0 auto !important;
+    min-width: 150px !important;
+    gap: 12px !important;
+    justify-content: flex-start !important;
+  }
+  body.didban-home .brand::before { display: none !important; content: none !important; }
+  body.didban-home .pillnav {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    justify-content: center !important;
+    min-width: 0 !important;
+    gap: 4px !important;
+  }
+  body.didban-home .pillnav a { padding: 9px 14px !important; font-size: 13px !important; }
+  body.didban-home #accountBtn { order: initial !important; max-width: 190px !important; }
+  body.didban-home .nav-actions {
+    order: initial !important;
+    flex: 0 0 auto !important;
+    width: auto !important;
+    margin: 0 !important;
+    justify-content: flex-end !important;
+    gap: 8px !important;
+  }
+  body.didban-home .campus-hero {
+    width: min(1140px, calc(100% - 48px)) !important;
+    min-height: 360px !important;
+    max-height: 440px !important;
+    margin: 24px auto 20px !important;
+    padding: 48px 56px !important;
+  }
+  body.didban-home .calendar-panel.wrap {
+    width: min(1140px, calc(100% - 48px)) !important;
+    max-width: 1140px !important;
+    margin: 18px auto 22px !important;
+  }
+  body.didban-home main.wrap {
+    width: min(1140px, calc(100% - 48px)) !important;
+    max-width: 1140px !important;
+    padding: 0 !important;
+    margin: 20px auto 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 20px !important;
+  }
+  body.didban-home main.wrap > * {
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    grid-column: auto !important;
+    grid-row: auto !important;
+  }
+  body.didban-home .quick-actions,
+  body.didban-home #news,
+  body.didban-home #about {
+    padding: 24px !important;
+    border-radius: 22px !important;
+  }
+  body.didban-home .quick-actions .section-head,
+  body.didban-home #news .section-head { margin-bottom: 18px !important; }
+  body.didban-home .quick-grid {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 14px !important;
+    width: 100% !important;
+    overflow: visible !important;
+    padding: 4px 0 8px !important;
+    scroll-snap-type: none !important;
+  }
+  body.didban-home .quick-card {
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 184px !important;
+    flex: initial !important;
+    padding: 13px !important;
+  }
+  body.didban-home .quick-art,
+  body.didban-home .art-1, body.didban-home .art-2,
+  body.didban-home .art-3, body.didban-home .art-4,
+  body.didban-home .art-5, body.didban-home .art-7,
+  body.didban-home .art-library, body.didban-home .art-news,
+  body.didban-home .art-groups, body.didban-home .art-grades,
+  body.didban-home .art-admin { height: 112px !important; }
+  body.didban-home .quick-scroll-guide,
+  body.didban-home .quick-guide-arrows { display: none !important; }
+  body.didban-home #news .grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 16px !important;
+  }
+  body.didban-home #news .grid > * { min-width: 0 !important; }
+  body.didban-home #about .creator-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 14px !important;
+  }
+  body.didban-home #about .creator-mark { display: flex !important; }
+  body.didban-home #about .creator-note { display: block !important; }
+  body.didban-home footer .wrap {
+    width: min(1140px, calc(100% - 48px)) !important;
+    max-width: 1140px !important;
+  }
+}
+@media (min-width: 761px) and (max-width: 1050px) {
+  body.didban-home .pillnav a { padding-inline: 9px !important; font-size: 12px !important; }
+  body.didban-home .quick-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  body.didban-home #news .grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+</style>
+
 </head>
 <body class="auth-locked didban-home">
 
