@@ -1068,6 +1068,42 @@ body.didban-home #news .news-foot .read:focus-visible,body.didban-home #news .fi
 }
 </style>
 
+
+<style id="didban-creator-logos-3d-v1">
+/* جلوه سه‌بعدی برای همان فایل‌های اصلی لوگو؛ بدون تغییر در طرح و هویت نشان‌ها */
+body.didban-home #about .creator-mark{
+ perspective:900px!important;
+ transform-style:preserve-3d!important;
+ position:relative!important;
+ overflow:visible!important;
+ border:1px solid rgba(255,255,255,.96)!important;
+ background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(226,238,246,.78))!important;
+ box-shadow:0 15px 24px rgba(24,55,77,.13),0 5px 9px rgba(24,55,77,.08),inset 0 2px 0 rgba(255,255,255,.98),inset 0 -2px 5px rgba(65,100,125,.10)!important;
+ transition:transform .35s ease,box-shadow .35s ease!important;
+}
+body.didban-home #about .creator-mark img.creator-logo{
+ transform:perspective(700px) rotateX(7deg) translateZ(13px)!important;
+ filter:drop-shadow(0 5px 2px rgba(12,25,36,.22)) drop-shadow(0 12px 8px rgba(22,48,68,.18))!important;
+ transition:transform .35s ease,filter .35s ease!important;
+ transform-origin:center center!important;
+}
+body.didban-home #about .creator-mark:hover{
+ transform:translateY(-5px) rotateX(2deg)!important;
+ box-shadow:0 22px 30px rgba(24,55,77,.18),0 8px 13px rgba(24,55,77,.10),inset 0 2px 0 #fff!important;
+}
+body.didban-home #about .creator-mark:hover img.creator-logo{
+ transform:perspective(700px) rotateX(0deg) translateZ(22px) scale(1.035)!important;
+ filter:drop-shadow(0 7px 3px rgba(12,25,36,.25)) drop-shadow(0 16px 10px rgba(22,48,68,.20))!important;
+}
+body.didban-home #about .creator-mark small{
+ transform:translateZ(7px)!important;
+ text-shadow:0 1px 1px rgba(255,255,255,.9)!important;
+}
+@media(prefers-reduced-motion:reduce){
+ body.didban-home #about .creator-mark,body.didban-home #about .creator-mark img.creator-logo{transition:none!important}
+}
+</style>
+
 </head>
 <body class="auth-locked didban-home">
 
