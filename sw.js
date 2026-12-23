@@ -22,7 +22,9 @@ const SHELL = [
   './hemis.html',
   './yadgar.html',
   './yadgar.css',
-  './yadgar.js'
+  './yadgar.js',
+  './yadgar-feature.css',
+  './yadgar-feature.js'
 ];
 
 const SHELL_PATHS = new Set(SHELL.map(path => new URL(path, self.location.href).pathname));
