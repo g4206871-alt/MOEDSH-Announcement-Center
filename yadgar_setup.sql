@@ -2,6 +2,8 @@
 create table if not exists public.yadgar_photos(id uuid primary key default gen_random_uuid(),title text not null default '' check(char_length(title)<=100),caption text not null default '' check(char_length(caption)<=500),storage_path text not null unique,created_by uuid not null references auth.users(id),created_at timestamptz not null default now());
 create index if not exists yadgar_photos_created_at_idx on public.yadgar_photos(created_at desc);
 alter table public.yadgar_photos enable row level security;
+revoke all on public.yadgar_photos from anon,public;
+grant select,insert,update,delete on public.yadgar_photos to authenticated;
 create or replace function public.didban_can_manage_yadgar() returns boolean language sql stable security definer set search_path=pg_catalog,public as $$ select exists(select 1 from public.admin_members a where a.user_id=auth.uid() and (a.role in ('super_admin','content_manager') or coalesce((a.permissions->>'media_manage')::boolean,false))) $$;
 revoke all on function public.didban_can_manage_yadgar() from public,anon;
 grant execute on function public.didban_can_manage_yadgar() to authenticated;
