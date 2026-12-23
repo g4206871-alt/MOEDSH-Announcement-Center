@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; script-src 'self' 'sha256-V7bf0/894glg21zW84Y7KYFDBIXm+fXZZe/0MLw+JvE=' 'sha256-KB056WPcuhW7IYMjQfVqc3sGCMfJzEK0lqJh1KgmtCo=' 'sha256-cFmmLRtmcwpi9JCMr/fwfDMgMhjtFyPZbIoASb3j0FU=' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: data:; connect-src 'self' https://mjpypufpamlsvlaciexf.supabase.co wss://mjpypufpamlsvlaciexf.supabase.co https://openlibrary.org https://www.googleapis.com https://archive.org https://directory.doabooks.org https://hdl.handle.net https://gutendex.com https://*.archive.org https://books.googleusercontent.com https://*.gutenberg.org https://hdl.handle.net; worker-src 'self' blob: https://cdnjs.cloudflare.com; frame-src https://books.google.com https://archive.org https://www.archive.org https://directory.doabooks.org https://mjpypufpamlsvlaciexf.supabase.co https://www.gutenberg.org https://gutenberg.org; manifest-src 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#07080a"><meta name="color-scheme" content="light dark"><meta name="description" content="دیدبان؛ اطلاعیه‌ها و منابع صنف ادبیات انگلیسی دانشگاه هرات">
-<link rel="manifest" href="./manifest.json"><link rel="icon" type="image/svg+xml" href="./didban-app-icon.svg?v=3"><link rel="apple-touch-icon" sizes="192x192" href="./logo-192.png?v=6"><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap">
+<link rel="manifest" href="./manifest.json?v=7"><link rel="icon" type="image/svg+xml" href="./didban-app-icon.svg?v=3"><link rel="apple-touch-icon" sizes="192x192" href="./logo-192.png?v=6"><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap">
 <title>دیدبان | صنف ادبیات انگلیسی</title>
 <style>
 :root{color-scheme:light;--bg:#f4f7fc;--card:#fff;--ink:#152642;--muted:#71809a;--line:#e3eaf4;--blue:#1765e9;--blue2:#438cff;--pale:#edf4ff;--red:#d94a4a;--green:#16865c;--shadow:0 12px 35px rgba(23,55,105,.08);--radius:19px}
@@ -1104,7 +1104,7 @@ body.didban-home #about .creator-mark small{
 }
 </style>
 
-</head>
+<link rel="stylesheet" href="./yadgar-feature.css?v=1"></head>
 <body class="auth-locked didban-home">
 
 <header><div class="wrap nav">
@@ -1126,6 +1126,23 @@ body.didban-home #about .creator-mark small{
  </div>
 </section>
 
+<section class="yadgar-feature wrap" aria-label="یادگارهای صنف">
+ <a class="yf-shell" href="./yadgar.html">
+  <div class="yf-copy">
+   <span class="yf-kicker">آلبوم خاطره‌های ما</span>
+   <h1>یادگار؛ <em>لحظه‌هایی برای همیشه</em></h1>
+   <p>تصویرهایی از روزهای دانشجویی، دوستی‌ها و خاطره‌های ماندگار صنف ادبیات انگلیسی.</p>
+   <span class="yf-cta">دیدن همه یادگارها <b>←</b></span>
+   <small class="yf-count" id="yfCount">گالری خاطره‌های صنف</small>
+  </div>
+  <div class="yf-photos" id="yfPhotos" aria-label="تصاویر یادگار">
+   <div class="yf-photo yf-photo-main"><span>✦</span><small>خاطره‌های ماندگار</small></div>
+   <div class="yf-photo yf-photo-side"><span>📷</span></div>
+   <div class="yf-photo yf-photo-bottom"><span>دانشگاه · دوستی · خاطره</span></div>
+  </div>
+  <span class="yf-decoration" aria-hidden="true">✦</span>
+ </a>
+</section>
 
 <main class="wrap">
 <section class="quick-actions section" aria-label="دسترسی سریع">
@@ -1159,6 +1176,7 @@ body.didban-home #about .creator-mark small{
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script><script defer src="./config.js"></script>
 <script src="./didban-app.js" defer></script>
 <script src="./didban-enhance.js" defer></script>
+<script src="./yadgar-feature.js?v=1" defer></script>
 
 <style id="admin-panel-white-background-v4">
 /* اصلاح ریشه‌ای: پس‌زمینه تمام بخش‌های پنل مدیریت روشن و سفید باشد */
