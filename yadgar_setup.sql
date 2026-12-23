@@ -1,5 +1,9 @@
 -- Didban Yadgar gallery setup. Run once in Supabase SQL Editor.
-create table if not exists public.yadgar_photos(id uuid primary key default gen_random_uuid(),title text not null default '' check(char_length(title)<=100),caption text not null default '' check(char_length(caption)<=500),storage_path text not null unique,created_by uuid not null references auth.users(id),created_at timestamptz not null default now());
+create table if not exists public.yadgar_photos(id uuid primary key default gen_random_uuid(),title text not null default '' check(char_length(title)<=100),caption text not null default '' check(char_length(caption)<=500),storage_path text not null unique,created_by uuid not null references auth.users(id),created_at timestamptz not null default now(),updated_at timestamptz not null default now());
+alter table public.yadgar_photos add column if not exists updated_at timestamptz not null default now();
+create or replace function public.didban_touch_yadgar_updated_at() returns trigger language plpgsql as $ begin new.updated_at=now(); return new; end; $;
+drop trigger if exists yadgar_photos_touch_updated_at on public.yadgar_photos;
+create trigger yadgar_photos_touch_updated_at before update on public.yadgar_photos for each row execute function public.didban_touch_yadgar_updated_at();
 create index if not exists yadgar_photos_created_at_idx on public.yadgar_photos(created_at desc);
 alter table public.yadgar_photos enable row level security;
 revoke all on public.yadgar_photos from anon,public;
