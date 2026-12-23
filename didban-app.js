@@ -384,4 +384,25 @@ async function boot(){
 }
 $("todayLabel").textContent=new Intl.DateTimeFormat("fa-AF",{weekday:"long",timeZone:"Asia/Kabul"}).format(new Date())+"، "+afghanDate(new Date());
 boot();
-if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+if("serviceWorker"in navigator){
+ window.addEventListener("load",async()=>{
+  try{
+   const hadController=!!navigator.serviceWorker.controller;
+   const reg=await navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"});
+   const refreshOnce=()=>{if(hadController&&!window.__didbanSwRefreshed){window.__didbanSwRefreshed=true;window.location.reload()}};
+   navigator.serviceWorker.addEventListener("controllerchange",refreshOnce);
+   if(reg.waiting)reg.waiting.postMessage("SKIP_WAITING");
+   reg.addEventListener("updatefound",()=>{
+    const worker=reg.installing;
+    if(worker)worker.addEventListener("statechange",()=>{
+     if(worker.state==="installed"&&navigator.serviceWorker.controller)reg.waiting?.postMessage("SKIP_WAITING");
+    });
+   });
+   const check=()=>{if(document.visibilityState==="visible")reg.update().catch(()=>{})};
+   check();
+   setInterval(check,180000);
+   document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")check()});
+   window.addEventListener("focus",check);
+  }catch(error){console.warn("Didban automatic update check failed:",error)}
+ });
+}
