@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE = 'didban-shell-v45';
+const CACHE = 'didban-shell-v46';
 const SHELL = [
   './',
   './index.html',
@@ -28,10 +28,15 @@ const SHELL = [
 const SHELL_PATHS = new Set(SHELL.map(path => new URL(path, self.location.href).pathname));
 
 self.addEventListener('install', event => {
-  event.waitUntil(
-    caches.open(CACHE).then(cache => cache.addAll(SHELL))
-  );
-  self.skipWaiting();
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE);
+    await Promise.allSettled(SHELL.map(path => cache.add(path)));
+    await self.skipWaiting();
+  })());
+});
+
+self.addEventListener('message', event => {
+  if (event.data === 'SKIP_WAITING') self.skipWaiting();
 });
 
 self.addEventListener('activate', event => {
@@ -49,16 +54,24 @@ self.addEventListener('fetch', event => {
   if (request.method !== 'GET') return;
 
   const url = new URL(request.url);
-  if (url.origin !== self.location.origin || !SHELL_PATHS.has(url.pathname)) return;
+  if (url.origin !== self.location.origin) return;
+  const isShellAsset = SHELL_PATHS.has(url.pathname);
+  const isNavigation = request.mode === 'navigate';
+  if (!isShellAsset && !isNavigation) return;
 
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);
-    const cached = await cache.match(request);
-    const network = fetch(request).then(async response => {
-      if (response && response.ok && response.type === "basic") await cache.put(request, response.clone());
-      return response;
-    }).catch(() => null);
-    if (cached) { event.waitUntil(network); return cached; }
-    return (await network) || await cache.match("./index.html");
+    try {
+      // Always ask GitHub Pages for the newest page/assets first.
+      // If the connection is unavailable, keep the last working copy.
+      const fresh = await fetch(request, { cache: 'no-store' });
+      if (fresh && fresh.ok && fresh.type === 'basic' && isShellAsset) {
+        await cache.put(request, fresh.clone());
+      }
+      return fresh;
+    } catch (_) {
+      return (await cache.match(request)) ||
+        (isNavigation ? await cache.match('./index.html') : Response.error());
+    }
   })());
 });
