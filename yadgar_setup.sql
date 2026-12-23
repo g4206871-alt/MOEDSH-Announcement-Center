@@ -1,0 +1,24 @@
+-- Didban Yadgar gallery setup. Run once in Supabase SQL Editor.
+create table if not exists public.yadgar_photos(id uuid primary key default gen_random_uuid(),title text not null default '' check(char_length(title)<=100),caption text not null default '' check(char_length(caption)<=500),storage_path text not null unique,created_by uuid not null references auth.users(id),created_at timestamptz not null default now());
+create index if not exists yadgar_photos_created_at_idx on public.yadgar_photos(created_at desc);
+alter table public.yadgar_photos enable row level security;
+create or replace function public.didban_can_manage_yadgar() returns boolean language sql stable security definer set search_path=pg_catalog,public as $$ select exists(select 1 from public.admin_members a where a.user_id=auth.uid() and (a.role in ('super_admin','content_manager') or coalesce((a.permissions->>'media_manage')::boolean,false))) $$;
+revoke all on function public.didban_can_manage_yadgar() from public,anon;
+grant execute on function public.didban_can_manage_yadgar() to authenticated;
+drop policy if exists "Yadgar read signed in" on public.yadgar_photos;
+create policy "Yadgar read signed in" on public.yadgar_photos for select to authenticated using(true);
+drop policy if exists "Yadgar insert admins" on public.yadgar_photos;
+create policy "Yadgar insert admins" on public.yadgar_photos for insert to authenticated with check(public.didban_can_manage_yadgar() and created_by=auth.uid());
+drop policy if exists "Yadgar update admins" on public.yadgar_photos;
+create policy "Yadgar update admins" on public.yadgar_photos for update to authenticated using(public.didban_can_manage_yadgar()) with check(public.didban_can_manage_yadgar());
+drop policy if exists "Yadgar delete admins" on public.yadgar_photos;
+create policy "Yadgar delete admins" on public.yadgar_photos for delete to authenticated using(public.didban_can_manage_yadgar());
+insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types) values('yadgar-photos','yadgar-photos',false,8388608,array['image/jpeg','image/png','image/webp']) on conflict(id) do update set public=false,file_size_limit=8388608,allowed_mime_types=array['image/jpeg','image/png','image/webp'];
+drop policy if exists "Yadgar storage read" on storage.objects;
+create policy "Yadgar storage read" on storage.objects for select to authenticated using(bucket_id='yadgar-photos');
+drop policy if exists "Yadgar storage upload" on storage.objects;
+create policy "Yadgar storage upload" on storage.objects for insert to authenticated with check(bucket_id='yadgar-photos' and public.didban_can_manage_yadgar() and (storage.foldername(name))[1]=auth.uid()::text);
+drop policy if exists "Yadgar storage update" on storage.objects;
+create policy "Yadgar storage update" on storage.objects for update to authenticated using(bucket_id='yadgar-photos' and public.didban_can_manage_yadgar()) with check(bucket_id='yadgar-photos' and public.didban_can_manage_yadgar());
+drop policy if exists "Yadgar storage delete" on storage.objects;
+create policy "Yadgar storage delete" on storage.objects for delete to authenticated using(bucket_id='yadgar-photos' and public.didban_can_manage_yadgar());
