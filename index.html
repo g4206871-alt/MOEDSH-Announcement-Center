@@ -1104,7 +1104,7 @@ body.didban-home #about .creator-mark small{
 }
 </style>
 
-<link rel="stylesheet" href="./yadgar-feature.css?v=1"><link rel="stylesheet" href="./didban-typography.css?v=5"></head>
+<link rel="stylesheet" href="./yadgar-feature.css?v=1"><link rel="stylesheet" href="./didban-typography.css?v=6"></head>
 <body class="auth-locked didban-home">
 
 <header><div class="wrap nav">
@@ -1127,6 +1127,8 @@ body.didban-home #about .creator-mark small{
 
 <main class="wrap">
 <section class="quick-actions section" aria-label="دسترسی سریع">
+<button type="button" class="quick-float-toggle" id="quickFloatToggle" aria-expanded="false" aria-controls="quickGrid" aria-label="نمایش دسترسی سریع">
+<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.7"/><path d="M8 12h8M12 8v8"/></svg><span>دسترسی</span></button>
 <div class="section-head"><div><h2>دسترسی سریع</h2><small class="muted">بخش‌های مهم دیدبان</small></div></div>
 <div class="quick-scroll-guide"><span>برای دیدن بخش‌های دیگر، کارت‌ها را به چپ و راست بکشید</span><div class="quick-guide-arrows" aria-label="کنترل کارت‌های دسترسی سریع"><button type="button" class="quick-arrow" data-quick-scroll="-1" aria-label="حرکت به چپ">‹</button><button type="button" class="quick-arrow" data-quick-scroll="1" aria-label="حرکت به راست">›</button></div></div><div class="quick-rail-wrap"><div class="quick-grid" id="quickGrid">
 <button class="quick-card hidden" id="adminOpenCard" type="button" aria-label="مدیریت"><span class="quick-art art-admin"><svg viewBox="0 0 90 96"><rect x="5" y="5" width="80" height="86" rx="19" fill="#e2ecf8"/><path d="M9 82V40l36-20 36 20v42H9Zm22 0V56h28v26" fill="none" stroke="#527eae" stroke-width="7" stroke-linejoin="round"/></svg></span><strong>مدیریت</strong><small>پنل مدیران</small></button>
@@ -1320,5 +1322,27 @@ document.addEventListener('click',function(event){
  const distance=card?card.getBoundingClientRect().width+13:190;
  rail.scrollBy({left:direction*distance,behavior:'smooth'});
 });
+</script>
+
+<script>
+/* دکمه شناور دسترسی سریع */
+(function(){
+ const panel=document.querySelector('.quick-actions');
+ const toggle=document.getElementById('quickFloatToggle');
+ if(!panel||!toggle)return;
+ function setOpen(open){
+  panel.classList.toggle('quick-float-open',open);
+  toggle.setAttribute('aria-expanded',String(open));
+  toggle.setAttribute('aria-label',open?'بستن دسترسی سریع':'نمایش دسترسی سریع');
+ }
+ toggle.addEventListener('click',function(){setOpen(!panel.classList.contains('quick-float-open'));});
+ document.addEventListener('click',function(e){
+  if(panel.classList.contains('quick-float-open')&&!panel.contains(e.target))setOpen(false);
+ });
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')setOpen(false);});
+ panel.querySelectorAll('.quick-card').forEach(function(card){
+  card.addEventListener('click',function(){if(card.tagName==='A')setOpen(false);});
+ });
+})();
 </script>
 </body></html>
