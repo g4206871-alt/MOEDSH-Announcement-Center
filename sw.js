@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE = 'didban-shell-v52';
+const CACHE = 'didban-shell-v53';
 const SHELL = [
   './',
   './index.html',
