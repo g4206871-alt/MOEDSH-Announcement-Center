@@ -6,7 +6,7 @@
  // Reuse the exact Supabase client used by the main application. Creating a
  // second client for the same auth storage can race session initialization.
  const db=window.__didbanSupabase||(window.supabase?.createClient&&cfg.SUPABASE_URL&&cfg.SUPABASE_ANON_KEY?window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}):null);
- let photos=[],active=0,timer=null,lightbox=null,loading=false,objectUrls=[];
+ let photos=[],active=0,timer=null,lightbox=null,loading=false,reloadPending=false,objectUrls=[];
  const cacheName="didban-yadgar-images-v2";
  const safe=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  function message(s){empty.hidden=false;empty.textContent=s;slidesEl.innerHTML="";dotsEl.innerHTML="";caption.textContent="";}
@@ -73,7 +73,7 @@
      document.addEventListener("keydown",e=>{if(!lightbox?.classList.contains("show"))return;if(e.key==="Escape")lightbox.classList.remove("show");if(e.key==="ArrowLeft")openViewer(active+1);if(e.key==="ArrowRight")openViewer(active-1);});
      restart();
    }catch(e){console.error("Yadgar slideshow:",e);message("بارگذاری یادگارها ناموفق شد: "+(e.message||"خطای ناشناخته"));}
-   finally{loading=false;}
+   finally{loading=false;if(reloadPending){reloadPending=false;setTimeout(load,0);}}
  }
  if(db){
    db.auth.onAuthStateChange((_event,session)=>{if(session)setTimeout(load,0);else message("برای دیدن یادگارهای صنف، ابتدا وارد حساب دیدبان شوید.");});
