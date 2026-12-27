@@ -1,0 +1,103 @@
+/* Didban Typography System — unified Persian/Dari RTL
+   Shared by every page. Keeps the existing glass visual identity. */
+:root{
+  --db-font:"Vazirmatn",Tahoma,Arial,sans-serif;
+  --db-text:16px;
+  --db-body-leading:1.88;
+  --db-heading-leading:1.38;
+  --db-copy-gap:1em;
+  --db-panel-inset:clamp(16px,2.1vw,24px);
+}
+html{font-size:16px;text-size-adjust:100%;-webkit-text-size-adjust:100%}
+html[dir="rtl"],html[lang^="fa"]{font-family:var(--db-font)}
+body,button,input,textarea,select,optgroup{
+  font-family:var(--db-font)!important;
+  letter-spacing:normal!important;
+  font-synthesis:none;
+}
+body{
+  font-size:var(--db-text);
+  line-height:var(--db-body-leading);
+  text-align:start;
+  overflow-wrap:anywhere;
+  word-break:normal;
+}
+:where(p,li,dd,dt,blockquote,.article-body,.comment,.notice,.statusline,.muted){
+  line-height:1.9;
+  letter-spacing:normal;
+}
+:where(h1,h2,h3,h4,h5,h6){
+  line-height:var(--db-heading-leading);
+  letter-spacing:normal;
+  overflow-wrap:break-word;
+  text-wrap:pretty;
+  margin-block:0 .62em;
+}
+h1{line-height:1.3}
+h2{line-height:1.38}
+h3,h4,h5,h6{line-height:1.45}
+p{margin-block:0 .9em}
+p:last-child{margin-block-end:0}
+small,.small,.caption,.meta,.muted{line-height:1.65}
+label{line-height:1.65}
+button,.btn,.tab,.filter,.read,[role="button"]{
+  line-height:1.55;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  text-align:center;
+}
+input,textarea,select{
+  min-height:44px;
+  line-height:1.65;
+  padding-block:10px;
+  text-align:start;
+}
+textarea{min-height:112px;line-height:1.85}
+:where(.field,.form-group,label){min-width:0}
+:where(.field,.form-group){gap:8px}
+:where(.field input,.field textarea,.field select){
+  padding-inline:14px;
+  border-radius:12px;
+}
+:where(.card,.panel,.modal,.glass,.about,.didban-dash-panel,.didban-metric){
+  min-width:0;
+}
+:where(.card,.panel,.modal,.glass,.about){
+  padding:var(--db-panel-inset);
+}
+:where(.section,.section-block){margin-block:clamp(24px,3vw,36px)}
+:where(.section-head,.panel-head,.mhead){gap:12px}
+:where(.section-head){margin-block-end:16px}
+:where(.section-head h2,.panel h2){margin:0;line-height:1.4}
+:where(.news h3,.book-info h3,.global-book-info h3){line-height:1.65;margin-block:10px 7px}
+:where(.news p,.book-info p,.global-book-info p){line-height:1.85}
+:where(.news-foot,.card-foot,.meta-row){gap:10px;line-height:1.6}
+:where(.tabs,.toolbar,.actions,.nav-actions){row-gap:9px}
+:where(.tab,.filter){min-height:40px;padding:8px 13px}
+:where(.btn){min-height:42px;padding:9px 15px}
+:where(.iconbtn,.close){flex:0 0 auto}
+:where(.listrow){padding:13px 15px;gap:12px;line-height:1.7}
+:where(.listrow small){line-height:1.65}
+:where(.empty){line-height:1.9;padding:clamp(22px,4vw,38px)}
+:where(.hero p,.campus-hero p,.intro p){line-height:1.9;max-width:65ch}
+:where(.hero h1,.campus-hero h1){line-height:1.35}
+:where(.ys-caption,.ys-lightbox figcaption){line-height:1.7}
+:where(table th,table td){line-height:1.7;padding-block:11px}
+:where(.status,.badge,.tag,.eyebrow){line-height:1.6}
+img,svg,video{max-width:100%}
+:where(.wrap,main,.container,.content,.modal,.card,.panel){overflow-wrap:anywhere}
+[dir="rtl"] :where(input[type="email"],input[type="url"],input[type="tel"],input[type="number"],.ltr,.email,.url){direction:ltr;text-align:left}
+[dir="rtl"] :where(code,pre,.english,.latin){direction:ltr;unicode-bidi:plaintext;text-align:left}
+:focus-visible{outline-offset:3px}
+@media(max-width:700px){
+  :root{--db-text:16px;--db-body-leading:1.9;--db-panel-inset:16px}
+  :where(p,li,.article-body,.comment){line-height:1.92}
+  :where(.section,.section-block){margin-block:24px}
+  :where(.section-head){margin-block-end:13px}
+  :where(.modal,.panel,.card,.glass,.about){padding:16px}
+  :where(.btn,.tab,.filter){min-height:42px}
+}
+@media(min-width:1100px){
+  :root{--db-text:16.5px}
+  :where(.article-body,.long-read,.reading-content){max-width:78ch;line-height:1.95}
+}
