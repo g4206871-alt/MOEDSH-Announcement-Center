@@ -229,3 +229,41 @@ body :is(.ys-caption,.ys-lightbox figcaption){font-size:14px!important;line-heig
   body.didban-home .quick-grid{display:flex!important;flex-direction:row!important;overflow-x:auto!important}
   body.didban-home .quick-card{display:flex!important;flex-direction:column!important;width:auto!important}
 }
+
+
+/* Carousel controls styled to match the mobile reference image */
+body.didban-home .quick-scroll-guide{
+ display:flex!important;align-items:center!important;justify-content:space-between!important;
+ gap:12px!important;direction:rtl!important;margin:0 2px 12px!important;
+}
+body.didban-home .quick-guide-arrows{
+ display:flex!important;align-items:center!important;gap:7px!important;
+ direction:ltr!important;flex:0 0 auto!important;
+}
+body.didban-home .quick-guide-arrows .quick-arrow{
+ box-sizing:border-box!important;display:grid!important;place-items:center!important;
+ width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important;
+ padding:0!important;border-radius:50%!important;
+ background:#183747!important;color:#fff!important;border:1px solid rgba(255,255,255,.32)!important;
+ box-shadow:0 4px 12px rgba(25,54,70,.16)!important;
+ font-family:"Vazirmatn",Tahoma,sans-serif!important;font-size:20px!important;
+ font-weight:800!important;line-height:1!important;cursor:pointer!important;
+ transition:transform .18s ease,background .18s ease,opacity .18s ease!important;
+}
+body.didban-home .quick-guide-arrows .quick-arrow:last-child{background:#6d8795!important}
+body.didban-home .quick-guide-arrows .quick-arrow:active{transform:scale(.94)!important}
+body.didban-home .quick-rail-wrap{overflow:hidden!important}
+@media(max-width:900px){
+ body.didban-home .quick-grid{
+  display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;
+  overflow-x:auto!important;overflow-y:hidden!important;
+  scroll-snap-type:x mandatory!important;scrollbar-width:none!important;
+  -webkit-overflow-scrolling:touch!important;
+ }
+ body.didban-home .quick-card{flex:0 0 165px!important;min-width:0!important}
+}
+@media(max-width:600px){
+ body.didban-home .quick-scroll-guide{align-items:center!important}
+ body.didban-home .quick-scroll-guide>span:first-child{font-size:12px!important;line-height:1.8!important}
+ body.didban-home .quick-guide-arrows .quick-arrow{width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important}
+}
