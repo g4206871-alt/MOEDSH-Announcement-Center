@@ -2,7 +2,7 @@
 "use strict";
 const cfg=window.MOEDSH_CONFIG||{};
 const configured=!!(cfg.SUPABASE_URL&&cfg.SUPABASE_ANON_KEY&&!cfg.SUPABASE_URL.includes("YOUR_")&&!cfg.SUPABASE_ANON_KEY.includes("YOUR_"));
-const supabaseSdk=window.supabase;const db=configured&&supabaseSdk?.createClient?supabaseSdk.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}):null;
+const supabaseSdk=window.supabase;const db=configured&&supabaseSdk?.createClient?supabaseSdk.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}):null;window.__didbanSupabase=db;
 const $=id=>document.getElementById(id), esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 document.addEventListener('error',e=>{const img=e.target;if(!(img instanceof HTMLImageElement))return;if(img.dataset.fallback==='cover'){const box=document.createElement('div');box.className='global-book-cover global-book-cover-placeholder';box.textContent='▤';img.replaceWith(box)}else if(img.dataset.fallback==='remove'){img.remove()}},true);
 const fa=n=>String(n).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
