@@ -140,3 +140,92 @@ body :is(.ys-caption,.ys-lightbox figcaption){font-size:14px!important;line-heig
  body :is(.section-head h2,.panel h2,.mhead h2,.heading h2){font-size:21px!important}
  body :is(.card,.panel,.modal,.glass,.about,.didban-dash-panel){padding:16px!important}
 }
+
+
+/* Desktop home layout: quick links become a fixed left navigation rail.
+   Mobile/tablet keeps the existing horizontal swipe rail for usable touch targets. */
+@media (min-width: 901px){
+  body.didban-home main.wrap{
+    direction:ltr!important;
+    grid-template-columns:minmax(245px,285px) minmax(0,1fr)!important;
+    column-gap:20px!important;
+    row-gap:18px!important;
+    align-items:start!important;
+  }
+  body.didban-home main.wrap>*{direction:rtl!important}
+  body.didban-home .quick-actions{
+    grid-column:1!important;
+    grid-row:1 / span 2!important;
+    position:sticky!important;
+    top:92px!important;
+    align-self:start!important;
+    max-height:calc(100vh - 112px)!important;
+    overflow-y:auto!important;
+    overflow-x:hidden!important;
+    padding:18px!important;
+    scrollbar-width:thin;
+    scrollbar-color:#a8c6d3 transparent;
+  }
+  body.didban-home .quick-actions .section-head{margin-bottom:12px!important}
+  body.didban-home .quick-scroll-guide{display:none!important}
+  body.didban-home .quick-grid{
+    display:flex!important;
+    flex-direction:column!important;
+    flex-wrap:nowrap!important;
+    gap:9px!important;
+    overflow:visible!important;
+    padding:2px!important;
+    scroll-snap-type:none!important;
+  }
+  body.didban-home .quick-card{
+    box-sizing:border-box!important;
+    display:grid!important;
+    grid-template-columns:66px minmax(0,1fr)!important;
+    grid-template-rows:auto auto!important;
+    align-items:center!important;
+    justify-content:stretch!important;
+    column-gap:12px!important;
+    row-gap:2px!important;
+    flex:0 0 auto!important;
+    width:100%!important;
+    min-height:78px!important;
+    padding:8px 10px!important;
+    text-align:right!important;
+    border-radius:16px!important;
+  }
+  body.didban-home .quick-card .quick-art{
+    grid-column:1!important;
+    grid-row:1 / span 2!important;
+    width:66px!important;
+    height:58px!important;
+    min-height:58px!important;
+    border-radius:12px!important;
+  }
+  body.didban-home .quick-card .quick-art svg{
+    width:100%!important;height:100%!important;min-height:0!important;max-height:58px!important;
+  }
+  body.didban-home .quick-card strong{
+    grid-column:2!important;grid-row:1!important;
+    align-self:end!important;margin:0!important;font-size:13px!important;line-height:1.55!important;
+  }
+  body.didban-home .quick-card small{
+    grid-column:2!important;grid-row:2!important;
+    align-self:start!important;font-size:10.5px!important;line-height:1.5!important;
+  }
+  body.didban-home .quick-card .count{top:5px!important;left:5px!important}
+  body.didban-home .stats{grid-column:2!important;grid-row:1!important}
+  body.didban-home #news{grid-column:2!important;grid-row:2!important}
+  body.didban-home #about,body.didban-home #connection{grid-column:1/-1!important}
+}
+@media (min-width: 901px) and (max-width: 1100px){
+  body.didban-home main.wrap{grid-template-columns:minmax(220px,245px) minmax(0,1fr)!important;gap:14px!important}
+  body.didban-home .quick-actions{padding:14px!important}
+  body.didban-home .quick-card{grid-template-columns:56px minmax(0,1fr)!important;column-gap:9px!important}
+  body.didban-home .quick-card .quick-art{width:56px!important;height:52px!important;min-height:52px!important}
+}
+@media (max-width: 900px){
+  body.didban-home main.wrap{direction:rtl!important;grid-template-columns:minmax(0,1fr)!important}
+  body.didban-home .quick-actions{position:static!important;max-height:none!important;overflow:visible!important}
+  body.didban-home .quick-grid{display:flex!important;flex-direction:row!important;overflow-x:auto!important}
+  body.didban-home .quick-card{display:flex!important;flex-direction:column!important;width:auto!important}
+}
