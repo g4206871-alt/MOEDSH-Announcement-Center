@@ -101,3 +101,42 @@ img,svg,video{max-width:100%}
   :root{--db-text:16.5px}
   :where(.article-body,.long-read,.reading-content){max-width:78ch;line-height:1.95}
 }
+
+/* Strong component-level scale: wins over legacy inline page styles. */
+body{font-family:var(--db-font)!important;font-size:16px!important;line-height:1.88!important}
+body :is(p,li,dd,dt,.article-body,.comment,.notice,.statusline,.panel-intro,.step p,.security,.creator-note){
+  font-size:15.5px!important;line-height:1.9!important;letter-spacing:normal!important
+}
+body :is(small,.muted,.meta,.caption,.news-foot small,.stat small,.brand small,.listrow small,.field label,.hint,.eyebrow,.tag){
+  font-size:12.5px!important;line-height:1.7!important;letter-spacing:normal!important
+}
+body :is(button,.btn,.tab,.filter,.read,[role="button"]){
+  font-size:14px!important;line-height:1.55!important;letter-spacing:normal!important
+}
+body :is(input,textarea,select){
+  font-size:15px!important;line-height:1.7!important;letter-spacing:normal!important
+}
+body :is(h1){font-size:clamp(29px,4vw,42px)!important;line-height:1.35!important}
+body :is(h2){font-size:clamp(21px,2.5vw,25px)!important;line-height:1.4!important}
+body :is(h3){font-size:18px!important;line-height:1.55!important}
+body :is(h4,h5,h6){font-size:16px!important;line-height:1.55!important}
+body :is(.section-head h2,.panel h2,.mhead h2,.heading h2){font-size:22px!important;line-height:1.45!important}
+body :is(.news h3,.global-book-info h3,.book-info h3){font-size:17px!important;line-height:1.7!important}
+body :is(.brand b){font-size:18px!important;line-height:1.5!important}
+body :is(.campus-hero h1,.hero h1){font-size:clamp(29px,4.2vw,48px)!important;line-height:1.42!important}
+body :is(.card,.panel,.modal,.glass,.about,.didban-dash-panel){
+  padding:clamp(16px,2.1vw,24px)!important
+}
+body :is(.field,.form-group){margin-block:12px!important;gap:8px!important}
+body :is(.field input,.field textarea,.field select){padding:11px 14px!important}
+body :is(.section-head){margin-block-end:16px!important;align-items:center}
+body :is(.news p,.global-book-info p,.book-info p){line-height:1.85!important}
+body :is(.article-body,.reading-content,.long-read){font-size:16px!important;line-height:2!important}
+body :is(.ys-caption,.ys-lightbox figcaption){font-size:14px!important;line-height:1.7!important}
+@media(max-width:700px){
+ body{font-size:16px!important;line-height:1.9!important}
+ body :is(p,li,dd,dt,.article-body,.comment,.notice,.panel-intro,.step p){font-size:15.5px!important;line-height:1.92!important}
+ body :is(small,.muted,.meta,.caption,.news-foot small,.stat small,.brand small,.listrow small,.field label,.hint,.eyebrow,.tag){font-size:12.5px!important}
+ body :is(.section-head h2,.panel h2,.mhead h2,.heading h2){font-size:21px!important}
+ body :is(.card,.panel,.modal,.glass,.about,.didban-dash-panel){padding:16px!important}
+}
