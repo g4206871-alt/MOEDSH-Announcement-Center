@@ -24,7 +24,15 @@ function close(id){$(id)?.classList.remove("show")}
 function setAuthGate(authenticated){document.body.classList.remove("auth-locked");if(authenticated){$("authModal")?.classList.remove("show");document.querySelector(".guest-signup-nudge")?.remove()}else if(db){showGuestSignupNudge()}}
 document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>close(b.dataset.close));
 document.querySelectorAll(".overlay").forEach(o=>o.addEventListener("click",e=>{if(e.target===o)close(o.id)}));
-function themeSet(){document.documentElement.dataset.theme="dark";const themeMeta=document.querySelector('meta[name="theme-color"]');if(themeMeta)themeMeta.content="#0b0b12"}
+function themeSet(){
+ const root=document.documentElement;
+ const explicit=root.getAttribute("data-theme");
+ if(explicit!=="dark"&&explicit!=="light")root.removeAttribute("data-theme");
+ const systemDark=window.matchMedia?.("(prefers-color-scheme: dark)").matches||false;
+ const dark=explicit==="dark"||(explicit!=="light"&&systemDark);
+ const themeMeta=document.querySelector('meta[name="theme-color"]');
+ if(themeMeta)themeMeta.content=dark?"#0b1521":"#eaf0f4";
+}
 themeSet();
 if($("accountBtn"))$("accountBtn").onclick=()=>{if(session){renderProfile();open("profileModal")}else{authMode="login";renderAuth();open("authModal")}};
 
