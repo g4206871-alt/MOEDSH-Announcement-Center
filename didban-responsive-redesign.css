@@ -1,0 +1,302 @@
+/* Didban responsive home redesign — additive layout layer.
+   Keeps existing markup, routes, Supabase logic and feature scripts unchanged. */
+:root {
+  --db-redesign-bg: #f3f8fc;
+  --db-redesign-surface: #ffffff;
+  --db-redesign-ink: #17344a;
+  --db-redesign-muted: #657b8b;
+  --db-redesign-line: #dce8ef;
+  --db-redesign-blue: #286a9b;
+  --db-redesign-teal: #36a6ae;
+}
+body.didban-home {
+  background: linear-gradient(180deg, #f7fbfe 0%, #eef5f8 52%, #f4f8fb 100%) !important;
+  color: var(--db-redesign-ink) !important;
+  overflow-x: clip;
+}
+body.didban-home main.wrap {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  direction: rtl !important;
+  width: min(1180px, 100%) !important;
+  max-width: 1180px !important;
+  margin: 0 auto !important;
+  padding: 0 clamp(14px, 2.4vw, 28px) 36px !important;
+  gap: clamp(16px, 2.2vw, 26px) !important;
+  box-sizing: border-box !important;
+}
+body.didban-home main.wrap > * {
+  direction: rtl !important;
+  min-width: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+body.didban-home .yadgar-slideshow.wrap {
+  width: min(1180px, calc(100% - 28px)) !important;
+  max-width: 1180px !important;
+  margin: 18px auto 22px !important;
+  padding: 0 !important;
+}
+body.didban-home .ys-frame {
+  height: clamp(210px, 31vw, 390px) !important;
+  border-radius: 22px !important;
+  box-shadow: 0 12px 30px rgba(29, 66, 91, .12) !important;
+}
+body.didban-home #news,
+body.didban-home #about,
+body.didban-home #connection,
+body.didban-home .stats {
+  grid-column: 1 / -1 !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  margin-inline: 0 !important;
+}
+body.didban-home #news {
+  padding: clamp(16px, 2.2vw, 25px) !important;
+  border-radius: 22px !important;
+  background: rgba(255,255,255,.94) !important;
+  border: 1px solid var(--db-redesign-line) !important;
+  box-shadow: 0 9px 28px rgba(31, 68, 94, .055) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+body.didban-home #news .section-head {
+  align-items: center !important;
+  flex-direction: row !important;
+  margin-bottom: 16px !important;
+}
+body.didban-home #news .section-head h2 {
+  color: var(--db-redesign-ink) !important;
+  font-size: clamp(20px, 2vw, 25px) !important;
+  line-height: 1.45 !important;
+}
+body.didban-home #news .section-head small,
+body.didban-home #news .news p,
+body.didban-home #news .news-foot small {
+  color: var(--db-redesign-muted) !important;
+}
+body.didban-home #news .toolbar {
+  display: flex !important;
+  width: 100% !important;
+  gap: 10px !important;
+  align-items: center !important;
+}
+body.didban-home #news .search {
+  min-width: 0 !important;
+  width: 100% !important;
+  min-height: 48px !important;
+  border: 1px solid #d8e5ec !important;
+  border-radius: 14px !important;
+  background: #f8fbfd !important;
+  color: var(--db-redesign-ink) !important;
+  box-shadow: none !important;
+}
+body.didban-home #newsGrid.news-card-rail,
+body.didban-home #newsGrid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  direction: rtl !important;
+  align-items: stretch !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  gap: 14px !important;
+  overflow: visible !important;
+  padding: 2px 0 0 !important;
+  margin: 0 !important;
+  cursor: auto !important;
+  scroll-snap-type: none !important;
+  touch-action: auto !important;
+  user-select: auto !important;
+}
+body.didban-home #newsGrid > .card.news,
+body.didban-home #newsGrid.news-card-rail > .card.news {
+  display: flex !important;
+  flex: initial !important;
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  min-height: 220px !important;
+  padding: 17px !important;
+  border: 1px solid #e0eaf0 !important;
+  border-radius: 17px !important;
+  background: #fff !important;
+  box-shadow: 0 5px 16px rgba(31, 68, 94, .045) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+body.didban-home #newsGrid .news h3 {
+  color: var(--db-redesign-ink) !important;
+  font-size: 16px !important;
+  line-height: 1.7 !important;
+}
+body.didban-home #newsGrid .tag {
+  border-radius: 999px !important;
+  padding: 5px 10px !important;
+}
+body.didban-home .news-card-rail-hint { display: none !important; }
+body.didban-home .stats {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+  margin: 0 !important;
+}
+body.didban-home .stat {
+  min-width: 0 !important;
+  border: 1px solid var(--db-redesign-line) !important;
+  border-radius: 17px !important;
+  background: #fff !important;
+  box-shadow: 0 5px 18px rgba(31, 68, 94, .045) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+body.didban-home #about,
+body.didban-home #connection {
+  padding: 20px !important;
+  border: 1px solid var(--db-redesign-line) !important;
+  border-radius: 19px !important;
+  background: #fff !important;
+  box-shadow: 0 6px 20px rgba(31, 68, 94, .045) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+body.didban-home .quick-actions {
+  position: fixed !important;
+  z-index: 1000 !important;
+  left: max(12px, env(safe-area-inset-left, 0px)) !important;
+  right: auto !important;
+  bottom: calc(82px + env(safe-area-inset-bottom, 0px)) !important;
+  top: auto !important;
+  width: 54px !important;
+  height: 54px !important;
+  max-width: 54px !important;
+  max-height: 54px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  overflow: visible !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+body.didban-home .quick-float-toggle {
+  width: 54px !important;
+  height: 54px !important;
+  border: 1px solid rgba(255,255,255,.9) !important;
+  border-radius: 50% !important;
+  background: linear-gradient(145deg, #286c83, #49a5ad) !important;
+  box-shadow: 0 7px 20px rgba(29, 83, 103, .22), inset 0 1px 2px rgba(255,255,255,.45) !important;
+}
+body.didban-home .quick-actions .quick-rail-wrap {
+  left: 0 !important;
+  bottom: 64px !important;
+  width: min(220px, calc(100vw - 28px)) !important;
+  max-height: min(56vh, 420px) !important;
+  background: rgba(250,253,255,.97) !important;
+  border: 1px solid #d9e7ee !important;
+  box-shadow: 0 14px 36px rgba(25,57,74,.18) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  backdrop-filter: blur(14px) !important;
+}
+body.didban-home .quick-actions .quick-card {
+  background: #fff !important;
+  border: 1px solid #e0eaf0 !important;
+  box-shadow: 0 3px 10px rgba(30,70,90,.055) !important;
+}
+body.didban-home .quick-actions .quick-card strong { color: #24475c !important; }
+
+@media (max-width: 900px) {
+  body.didban-home #newsGrid.news-card-rail,
+  body.didban-home #newsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+@media (max-width: 650px) {
+  body.didban-home main.wrap {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    width: 100% !important;
+    padding: 0 13px 28px !important;
+    margin: 0 auto !important;
+    gap: 16px !important;
+  }
+  body.didban-home .yadgar-slideshow.wrap {
+    width: calc(100% - 26px) !important;
+    margin: 12px auto 17px !important;
+  }
+  body.didban-home .ys-frame {
+    height: clamp(205px, 58vw, 255px) !important;
+    border-radius: 18px !important;
+  }
+  body.didban-home #news {
+    width: 100% !important;
+    padding: 16px 14px !important;
+    margin: 0 !important;
+    border-radius: 18px !important;
+  }
+  body.didban-home #news .section-head {
+    align-items: flex-start !important;
+    flex-direction: column !important;
+    gap: 5px !important;
+  }
+  body.didban-home #news .section-head h2 { font-size: 21px !important; }
+  body.didban-home #news .toolbar { display: block !important; }
+  body.didban-home #news .search { min-height: 46px !important; }
+  body.didban-home #newsGrid.news-card-rail,
+  body.didban-home #newsGrid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    width: 100% !important;
+    gap: 11px !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  body.didban-home #newsGrid > .card.news,
+  body.didban-home #newsGrid.news-card-rail > .card.news {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    min-height: 0 !important;
+    padding: 15px !important;
+    border-radius: 16px !important;
+  }
+  body.didban-home .stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 7px !important;
+  }
+  body.didban-home .stat {
+    padding: 10px 8px !important;
+    border-radius: 14px !important;
+  }
+  body.didban-home .stat strong { font-size: 18px !important; }
+  body.didban-home .stat small { font-size: 10px !important; line-height: 1.5 !important; }
+  body.didban-home .quick-actions {
+    left: 10px !important;
+    bottom: calc(78px + env(safe-area-inset-bottom, 0px)) !important;
+    width: 50px !important;
+    height: 50px !important;
+    max-width: 50px !important;
+    max-height: 50px !important;
+  }
+  body.didban-home .quick-float-toggle { width: 50px !important; height: 50px !important; }
+  body.didban-home .quick-actions .quick-rail-wrap { width: min(196px, calc(100vw - 24px)) !important; }
+}
+@media (max-width: 380px) {
+  body.didban-home main.wrap { padding-inline: 10px !important; }
+  body.didban-home .yadgar-slideshow.wrap { width: calc(100% - 20px) !important; }
+}
+@media (min-width: 901px) {
+  body.didban-home main.wrap { gap: 22px !important; }
+  body.didban-home #newsGrid.news-card-rail,
+  body.didban-home #newsGrid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.didban-home *, body.didban-home *::before, body.didban-home *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
