@@ -456,3 +456,10 @@ body.didban-home .quick-actions .quick-card {
   pointer-events: auto !important;
 }
 body.didban-home .quick-actions .quick-float-toggle { display: none !important; }
+
+/* Header avatar: visible neutral fallback and reliable image crop */
+body.didban-home>header #accountBtn{background:#e5f0f5!important}
+body.didban-home>header #accountBtn .av{background:linear-gradient(145deg,#d7e8ef,#edf5f8)!important}
+body.didban-home>header #accountBtn .av b{z-index:1!important;color:#315b72!important;font-size:19px!important;font-weight:800!important}
+body.didban-home>header #accountBtn .av img{z-index:2!important;display:block!important;object-fit:cover!important;object-position:center!important}
+body.didban-home>header #accountBtn .av:has(img) b{display:none!important}
