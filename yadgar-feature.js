@@ -14,9 +14,10 @@
  async function imageUrl(p,cache){
    const key=cacheKey(p),hit=await cache.match(key);
    if(hit){const u=URL.createObjectURL(await hit.blob());objectUrls.push(u);return u;}
-   const signed=await db.storage.from("yadgar-photos").createSignedUrl(p.storage_path,3600);
-   if(signed.error)throw signed.error;
-   const res=await fetch(signed.data.signedUrl,{mode:"cors",cache:"no-store"});
+   let url="";
+   try{url=db.storage.from("yadgar-photos").getPublicUrl(p.storage_path).data?.publicUrl||"";}catch(e){console.warn("Yadgar public URL:",e);}
+   let res=url?await fetch(url,{mode:"cors",cache:"default"}):null;
+   if(!res||!res.ok){const signed=await db.storage.from("yadgar-photos").createSignedUrl(p.storage_path,3600);if(signed.error)throw signed.error;res=await fetch(signed.data.signedUrl,{mode:"cors",cache:"no-store"});}
    if(!res.ok)throw new Error("HTTP "+res.status+" هنگام دریافت تصویر");
    await cache.put(key,res.clone());
    const u=URL.createObjectURL(await res.blob());objectUrls.push(u);return u;
@@ -50,8 +51,6 @@
    if(!db||loading)return;
    loading=true;
    try{
-     const session=await db.auth.getSession();
-     if(!session.data?.session){message("برای دیدن یادگارهای صنف، ابتدا وارد حساب دیدبان شوید.");return;}
      const r=await db.from("yadgar_photos").select("id,title,caption,storage_path,created_at,updated_at").order("created_at",{ascending:false}).limit(100);
      if(r.error)throw r.error;
      if(!r.data?.length){photos=[];message("هنوز تصویری در بخش یادگار ثبت نشده است.");return;}
@@ -76,7 +75,7 @@
    finally{loading=false;if(reloadPending){reloadPending=false;setTimeout(load,0);}}
  }
  if(db){
-   db.auth.onAuthStateChange((_event,session)=>{if(session)setTimeout(load,0);else message("برای دیدن یادگارهای صنف، ابتدا وارد حساب دیدبان شوید.");});
+   db.auth.onAuthStateChange((_event,session)=>{if(session)setTimeout(load,0);else setTimeout(load,0);});
  }
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",load,{once:true});else load();
 })();
