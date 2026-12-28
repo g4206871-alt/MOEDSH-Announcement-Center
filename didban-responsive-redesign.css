@@ -432,3 +432,27 @@ body.didban-home .quick-actions .quick-card small {
   body.didban-home .quick-actions .quick-card { min-height: 136px !important; }
   body.didban-home .quick-actions .quick-art { height: 74px !important; min-height: 74px !important; }
 }
+
+
+/* Critical visibility override: legacy floating-panel CSS hid the card rail. */
+body.didban-home .quick-actions .quick-rail-wrap {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  position: static !important;
+  width: 100% !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+body.didban-home .quick-actions .quick-grid {
+  display: grid !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+body.didban-home .quick-actions .quick-card {
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+body.didban-home .quick-actions .quick-float-toggle { display: none !important; }
