@@ -230,7 +230,8 @@ html:root:root[data-theme="dark"]{
   --db-shadow:0 16px 42px rgba(0,0,0,.28);
  }
 }
-body.didban-home{
+html:root:root{background:var(--db-page)!important}
+html:root:root body.didban-home{
  background:var(--db-page)!important;
  color:var(--db-ink)!important;
 }
